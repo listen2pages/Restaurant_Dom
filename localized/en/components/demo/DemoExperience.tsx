@@ -6,36 +6,36 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BarChart3, ChefHat, Users, Package, Plus, X, CircleHelp, LockKeyhole, Check } from 'lucide-react';
 
 export const modules = [
-  { key: 'panel', name: "Dashboard", href: '/demo/panel_demo', icon: BarChart3, description: "See what earns money for your business.", detail: "Sales, trends and your most popular dishes.", stat: "Sales under control", color: 'green' },
-  { key: 'kuchnia', name: "Kitchen", href: '/demo/kuchnia_demo', icon: ChefHat, description: "Know the cost of every portion.", detail: "Recipes, ingredients and your menu's margin.", stat: "From recipe to margin", color: 'orange' },
-  { key: 'personel', name: "Staff", href: '/demo/personel_demo', icon: Users, description: "Connect your schedule to team costs.", detail: "Employee cards, hours and payroll calculator.", stat: "Every shift matters", color: 'purple' },
-  { key: 'magazyn', name: "Inventory", href: '/demo/magazyn_demo', icon: Package, description: "See where losses happen.", detail: "Stock, usage, waste and value in PLN.", stat: "Less waste, more control", color: 'blue' },
+  { key: 'panel', name: "Dashboard", href: '/demo/panel', icon: BarChart3, description: "See what earns money for your business.", detail: "Sales, trends and your most popular dishes.", stat: "Sales under control", color: 'green' },
+  { key: 'kitchen', name: "Kitchen", href: '/demo/kitchen', icon: ChefHat, description: "Know the cost of every portion.", detail: "Recipes, ingredients and your menu's margin.", stat: "From recipe to margin", color: 'orange' },
+  { key: 'staff', name: "Staff", href: '/demo/staff', icon: Users, description: "Connect your schedule to team costs.", detail: "Employee cards, hours and payroll calculator.", stat: "Every shift matters", color: 'purple' },
+  { key: 'inventory', name: "Inventory", href: '/demo/inventory', icon: Package, description: "See where losses happen.", detail: "Stock, usage, waste and their value.", stat: "Less waste, more control", color: 'blue' },
 ] as const;
 export type DemoModule = 'demo' | typeof modules[number]['key'];
 type Step = { title: string; text: string; target?: string; href?: string };
 const tutorials: Record<DemoModule, Step[]> = {
   demo: [
-    { title: "Start with results", text: "Click here to view your dashboard demo. Explore sales, trends and restaurant results.", target: 'demo-panel', href: '/demo/panel_demo' },
-    { title: "Explore kitchen", text: "Click here to view the kitchen demo. Open a dish card to see ingredient costs and margin.", target: 'demo-kuchnia', href: '/demo/kuchnia_demo' },
-    { title: "Meet your team", text: "Click here to view the staff demo. Open the schedule and calculate pay for a selected period.", target: 'demo-personel', href: '/demo/personel_demo' },
-    { title: "Reduce inventory losses", text: "Open the inventory demo. Compare expected and actual stock and see the cost of waste.", target: 'demo-magazyn', href: '/demo/magazyn_demo' },
+    { title: "Start with results", text: "Click here to view your dashboard demo. Explore sales, trends and restaurant results.", target: 'demo-panel', href: '/demo/panel' },
+    { title: "Explore kitchen", text: "Click here to view the kitchen demo. Open a dish card to see ingredient costs and margin.", target: 'demo-kitchen', href: '/demo/kitchen' },
+    { title: "Meet your team", text: "Click here to view the staff demo. Open the schedule and calculate pay for a selected period.", target: 'demo-staff', href: '/demo/staff' },
+    { title: "Reduce inventory losses", text: "Open the inventory demo. Compare expected and actual stock and see the cost of waste.", target: 'demo-inventory', href: '/demo/inventory' },
   ],
   panel: [
     { title: "Your results in one place", text: "Sample sales results for March 2026. Cards show revenue, tax and product sales." },
     { title: "From numbers to decisions", text: "Scroll to charts and compare products, days and sales channels. Hover for details." },
     { title: "Now check your own business", text: "Choose a subscription to work with your restaurant data. Open other modules from the navigation above." },
   ],
-  kuchnia: [
+  kitchen: [
     { title: "Every dish has a card", text: "Explore a sample menu: selling price, portion cost and margin. Search dishes or browse categories.", target: 'kitchen-menu' },
     { title: "Explore recipe", text: "Expand a dish recipe to see ingredients, quantities and portion preparation cost.", target: 'kitchen-menu' },
     { title: "Add your own menu", text: "“Add new item” opens subscription pricing. On mobile, it stays at the bottom of the screen." },
   ],
-  personel: [
+  staff: [
     { title: "Meet the demo team", text: "Employee cards combine roles, rates, scheduled hours and pay. All numbers relate to the same selected period.", target: 'staff-tabs' },
     { title: "Open work schedule", text: "Choose “Schedule and pay” to see shifts, staffing and weekly hours.", target: 'staff-tabs' },
     { title: "Recalculate team costs", text: "Change dates or a sample rate in the calculator. Cards and summaries update together. Adding employees and resetting require a subscription." },
   ],
-  magazyn: [
+  inventory: [
     { title: "See actual loss costs", text: "This inventory contains sample data. Explore stock value, recorded waste and unexplained shortages.", target: 'inventory-summary' },
     { title: "Try stocktaking", text: "Change a product's actual stock. The demo recalculates differences and value immediately. Surpluses appear separately without hiding losses.", target: 'inventory-items' },
     { title: "Switch to your own data", text: "Unlock adding products, recording waste and saving stocktakes with a subscription. Demo changes are not saved." },
@@ -88,7 +88,7 @@ export function SubscribeDialog({ feature, onClose }: { feature: string; onClose
     <h2 id="subscribe-title">{"Unlock: "}{feature.toLocaleLowerCase("en-GB")}</h2>
     <p id="subscribe-description">{"You are exploring the demo. Choose a management plan to use this feature in your restaurant."}</p>
     <ul className="demo-benefits"><li><Check size={17} /> {" Your data and saved changes"}</li><li><Check size={17} /> {" Dashboard, kitchen, staff and inventory"}</li><li><Check size={17} /> {" Everything in one place"}</li></ul>
-    <Link autoFocus className="demo-button demo-button-wide" href="/cennik">{"See plans and subscribe "}<ArrowRight size={17} /></Link>
+    <Link autoFocus className="demo-button demo-button-wide" href="/pricing">{"See plans and subscribe "}<ArrowRight size={17} /></Link>
     <button className="demo-button demo-button-quiet demo-button-wide" onClick={onClose}>{"Back to demo"}</button>
   </dialog>;
 }
@@ -109,5 +109,5 @@ export function AddDemoButton({ label, onClick, floating = false }: { label: str
 }
 
 export function DemoFooter() {
-  return <section className="demo-conversion"><div><span className="demo-eyebrow">{"From demo to your restaurant"}</span><h2>{"Now it is time for your business."}</h2><p>{"Explore plans and start working with your own data."}</p></div><Link className="demo-button demo-button-yellow" href="/cennik">{"Choose a subscription "}<ArrowRight size={18} /></Link></section>;
+  return <section className="demo-conversion"><div><span className="demo-eyebrow">{"From demo to your restaurant"}</span><h2>{"Now it is time for your business."}</h2><p>{"Explore plans and start working with your own data."}</p></div><Link className="demo-button demo-button-yellow" href="/pricing">{"Choose a subscription "}<ArrowRight size={18} /></Link></section>;
 }

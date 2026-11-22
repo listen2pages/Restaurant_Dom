@@ -2,7 +2,7 @@
 import FlexibleMappingEditor from '@/i18n/FlexibleMappingEditor';
 import AnalysisOptions from '@/i18n/AnalysisOptions';
 import { fields, type Mapping, type MonthFiles, type FileRole } from "@/localized/pl/utils/panel/types";
-const labels:Record<string,string>={receipt_id:'Identyfikator paragonu',date:'Data',time:'Godzina',employee:'Pracownik',product_name:'Nazwa produktu',category:'Kategoria',plu:'Kod produktu (PLU)',net_price:'Netto',vat:"Stawka podatek (%)",gross:'Brutto',payment:'Płatność',tip:'Napiwek',source:'Źródło sprzedaży',quantity:'Ilość',tax_amount:'Kwota podatku'};
+const labels:Record<string,string>={receipt_id:'Identyfikator paragonu',date:'Data',time:'Godzina',employee:'Pracownik',product_name:'Nazwa produktu',category:'Kategoria',plu:'Kod produktu (PLU)',net_price:'Netto',vat:"Stawka podatku (%)",gross:'Brutto',payment:'Płatność',tip:'Napiwek',source:'Źródło sprzedaży',quantity:'Ilość',tax_amount:'Kwota podatku'};
 export default function MappingEditor({value,onChange,files,disabled}:{value:Mapping;onChange:(value:Mapping)=>void;files:MonthFiles;disabled:boolean}){
   if(value.version===2)return <FlexibleMappingEditor value={value} onChange={onChange} files={files} disabled={disabled}/>;
   const other:FileRole=value.lineFile==='transactions'?'products':'transactions';

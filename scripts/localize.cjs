@@ -80,6 +80,11 @@ function files(dir) {
 
 function write(f, s) {
   fs.mkdirSync(path.dirname(f), { recursive: true });
+  if (fs.existsSync(f)) {
+    const existing = fs.readFileSync(f);
+    const next = Buffer.isBuffer(s) ? s : Buffer.from(s, 'utf8');
+    if (existing.equals(next)) return;
+  }
   fs.writeFileSync(f, s);
 }
 
@@ -114,11 +119,26 @@ function convert(source, file, locale) {
         .replace(/\(\s*\)/g, '')
         .replace(/\s+\//g, ' /')
         .replace(/\s{2,}/g, ' ');
+      if (!/\s$/.test(s)) value = value.trimEnd();
+      if (!/^\s/.test(s)) value = value.trimStart();
     }
     if (locale !== 'pl') {
       value = value.replace(/szt\./g, locale === 'ru' ? 'шт.' : 'unit');
     }
-    value = value.replace(/\bVAT\b/g, locale === 'pl' ? 'podatek' : locale === 'ru' ? 'налог' : 'tax');
+    if (locale === 'pl') {
+      value = value
+        .replace(/podatku VAT\b/g, 'podatku')
+        .replace(/pobranego VAT\b/g, 'pobranego podatku')
+        .replace(/Stawka VAT\b/g, 'Stawka podatku')
+        .replace(/^VAT$/g, 'Podatek')
+        .replace(/\bVAT\b/g, 'podatek');
+    } else if (locale === 'ru') {
+      value = value.replace(/\bVAT\b/g, 'налог');
+    } else {
+      value = value
+        .replace(/^([^\p{L}\p{N}]*)VAT\b/u, '$1Tax')
+        .replace(/\bVAT\b/g, 'tax');
+    }
     return value;
   };
 
@@ -167,24 +187,45 @@ function convert(source, file, locale) {
         }
       } else if (
         ts.isJsxAttribute(p) &&
-        [
+        ([
           'value',
           'id',
           'className',
-          'name',
           'htmlFor',
           'aria-labelledby',
           'aria-controls',
           'key',
           'data-stripe-link',
-        ].includes(p.name.getText(ast))
+          'dataKey',
+          'nameKey',
+          'type',
+          'role',
+          'layout',
+          'iconType',
+          'accept',
+          'autoComplete',
+          'target',
+          'rel',
+          'scope',
+          'sandbox',
+          'referrerPolicy',
+        ].includes(p.name.getText(ast)) ||
+          (p.name.getText(ast) === 'name' &&
+            !['Bar', 'Area', 'Line', 'Pie'].includes(
+              p.parent?.parent?.tagName?.getText?.(ast) || '',
+            )))
       ) {
         return;
       } else {
         value = trans(s);
         if (s === 'pl-PL') value = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : s;
         if (s === 'pl_PL') value = locale === 'en' ? 'en_GB' : locale === 'ru' ? 'ru_RU' : s;
-        if (s === 'pl' && ts.isPropertyAssignment(p) && p.name.getText(ast) === 'inLanguage') {
+        if (
+          s === 'pl' &&
+          ((ts.isPropertyAssignment(p) && p.name.getText(ast) === 'inLanguage') ||
+            (ts.isCallExpression(p) &&
+              ['unitShort', 'measureLabel', 'translate'].includes(p.expression.getText(ast))))
+        ) {
           value = locale;
         }
         // Server redirects are locale-specific; client navigation goes through the shared wrapper.
@@ -266,15 +307,7 @@ function convert(source, file, locale) {
   if (file.endsWith('app/login/page.tsx')) {
     source = source.replace(
       '/auth/callback`',
-      `/auth/callback?locale=${locale}&next=\${encodeURIComponent(searchParams.get('next') || '/cennik')}\``,
-    );
-  }
-
-  // Original CSS module classes are Polish identifiers, regardless of displayed headings.
-  if (file.endsWith('app/cennik/page.tsx')) {
-    source = source.replace(
-      "f.label.split('/')[1].trim().toLowerCase()",
-      "['analityka pos','kuchnia','magazyn','personel'][features.indexOf(f)]",
+      `/auth/callback?locale=${locale}&next=\${encodeURIComponent(searchParams.get('next') || '/pricing')}\``,
     );
   }
 
@@ -302,6 +335,8 @@ function convert(source, file, locale) {
 }
 
 for (const locale of locales) {
+  fs.rmSync(`app/${locale}`, { recursive: true, force: true });
+  fs.rmSync(`localized/${locale}`, { recursive: true, force: true });
   for (const f of baseFiles) {
     const rel = f.slice('template/'.length).replaceAll('\\', '/');
     if (

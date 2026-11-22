@@ -19,7 +19,7 @@ function LoginContent() {
       provider: 'google',
       options: {
         // This tells Supabase where to send the user after a successful login
-        redirectTo: `${window.location.origin}/auth/callback?locale=ru&next=${encodeURIComponent(searchParams.get('next') || '/cennik')}`,
+        redirectTo: `${window.location.origin}/auth/callback?locale=ru&next=${encodeURIComponent(searchParams.get('next') || '/pricing')}`,
       }
     });
     if (error) setLoginError("Не удалось начать вход. Попробуйте снова.");
@@ -78,7 +78,7 @@ function LoginContent() {
       </div>
       <div className="px-8 py-5 bg-brand-dark-beige/50 border-t-2 border-brand-green/5 text-center">
         <p className="text-[11px] text-brand-brown/50">
-          {" Входя, вы принимаете наши "}<Link href="/regulamin" className="underline hover:text-brand-green">{"Условия"}</Link> {" и "}<Link href="/polityka-prywatnosci" className="underline hover:text-brand-green">{"Политику конфиденциальности"}</Link>.
+          {" Входя, вы принимаете наши "}<Link href="/terms" className="underline hover:text-brand-green">{"Условия"}</Link> {" и "}<Link href="/privacy-policy" className="underline hover:text-brand-green">{"Политику конфиденциальности"}</Link>.
         </p>
       </div>
     </div>

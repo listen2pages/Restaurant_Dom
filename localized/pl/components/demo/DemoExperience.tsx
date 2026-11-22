@@ -6,36 +6,36 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BarChart3, ChefHat, Users, Package, Plus, X, CircleHelp, LockKeyhole, Check } from 'lucide-react';
 
 export const modules = [
-  { key: 'panel', name: 'Panel', href: '/demo/panel_demo', icon: BarChart3, description: 'Zobacz, co zarabia na Twój biznes.', detail: 'Sprzedaż, trendy i najpopularniejsze dania.', stat: 'Sprzedaż pod kontrolą', color: 'green' },
-  { key: 'kuchnia', name: 'Kuchnia', href: '/demo/kuchnia_demo', icon: ChefHat, description: 'Poznaj koszt każdej porcji.', detail: 'Receptury, składniki i marża Twojego menu.', stat: 'Od receptury do marży', color: 'orange' },
-  { key: 'personel', name: 'Personel', href: '/demo/personel_demo', icon: Users, description: 'Połącz grafik z kosztami zespołu.', detail: 'Karty pracowników, godziny i kalkulator płac.', stat: 'Każda zmiana ma znaczenie', color: 'purple' },
-  { key: 'magazyn', name: 'Magazyn', href: '/demo/magazyn_demo', icon: Package, description: 'Sprawdź, gdzie powstają straty.', detail: 'Stany, zużycie, odpady i ich wartość w zł.', stat: 'Mniej odpadów, więcej kontroli', color: 'blue' },
+  { key: 'panel', name: 'Panel', href: '/demo/panel', icon: BarChart3, description: 'Zobacz, co zarabia na Twój biznes.', detail: 'Sprzedaż, trendy i najpopularniejsze dania.', stat: 'Sprzedaż pod kontrolą', color: 'green' },
+  { key: 'kitchen', name: 'Kuchnia', href: '/demo/kitchen', icon: ChefHat, description: 'Poznaj koszt każdej porcji.', detail: 'Receptury, składniki i marża Twojego menu.', stat: 'Od receptury do marży', color: 'orange' },
+  { key: 'staff', name: 'Personel', href: '/demo/staff', icon: Users, description: 'Połącz grafik z kosztami zespołu.', detail: 'Karty pracowników, godziny i kalkulator płac.', stat: 'Każda zmiana ma znaczenie', color: 'purple' },
+  { key: 'inventory', name: 'Magazyn', href: '/demo/inventory', icon: Package, description: 'Sprawdź, gdzie powstają straty.', detail: 'Stany, zużycie, odpady i ich wartość.', stat: 'Mniej odpadów, więcej kontroli', color: 'blue' },
 ] as const;
 export type DemoModule = 'demo' | typeof modules[number]['key'];
 type Step = { title: string; text: string; target?: string; href?: string };
 const tutorials: Record<DemoModule, Step[]> = {
   demo: [
-    { title: 'Zacznij od wyników', text: 'Kliknij tutaj, aby zobaczyć demo swojego panelu. Sprawdź sprzedaż, trendy i wyniki restauracji.', target: 'demo-panel', href: '/demo/panel_demo' },
-    { title: 'Zajrzyj do kuchni', text: 'Kliknij tutaj, aby zobaczyć demo swojej kuchni. Otwórz kartę dania i poznaj koszt składników oraz marżę.', target: 'demo-kuchnia', href: '/demo/kuchnia_demo' },
-    { title: 'Poznaj swój zespół', text: 'Kliknij tutaj, aby zobaczyć demo swojego personelu. Przejdź do grafiku i oblicz wynagrodzenia za wybrany okres.', target: 'demo-personel', href: '/demo/personel_demo' },
-    { title: 'Ogranicz straty w magazynie', text: 'Otwórz demo magazynu. Porównaj stan oczekiwany z rzeczywistym i zobacz, ile kosztują odpady.', target: 'demo-magazyn', href: '/demo/magazyn_demo' },
+    { title: 'Zacznij od wyników', text: 'Kliknij tutaj, aby zobaczyć demo swojego panelu. Sprawdź sprzedaż, trendy i wyniki restauracji.', target: 'demo-panel', href: '/demo/panel' },
+    { title: 'Zajrzyj do kuchni', text: 'Kliknij tutaj, aby zobaczyć demo swojej kuchni. Otwórz kartę dania i poznaj koszt składników oraz marżę.', target: 'demo-kitchen', href: '/demo/kitchen' },
+    { title: 'Poznaj swój zespół', text: 'Kliknij tutaj, aby zobaczyć demo swojego personelu. Przejdź do grafiku i oblicz wynagrodzenia za wybrany okres.', target: 'demo-staff', href: '/demo/staff' },
+    { title: 'Ogranicz straty w magazynie', text: 'Otwórz demo magazynu. Porównaj stan oczekiwany z rzeczywistym i zobacz, ile kosztują odpady.', target: 'demo-inventory', href: '/demo/inventory' },
   ],
   panel: [
     { title: 'Twoje wyniki w jednym miejscu', text: "To przykładowe wyniki sprzedaży za marzec 2026. Karty pokazują przychód, podatek i sprzedaż produktów." },
     { title: 'Od liczb do decyzji', text: 'Przewiń do wykresów i porównaj produkty, dni oraz kanały sprzedaży. Najedź na wykres, aby zobaczyć szczegóły.' },
     { title: 'Teraz sprawdź swój lokal', text: 'Wybierz subskrypcję, aby pracować na danych swojej restauracji. Pozostałe moduły otworzysz z nawigacji nad panelem.' },
   ],
-  kuchnia: [
+  kitchen: [
     { title: 'Każde danie ma swoją kartę', text: 'Tutaj zobaczysz przykładowe menu: cenę sprzedaży, koszt porcji i marżę. Wyszukaj danie lub przeglądaj kategorie.', target: 'kitchen-menu' },
     { title: 'Zajrzyj do receptury', text: 'Rozwiń recepturę na karcie dania, aby poznać składniki, ilości i koszt przygotowania porcji.', target: 'kitchen-menu' },
     { title: 'Dodaj własne menu', text: 'Przycisk „Dodaj nową pozycję” prowadzi do oferty subskrypcji. Na telefonie znajdziesz go zawsze u dołu ekranu.' },
   ],
-  personel: [
+  staff: [
     { title: 'Poznaj zespół demo', text: 'Karty pracowników łączą rolę, stawkę, zaplanowane godziny i wynagrodzenie. Wszystkie liczby dotyczą tego samego wybranego okresu.', target: 'staff-tabs' },
     { title: 'Otwórz grafik pracy', text: 'Wybierz zakładkę „Grafik pracy i wynagrodzenia”. Zobaczysz zmiany, obsadę i tygodniowe zestawienie godzin.', target: 'staff-tabs' },
     { title: 'Przelicz koszty zespołu', text: 'Zmień daty lub przykładową stawkę w kalkulatorze. Karty i podsumowania przeliczą się razem. Dodawanie pracowników i reset wymagają subskrypcji.' },
   ],
-  magazyn: [
+  inventory: [
     { title: 'Zobacz rzeczywisty koszt strat', text: 'Ten magazyn zawiera przykładowe dane. Poznaj wartość zapasu, zarejestrowanych odpadów i niewyjaśnionych braków.', target: 'inventory-summary' },
     { title: 'Przetestuj inwentaryzację', text: 'Zmień stan rzeczywisty produktu. Demo natychmiast przeliczy różnicę i jej wartość. Nadwyżki są pokazywane osobno, bez ukrywania strat.', target: 'inventory-items' },
     { title: 'Przejdź na własne dane', text: 'Dodawanie produktów, rejestrowanie odpadów i zapisywanie inwentaryzacji odblokujesz w subskrypcji. Zmiany w demo nie są zapisywane.' },
@@ -88,7 +88,7 @@ export function SubscribeDialog({ feature, onClose }: { feature: string; onClose
     <h2 id="subscribe-title">{"Odblokuj: "}{feature.toLocaleLowerCase('pl-PL')}</h2>
     <p id="subscribe-description">{"Poznajesz teraz wersję demonstracyjną. Wybierz plan z zarządzaniem, aby korzystać z tej funkcji we własnej restauracji."}</p>
     <ul className="demo-benefits"><li><Check size={17} /> {" Własne dane i zapis zmian"}</li><li><Check size={17} /> {" Panel, kuchnia, personel i magazyn"}</li><li><Check size={17} /> {" Wszystko w jednym miejscu"}</li></ul>
-    <Link autoFocus className="demo-button demo-button-wide" href="/cennik">{"Zobacz plany i subskrybuj "}<ArrowRight size={17} /></Link>
+    <Link autoFocus className="demo-button demo-button-wide" href="/pricing">{"Zobacz plany i subskrybuj "}<ArrowRight size={17} /></Link>
     <button className="demo-button demo-button-quiet demo-button-wide" onClick={onClose}>{"Wróć do demo"}</button>
   </dialog>;
 }
@@ -109,5 +109,5 @@ export function AddDemoButton({ label, onClick, floating = false }: { label: str
 }
 
 export function DemoFooter() {
-  return <section className="demo-conversion"><div><span className="demo-eyebrow">{"Z demo do Twojej restauracji"}</span><h2>{"Teraz czas na Twój biznes."}</h2><p>{"Poznaj plany i zacznij pracować na własnych danych."}</p></div><Link className="demo-button demo-button-yellow" href="/cennik">{"Wybierz subskrypcję "}<ArrowRight size={18} /></Link></section>;
+  return <section className="demo-conversion"><div><span className="demo-eyebrow">{"Z demo do Twojej restauracji"}</span><h2>{"Teraz czas na Twój biznes."}</h2><p>{"Poznaj plany i zacznij pracować na własnych danych."}</p></div><Link className="demo-button demo-button-yellow" href="/pricing">{"Wybierz subskrypcję "}<ArrowRight size={18} /></Link></section>;
 }

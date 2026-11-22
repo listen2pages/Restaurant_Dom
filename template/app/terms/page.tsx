@@ -5,17 +5,17 @@ export const metadata: Metadata = {
   description:
     'Zasady korzystania z serwisu internetowego jedzeniewarszawa.pl, prawa i obowiązki użytkowników oraz warunki techniczne i rejestracja.',
   alternates: {
-    canonical: '/regulamin',
+    canonical: '/terms',
   },
   openGraph: {
     title: 'Regulamin Serwisu | jedzeniewarszawa.pl',
     description:
       'Zasady korzystania z serwisu internetowego jedzeniewarszawa.pl, prawa i obowiązki użytkowników oraz warunki techniczne i rejestracja.',
-    url: 'https://www.jedzeniewarszawa.pl/regulamin',
+    url: 'https://www.jedzeniewarszawa.pl/terms',
   },
 };
 
-export default function RegulaminPage() {
+export default function TermsPage() {
   return (
     <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12">

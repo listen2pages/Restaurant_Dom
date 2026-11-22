@@ -1,7 +1,8 @@
 import {formatMoney,getCurrency} from '@/utils/global-settings';
+import {unitShort} from '@/i18n/units';
 import {dishMetrics,type Dish,type Ingredient} from '@/utils/kitchen/math';
 const money=(n:number|null)=>n===null?'Brak danych':formatMoney(n,getCurrency(),'pl-PL');
-const unitLabel=(unit:string)=>unit==='szt'?'szt.':unit;
+const unitLabel=(unit:string)=>unitShort(unit,'pl');
 export default function RecipeDetails({dish,ingredients}:{dish:Dish;ingredients:Ingredient[]}){
  const metrics=dishMetrics(dish,ingredients);
  const lines=dish.recipe.map((line,index)=>({...line,ingredient:ingredients.find(item=>item.id===line.ingredient_id),cost:metrics.lines[index]}));

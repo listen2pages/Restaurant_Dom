@@ -1,5 +1,6 @@
 'use client';
 import {useRegionalSettings} from '@/i18n/useRegionalSettings';
+import {unitShort} from '@/i18n/units';
 import {categoryKind} from '@/utils/panel/categories';
 import {formatMoney,getCurrency} from '@/utils/global-settings';
 
@@ -143,7 +144,7 @@ const CustomPieTooltip = ({ active, payload }: any) => {
       <p className="text-xs mt-1">Przychód: {moneyAmount(d.value)}</p>
       {d.orders !== undefined && <p className="text-xs">Zamówienia: {d.orders}</p>}
       {d.aov !== undefined && <p className="text-xs text-[#a0917f]">Śr. Wartość: {moneyAmount(d.aov)}</p>}
-      {d.tipRate !== undefined && <p className="text-xs text-[#b87333]">Tip Rate: {d.tipRate.toFixed(1)}%</p>}
+      {d.tipRate !== undefined && <p className="text-xs text-[#b87333]">Napiwek %: {d.tipRate.toFixed(1)}%</p>}
     </div>
   );
 };
@@ -170,7 +171,7 @@ const CustomLineTooltip = ({ active, payload, label }: any) => {
       {payload.map((p: any, i: number) => (
         <p key={i} className="text-xs">
           <span className="inline-block w-2 h-2 rounded-full mr-2" style={{ backgroundColor: p.color }} />
-          {p.name}: {p.name === 'revenue' ? moneyAmount(p.value) : p.value}
+          {p.name}: {p.dataKey === 'revenue' ? moneyAmount(p.value) : p.value}
         </p>
       ))}
     </div>
@@ -258,7 +259,7 @@ export default function DashboardClient({
   // Emoji helpers
   const categoryEmoji: Record<string, string> = {
     'Przystawki': '🥗',
-    'Dania Glowne': '🍝',
+    'Dania główne': '🍝',
     'Napoje': '🥤',
     'Alkohol': '🍸',
   };
@@ -282,10 +283,10 @@ export default function DashboardClient({
 
   // Payment pie data
   const paymentColors: Record<string, string> = {
-    'Card': '#b87333',
-    'Cash': '#6b8e6b',
+    'Karta': '#b87333',
+    'Gotówka': '#6b8e6b',
     'BLIK': '#4a7c7c',
-    'Online': '#8b5e3c',
+    'Płatność online': '#8b5e3c',
     'Inne': '#999'
   };
   const paymentPieData = paymentStats.map((p) => ({
@@ -311,18 +312,18 @@ export default function DashboardClient({
 
         {/* ═══════════════ KPI CARDS ═══════════════ */}
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
-          <KPICard emoji="💰" label="Przychód całkowity (Brutto)" value={moneyAmount(totalBrutto)} sub={`Netto: ${moneyAmount(totalNetto)}`} color="bg-gradient-to-br from-[#b87333]/10 to-[#b87333]/5" tip="Gross revenue including VAT for all items sold in March" />
-          <KPICard emoji="🧾" label="Suma pobranego VAT" value={moneyAmount(totalVAT)} sub={vatPieData.map(p=>p.name+': '+moneyAmount(p.value)).join(' · ')} color="bg-gradient-to-br from-[#6b8e6b]/10 to-[#6b8e6b]/5" tip="Recorded tax amounts grouped by the rates in the sample data" />
-          <KPICard emoji="📦" label="Sprzedany wolumen" value={totalItems.toLocaleString()} sub={`${posData.length} unikalne produkty`} color="bg-gradient-to-br from-[#4a7c7c]/10 to-[#4a7c7c]/5" tip="Total quantity of all products sold during March" />
-          <KPICard emoji="🧮" label="Średnia cena pozycji" value={moneyAmount(avgOrderValue)} sub="Na sprzedaną sztukę" color="bg-gradient-to-br from-[#8b5e3c]/10 to-[#8b5e3c]/5" tip="Average gross price per item (Total Revenue / Items Sold)" />
-          <KPICard emoji="🍽️" label="Struktura: Jedzenie vs Napoje" value={`${foodPercent}% / ${drinksPercent}%`} sub={`${moneyAmount(foodRevenue)} · ${moneyAmount(drinksRevenue)}`} color="bg-gradient-to-br from-[#a0522d]/10 to-[#a0522d]/5" tip="Revenue split by product category; tax rates do not determine food or drinks" />
+          <KPICard emoji="💰" label="Przychód całkowity (Brutto)" value={moneyAmount(totalBrutto)} sub={`Netto: ${moneyAmount(totalNetto)}`} color="bg-gradient-to-br from-[#b87333]/10 to-[#b87333]/5" tip="Przychód brutto ze wszystkich produktów sprzedanych w marcu" />
+          <KPICard emoji="🧾" label="Suma pobranego VAT" value={moneyAmount(totalVAT)} sub={vatPieData.map(p=>p.name+': '+moneyAmount(p.value)).join(' · ')} color="bg-gradient-to-br from-[#6b8e6b]/10 to-[#6b8e6b]/5" tip="Zarejestrowane kwoty podatku według stawek w danych przykładowych" />
+          <KPICard emoji="📦" label="Sprzedany wolumen" value={totalItems.toLocaleString()} sub={`${posData.length} unikalne produkty`} color="bg-gradient-to-br from-[#4a7c7c]/10 to-[#4a7c7c]/5" tip="Łączna liczba wszystkich produktów sprzedanych w marcu" />
+          <KPICard emoji="🧮" label="Średnia cena pozycji" value={moneyAmount(avgOrderValue)} sub="Na sprzedaną sztukę" color="bg-gradient-to-br from-[#8b5e3c]/10 to-[#8b5e3c]/5" tip="Średnia cena brutto za pozycję (przychód całkowity / sprzedane sztuki)" />
+          <KPICard emoji="🍽️" label="Struktura: Jedzenie vs Napoje" value={`${foodPercent}% / ${drinksPercent}%`} sub={`${moneyAmount(foodRevenue)} · ${moneyAmount(drinksRevenue)}`} color="bg-gradient-to-br from-[#a0522d]/10 to-[#a0522d]/5" tip="Podział przychodu według kategorii produktów; stawki podatku nie określają jedzenia ani napojów" />
         </div>
 
         {/* ═══════════════ TOP SELLERS ═══════════════ */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              🏆 Bestsellery według przychodu <InfoTip text="Products ranked by total gross revenue (Wartość Brutto) in March" />
+              🏆 Bestsellery według przychodu <InfoTip text="Produkty według łącznego przychodu brutto w marcu" />
             </h3>
             <div className="mt-4 space-y-3">
               {productRanking.slice(0, 5).map((p, i) => (
@@ -332,7 +333,7 @@ export default function DashboardClient({
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-[#3e2f29] truncate">{categoryEmoji[p.kategoria] || '📦'} {p.nazwa}</p>
-                    <p className="text-[11px] text-[#9a877c]">{p.iloscSprzedana} sprzedano · {moneyAmount(p.cenaBrutto)}/szt.</p>
+                    <p className="text-[11px] text-[#9a877c]">{p.iloscSprzedana} sprzedano · {moneyAmount(p.cenaBrutto)}/{unitShort('szt', 'pl')}</p>
                   </div>
                   <span className="text-sm font-semibold text-[#3e2f29]">{moneyAmount(p.wartoscBrutto)}</span>
                 </div>
@@ -342,7 +343,7 @@ export default function DashboardClient({
 
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              📈 Bestsellery według ilości <InfoTip text="Products ranked by total units sold (Ilość Sprzedana) in March" />
+              📈 Bestsellery według ilości <InfoTip text="Produkty według łącznej liczby sprzedanych sztuk w marcu" />
             </h3>
             <div className="mt-4 space-y-3">
               {qtyRanking.slice(0, 5).map((p, i) => (
@@ -352,9 +353,9 @@ export default function DashboardClient({
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-[#3e2f29] truncate">{categoryEmoji[p.kategoria] || '📦'} {p.nazwa}</p>
-                    <p className="text-[11px] text-[#9a877c]">{moneyAmount(p.cenaBrutto)}/szt. · {moneyAmount(p.wartoscBrutto)} razem</p>
+                    <p className="text-[11px] text-[#9a877c]">{moneyAmount(p.cenaBrutto)}/{unitShort('szt', 'pl')} · {moneyAmount(p.wartoscBrutto)} razem</p>
                   </div>
-                  <span className="text-sm font-semibold text-[#3e2f29]">{p.iloscSprzedana} szt.</span>
+                  <span className="text-sm font-semibold text-[#3e2f29]">{p.iloscSprzedana} {unitShort('szt', 'pl')}</span>
                 </div>
               ))}
             </div>
@@ -365,7 +366,7 @@ export default function DashboardClient({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              <BarChart3 className="w-4 h-4" /> Przychód według produktu <InfoTip text="Przychód Brutto vs Netto for each menu item" />
+              <BarChart3 className="w-4 h-4" /> Przychód według produktu <InfoTip text="Porównanie przychodu brutto i netto dla każdej pozycji menu" />
             </h3>
             <div className="mt-4 h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -383,7 +384,7 @@ export default function DashboardClient({
 
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              <PieChartIcon className="w-4 h-4" /> Udział kategorii w przychodzie <InfoTip text="How total gross revenue is split across food & beverage categories" />
+              <PieChartIcon className="w-4 h-4" /> Udział kategorii w przychodzie <InfoTip text="Podział przychodu brutto na kategorie jedzenia i napojów" />
             </h3>
             <div className="mt-4 h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -405,7 +406,7 @@ export default function DashboardClient({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              📅 Dzienny trend przychodów <InfoTip text="Real daily distribution calculated from POS dates" />
+              📅 Dzienny trend przychodów <InfoTip text="Dzienny rozkład sprzedaży na podstawie dat z POS" />
             </h3>
             <div className="mt-4 h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -425,7 +426,7 @@ export default function DashboardClient({
                   />
                   <YAxis tickFormatter={(v) => `${(v/1000).toFixed(1)}k`} tick={{ fontSize: 11, fill: '#9a877c' }} />
                   <RechartsTooltip content={<CustomLineTooltip />} />
-                  <Area type="monotone" dataKey="revenue" name="revenue" stroke="#b87333" strokeWidth={2} fill="url(#colorRevenue)" dot={false} />
+                  <Area type="monotone" dataKey="revenue" name="Przychód" stroke="#b87333" strokeWidth={2} fill="url(#colorRevenue)" dot={false} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -433,7 +434,7 @@ export default function DashboardClient({
 
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              🧾 Rozliczenie podatku VAT <InfoTip text="Tax amounts grouped by the rates supplied in the sample data" />
+              🧾 Rozliczenie podatku VAT <InfoTip text="Kwoty podatku według stawek z przykładowych danych" />
             </h3>
             <div className="mt-4 h-[280px] flex items-center">
               <ResponsiveContainer width="100%" height="100%">
@@ -457,7 +458,7 @@ export default function DashboardClient({
         {/* ═══════════════ CATEGORY SUMMARY ═══════════════ */}
         <div className="mt-6">
           <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] mb-3 flex items-center gap-2">
-            📋 Podsumowanie wyników kategorii <InfoTip text="Zbiorcze wskaźniki efektywności for each product category" />
+            📋 Podsumowanie wyników kategorii <InfoTip text="Zbiorcze wskaźniki efektywności dla każdej kategorii produktów" />
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {categoryData.map((cat) => (
@@ -495,7 +496,7 @@ export default function DashboardClient({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              <PieChartIcon className="w-4 h-4" /> Kanały Sprzedaży (Źródła) <InfoTip text="Revenue split by delivery apps vs POS" />
+              <PieChartIcon className="w-4 h-4" /> Kanały Sprzedaży (Źródła) <InfoTip text="Podział przychodu na aplikacje dostawcze i POS" />
             </h3>
             <div className="mt-4 h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -539,7 +540,7 @@ export default function DashboardClient({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              ⏱️ Analiza Godzinowa (Pełne godziny) <InfoTip text="Revenue distribution throughout the day to identify peak hours" />
+              ⏱️ Analiza Godzinowa (Pełne godziny) <InfoTip text="Rozkład przychodu w ciągu dnia do identyfikacji godzin szczytu" />
             </h3>
             <div className="mt-4 h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -556,7 +557,7 @@ export default function DashboardClient({
 
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-              📅 Dni Tygodnia <InfoTip text="Revenue distribution across days of the week" />
+              📅 Dni Tygodnia <InfoTip text="Rozkład przychodu według dni tygodnia" />
             </h3>
             <div className="mt-4 h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -575,7 +576,7 @@ export default function DashboardClient({
         {/* ═══════════════ STAFF PERFORMANCE ═══════════════ */}
         <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5 mt-6">
           <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2">
-            🧑‍🍳 Wyniki Personelu & Napiwki <InfoTip text="Revenue generation and gratuity % per employee" />
+            🧑‍🍳 Wyniki Personelu & Napiwki <InfoTip text="Przychód i procent napiwków według pracownika" />
           </h3>
           <div className="mt-4 h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -595,13 +596,13 @@ export default function DashboardClient({
           {/* BASKET ANALYSIS */}
           <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5">
             <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2 mb-4">
-              🛒 Analiza Koszyka (Basket Analysis) <InfoTip text="Behavioral insights based on entire orders/receipts" />
+              🛒 Analiza koszyka <InfoTip text="Wnioski zakupowe na podstawie całych zamówień i paragonów" />
             </h3>
             
             <div className="grid grid-cols-1 gap-3">
               <InsightCard
                 emoji="🍱"
-                title={`Attachment Rate: ${basketStats.attachmentRate.toFixed(1)}%`}
+                title={`Wskaźnik dobierania: ${basketStats.attachmentRate.toFixed(1)}%`}
                 text="Z taką częstotliwością klienci dobierają Napój lub Przystawkę do Dania Głównego."
                 accent="border-l-[#8b5e3c]"
               />
@@ -644,7 +645,7 @@ export default function DashboardClient({
         {/* ═══════════════ DATA TABLE ═══════════════ */}
         <div className="rounded-2xl border border-[#5a4335]/10 bg-[#f7f4ef] p-5 mt-6 mb-8">
           <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-[#7a6254] flex items-center gap-2 mb-4">
-            🗂️ Pełne dane z systemu POS <InfoTip text="Full point-of-sale transaction data for all products sold in March" />
+            🗂️ Pełne dane z systemu POS <InfoTip text="Pełne dane transakcyjne POS dla wszystkich produktów sprzedanych w marcu" />
           </h3>
           <div className="overflow-x-auto rounded-xl border border-[#5a4335]/10">
             <table className="w-full text-sm">

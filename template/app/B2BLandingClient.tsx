@@ -22,34 +22,34 @@ const modules = [
     label: "01 / ANALITYKA POS",
     title: "Twoje wyniki. Wreszcie czytelne.",
     text: "Wgraj pliki CSV z POS i zobacz przychody, trendy sprzedaży oraz dostępne dane o produktach. Przełączaj miesiące, zamiast otwierać kolejne arkusze.",
-    href: "/demo/panel_demo",
+    href: "/demo/panel",
     cta: "Sprawdź panel sprzedaży",
   },
   {
-    id: "kuchnia",
+    id: "kitchen",
     icon: ChefHat,
     label: "02 / KUCHNIA",
     title: "Dobre danie powinno też zarabiać.",
     text: "Połącz receptury ze składnikami z magazynu. Kontroluj koszt porcji, cenę sprzedaży, VAT, marżę, alergeny i kategorie. Zmieniasz cenę składnika — powiązane koszty przeliczają się.",
-    href: "/demo/kuchnia_demo",
+    href: "/demo/kitchen",
     cta: "Sprawdź koszty w kuchni",
   },
   {
-    id: "magazyn",
+    id: "inventory",
     icon: Package,
     label: "03 / MAGAZYN",
     title: "Wiesz, co kupujesz. I co tracisz.",
     text: "Od kawy i oleju po środki czystości. Dodawaj produkty, ceny za kilogram, litr, sztukę lub opakowanie. Zapisuj dostawy, zużycie, straty i notatki zakupowe. Porównuj miesiące.",
-    href: "/demo/magazyn_demo",
+    href: "/demo/inventory",
     cta: "Zajrzyj do magazynu",
   },
   {
-    id: "personel",
+    id: "staff",
     icon: Users,
     label: "04 / PERSONEL",
     title: "Zespół i grafik, który się zgadza.",
     text: "Dane pracowników, stanowiska, stawki godzinowe lub miesięczne i plan zmian. Zestawiaj dni, godziny oraz planowany koszt pracy w jednym widoku. Układaj grafik do trzech miesięcy.",
-    href: "/demo/personel_demo",
+    href: "/demo/staff",
     cta: "Zobacz grafik i wynagrodzenia",
   },
 ];
@@ -83,7 +83,7 @@ function Actions({ light = false }: { light?: boolean }) {
   return (
     <div className="landing-actions">
       <Link
-        href="/cennik"
+        href="/pricing"
         className={"landing-button " + (light ? "landing-button-light" : "")}
       >
         Wybierz subskrypcję <ArrowRight size={18} />
@@ -160,9 +160,9 @@ export default function B2BLandingClient() {
                 <m.icon size={18} />
                 {m.id === "panel"
                   ? "Sprzedaż"
-                  : m.id === "kuchnia"
+                  : m.id === "kitchen"
                     ? "Kuchnia"
-                    : m.id === "magazyn"
+                    : m.id === "inventory"
                       ? "Magazyn"
                       : "Personel"}
               </Link>
@@ -219,7 +219,7 @@ export default function B2BLandingClient() {
           </div>
         </section>
         <section
-          id="funkcje"
+          id="features"
           className="landing-section landing-product-section"
           aria-labelledby="features-title"
         >
@@ -263,7 +263,7 @@ export default function B2BLandingClient() {
                   >
                     {m.id === "panel" ? (
                       <LandingCharts compact />
-                    ) : m.id === "kuchnia" ? (
+                    ) : m.id === "kitchen" ? (
                       <>
                         <div className="landing-preview-top">
                           <span>Receptura · przykład</span>
@@ -302,7 +302,7 @@ export default function B2BLandingClient() {
                           <strong>3,40 zł</strong>
                         </div>
                       </>
-                    ) : m.id === "magazyn" ? (
+                    ) : m.id === "inventory" ? (
                       <>
                         <div className="landing-preview-top">
                           <span>Magazyn · przykład</span>
@@ -389,7 +389,7 @@ export default function B2BLandingClient() {
           </div>
         </section>
         <section
-          id="jak-to-dziala"
+          id="how-it-works"
           className="landing-section landing-wrap"
           aria-labelledby="steps-title"
         >
@@ -504,7 +504,7 @@ export default function B2BLandingClient() {
           </div>
         </section>
         <section
-          id="cennik"
+          id="pricing"
           className="landing-final"
           aria-labelledby="cta-title"
         >
@@ -533,8 +533,8 @@ export default function B2BLandingClient() {
         </div>
         <nav aria-label="Stopka">
           <Link href="/demo">Demo</Link>
-          <Link href="/polityka-prywatnosci">Prywatność</Link>
-          <Link href="/regulamin">Regulamin</Link>
+          <Link href="/privacy-policy">Prywatność</Link>
+          <Link href="/terms">Regulamin</Link>
         </nav>
       </footer>
     </div>

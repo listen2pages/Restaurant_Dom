@@ -8,12 +8,12 @@ export const money = (value: number) => formatMoney(value,getCurrency(), "en-GB"
 export const number = (value: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(value);
 export type DemoEmployee = { id: number; name: string; role: string; department: string; rate: number; avatar: string; joined: string };
 export const employees: DemoEmployee[] = [
-  { id: 1, name: 'Aleksandra Mazur', role: "Manager", department: "Management", rate: 48, avatar: '/staff/alex-morgan.avif', joined: '02.01.2026' },
-  { id: 2, name: 'Piotr Lis', role: "Head chef", department: "Kitchen", rate: 52, avatar: '/staff/jordan-blake.avif', joined: '01.09.2025' },
-  { id: 3, name: 'Katarzyna Nowak', role: "Chef", department: "Kitchen", rate: 38, avatar: '/staff/casey-nguyen.avif', joined: '15.01.2026' },
-  { id: 4, name: 'Michał Wójcik', role: "Waiter", department: "Dining room", rate: 32, avatar: '/staff/sam-carter.avif', joined: '28.12.2025' },
-  { id: 5, name: 'Julia Wiśniewska', role: "Cashier", department: "Dining room", rate: 33, avatar: '/staff/quinn-thompson.avif', joined: '05.02.2026' },
-  { id: 6, name: 'Tomasz Zieliński', role: "Supplier", department: "Deliveries", rate: 34, avatar: '/staff/dakota-hall.avif', joined: '23.12.2025' },
+  { id: 1, name: "Alex Morgan", role: "Manager", department: "Management", rate: 48, avatar: '/staff/alex-morgan.avif', joined: '02.01.2026' },
+  { id: 2, name: "Jordan Blake", role: "Head chef", department: "Kitchen", rate: 52, avatar: '/staff/jordan-blake.avif', joined: '01.09.2025' },
+  { id: 3, name: "Casey Nguyen", role: "Chef", department: "Kitchen", rate: 38, avatar: '/staff/casey-nguyen.avif', joined: '15.01.2026' },
+  { id: 4, name: "Sam Carter", role: "Waiter", department: "Dining room", rate: 32, avatar: '/staff/sam-carter.avif', joined: '28.12.2025' },
+  { id: 5, name: "Quinn Thompson", role: "Cashier", department: "Dining room", rate: 33, avatar: '/staff/quinn-thompson.avif', joined: '05.02.2026' },
+  { id: 6, name: "Dakota Hall", role: "Supplier", department: "Deliveries", rate: 34, avatar: '/staff/dakota-hall.avif', joined: '23.12.2025' },
 ];
 export type Shift = { date: string; start: string; end: string; breakMinutes: number };
 const patterns = [

@@ -57,7 +57,7 @@ test('middleware preserves visitors and directs subscribers without redirect loo
   assert.equal((await visit('/home')).headers.get('location'), 'http://localhost/login');
   user = { id: 'owner' };
   assert.equal((await visit('/demo')).status, 200);
-  assert.equal((await visit('/home/panel')).headers.get('location'), 'http://localhost/cennik');
+  assert.equal((await visit('/home/panel')).headers.get('location'), 'http://localhost/pricing');
   subscribed = true;
   assert.equal((await visit('/')).headers.get('location'), 'http://localhost/home');
   assert.equal((await visit('/login')).headers.get('location'), 'http://localhost/home');

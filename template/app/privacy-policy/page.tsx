@@ -5,17 +5,17 @@ export const metadata: Metadata = {
   description:
     'Dowiedz się jak chronimy Twoje dane, jakie informacje zbieramy i w jakich celach je przetwarzamy zgodnie z RODO.',
   alternates: {
-    canonical: '/polityka-prywatnosci',
+    canonical: '/privacy-policy',
   },
   openGraph: {
     title: 'Polityka Prywatności i Cookies | jedzeniewarszawa.pl',
     description:
       'Dowiedz się jak chronimy Twoje dane, jakie informacje zbieramy i w jakich celach je przetwarzamy zgodnie z RODO.',
-    url: 'https://www.jedzeniewarszawa.pl/polityka-prywatnosci',
+    url: 'https://www.jedzeniewarszawa.pl/privacy-policy',
   },
 };
 
-export default function PolitykaPrywatnosciPage() {
+export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12">

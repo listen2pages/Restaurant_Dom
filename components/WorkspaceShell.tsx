@@ -170,9 +170,9 @@ function WorkspaceFrame({ children }: { children: ReactNode }) {
   const links = [
     { href: '/home', label: w.overview, icon: LayoutDashboard },
     { href: '/home/panel', label: w.panel, icon: BarChart3 },
-    { href: '/home/kuchnia', label: w.kitchen, icon: ChefHat },
-    { href: '/home/magazyn', label: w.inventory, icon: Package },
-    { href: '/home/personel', label: w.staff, icon: Users },
+    { href: '/home/kitchen', label: w.kitchen, icon: ChefHat },
+    { href: '/home/inventory', label: w.inventory, icon: Package },
+    { href: '/home/staff', label: w.staff, icon: Users },
   ];
 
   const active =

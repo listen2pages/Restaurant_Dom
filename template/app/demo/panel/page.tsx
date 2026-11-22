@@ -31,12 +31,52 @@ const mapCategory = (english: string) => {
   switch (english || '') {
     case 'Starter': return 'Przystawki';
     case 'Ramen':
-    case 'Sushi': return 'Dania Glowne';
+    case 'Sushi': return 'Dania główne';
     case 'Beverage': return 'Napoje';
     case 'Alcohol': return 'Alkohol';
     default: return 'Inne';
   }
 };
+
+const mapPayment = (payment: string) => {
+  switch (payment.toLowerCase()) {
+    case 'card': return 'Karta';
+    case 'cash': return 'Gotówka';
+    case 'online': return 'Płatność online';
+    case 'blik': return 'BLIK';
+    default: return payment || 'Inne';
+  }
+};
+
+const mapEmployee = (employee: string) => {
+  if (!employee) return 'Nieznany';
+  if (employee.toLowerCase() === 'delivery') return 'Dostawa';
+  return employee;
+};
+
+const productLabels: Record<string, string> = {
+  'pistacjowy ramen': 'Ramen pistacjowy',
+  'asahi beer 0.33l': 'Piwo Asahi 0,33 l',
+  'gyoza pork': 'Gyoza z wieprzowiną',
+  'chicken nanban': 'Kurczak Nanban',
+  'set satomi (big)': 'Zestaw Satomi (duży)',
+  'set akane (1p)': 'Zestaw Akane (1 os.)',
+  'set haruko (2p)': 'Zestaw Haruko (2 os.)',
+  'sake 100ml': 'Sake 100 ml',
+  'futomaki salmon': 'Futomaki z łososiem',
+  'service fee': 'Opłata serwisowa',
+  'salmon nigiri': 'Nigiri z łososiem',
+  'salmon nigiri (2pcs)': 'Nigiri z łososiem (2 szt.)',
+  'still water 0.3l': 'Woda niegazowana 0,3 l',
+  'shoyu ramen': 'Shoyu Ramen',
+  'tonkotsu ramen': 'Tonkotsu Ramen',
+  'tantanmen classic': 'Tantanmen Classic',
+  'matcha latte': 'Matcha Latte',
+  'dragon maki': 'Dragon Maki',
+  'edamame': 'Edamame',
+};
+
+const mapProductName = (name: string) => productLabels[name.toLowerCase()] || name;
 
 export default async function RestaurantServerPage() {
   const filePath = path.join(process.cwd(), 'data', 'unified_sales.csv');
@@ -46,7 +86,7 @@ export default async function RestaurantServerPage() {
     fileContents = await fs.readFile(filePath, 'utf-8');
   } catch (err) {
     console.error('Failed to read unified_sales.csv', err);
-    return <div className="p-8 text-red-500 font-bold">Error: Cannot load unified_sales.csv data source.</div>;
+    return <div className="p-8 text-red-500 font-bold">Błąd: nie można wczytać przykładowych danych sprzedaży.</div>;
   }
   
   const lines = fileContents.split('\n').filter(line => line.trim() !== '');
@@ -68,14 +108,14 @@ export default async function RestaurantServerPage() {
     const receiptId = values[0]?.trim();
     const dateStr = values[1]?.trim(); // 2026-03-01
     const timeStr = values[2]?.trim(); // 12:15
-    const employeeStr = values[3]?.trim() || 'Nieznany';
-    const productName = values[4]?.trim();
+    const employeeStr = mapEmployee(values[3]?.trim() || '');
+    const productName = mapProductName(values[4]?.trim() || '');
     const categoryEnum = values[5]?.trim();
     const plu = parseInt(values[6], 10);
     const netPrice = parseNumber(values[7]);
     const vat = parseInt(values[8]?.replace('%', ''), 10) || 0;
     const gross = parseNumber(values[9]);
-    const paymentStr = values[10]?.trim() || 'Inne';
+    const paymentStr = mapPayment(values[10]?.trim() || '');
     const tipVal = parseNumber(values[11]);
     const sourceStr = values[12]?.trim() || 'POS';
 
@@ -193,7 +233,7 @@ export default async function RestaurantServerPage() {
 
   for (const r of receiptsArr) {
       totalItemsInAllReceipts += r.items;
-      if (r.categories.has('Dania Glowne')) {
+      if (r.categories.has('Dania główne')) {
           daniaGlowneCount++;
           if (r.categories.has('Przystawki') || r.categories.has('Napoje')) {
               attachmentsCount++;

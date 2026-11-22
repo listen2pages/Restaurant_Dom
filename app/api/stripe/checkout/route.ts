@@ -27,16 +27,16 @@ export async function GET(request: NextRequest) {
   const locale = requestLocale(request);
   const origin = siteOrigin(request.nextUrl.origin);
   const page = (path: string) => origin + localizedPath(path, locale);
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return redirect(page('/cennik'));
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return redirect(page('/pricing'));
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return redirect(page('/login?next=' + encodeURIComponent('/cennik')));
+  if (!user) return redirect(page('/login?next=' + encodeURIComponent('/pricing')));
 
   try {
     if (await isSubscriber(supabase, user.id)) return redirect(page('/home'));
   } catch {
-    return redirect(page('/cennik?checkout=error'));
+    return redirect(page('/pricing?checkout=error'));
   }
 
   const interval = request.nextUrl.searchParams.get('interval') === 'year' ? 'year' : 'month';
@@ -64,11 +64,11 @@ export async function GET(request: NextRequest) {
         trial_period_days: config.trialDays > 0 ? config.trialDays : undefined,
       },
       success_url: page('/home') + '?checkout=success',
-      cancel_url: page('/cennik') + '?checkout=cancelled',
+      cancel_url: page('/pricing') + '?checkout=cancelled',
     });
     return redirect(session.url);
   } catch (error) {
     console.error('Stripe checkout failed', error instanceof Error ? error.message : error);
-    return redirect(page('/cennik?checkout=error'));
+    return redirect(page('/pricing?checkout=error'));
   }
 }

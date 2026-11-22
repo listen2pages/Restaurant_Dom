@@ -328,3 +328,141 @@ Lub 2 miesiące gratis rocznie.|Or 2 months free yearly.|Или 2 месяца �
 Pełny dostęp do wszystkich czterech modułów od pierwszego dnia. Wybierz rozliczenie miesięczne ($99) lub roczne ($990) i anuluj kiedy chcesz.|Full access to all four modules from day one. Choose monthly ($99) or yearly ($990) billing and cancel anytime.|Полный доступ ко всем четырём модулям с первого дня. Выберите ежемесячную ($99) или годовую ($990) оплату и отменяйте в любой момент.
 Bezpieczna płatność przez Stripe · bez umów długoterminowych · anuluj kiedy chcesz|Secure payment via Stripe · no long-term contracts · cancel anytime|Безопасная оплата через Stripe · без долгосрочных контрактов · отмена в любой момент
 Subskrypcja w cenie $99 / miesiąc (lub $990 / rok z 2 miesiącami gratis) odnawia się automatycznie i może zostać anulowana w dowolnym momencie przed końcem bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo.|The subscription at $99 / month (or $990 / year with 2 months free) renews automatically and can be cancelled at any time before the end of the current billing period via the Stripe billing portal or by email.|Подписка стоимостью $99 / месяц (или $990 / год с 2 месяцами бесплатно) продлевается автоматически и может быть отменена в любой момент до окончания текущего расчётного периода через платёжный портал Stripe или по электронной почте.
+Zakup / dostawa|Purchase / delivery|Закупка / поставка
+Sb|Sat|Сб
+pozycji…|items…|позиций…
+ pozycji…| items…| позиций…
+(szacowana cena)|(estimated price)|(оценочная цена)
+— szacunek rynkowy|— market estimate|— рыночная оценка
+od 0 do 100 000|from 0 to 100,000|от 0 до 100 000
+min|min|мин
+Stawka brutto / |Gross rate / |Ставка до вычетов / 
+Sprawdzanie cen rynkowych. Pozostało: |Checking market prices. Remaining: |Проверка рыночных цен. Осталось: 
+Stany, zużycie, odpady i ich wartość.|Stock, usage, waste and their value.|Остатки, расход, отходы и их стоимость.
+Przychód brutto ze wszystkich produktów sprzedanych w marcu|Gross revenue including tax for all items sold in March|Выручка с налогом по всем товарам, проданным в марте
+Zarejestrowane kwoty podatku według stawek w danych przykładowych|Recorded tax amounts grouped by the rates in the sample data|Суммы налога по ставкам из примера данных
+Łączna liczba wszystkich produktów sprzedanych w marcu|Total quantity of all products sold during March|Общее количество товаров, проданных в марте
+Średnia cena brutto za pozycję (przychód całkowity / sprzedane sztuki)|Average gross price per item (total revenue / items sold)|Средняя цена с налогом за позицию (общая выручка / проданные единицы)
+Podział przychodu według kategorii produktów; stawki podatku nie określają jedzenia ani napojów|Revenue split by product category; tax rates do not determine food or drinks|Распределение выручки по категориям товаров; ставки налога не определяют еду или напитки
+Produkty według łącznego przychodu brutto w marcu|Products ranked by total gross revenue in March|Товары по общей выручке с налогом за март
+Produkty według łącznej liczby sprzedanych sztuk w marcu|Products ranked by total units sold in March|Товары по количеству проданных единиц за март
+Porównanie przychodu brutto i netto dla każdej pozycji menu|Gross vs net revenue for each menu item|Сравнение выручки с налогом и без налога по каждой позиции меню
+Podział przychodu brutto na kategorie jedzenia i napojów|How total gross revenue is split across food & beverage categories|Распределение выручки с налогом по категориям еды и напитков
+Dzienny rozkład sprzedaży na podstawie dat z POS|Real daily distribution calculated from POS dates|Дневное распределение продаж по датам из POS
+Kwoty podatku według stawek z przykładowych danych|Tax amounts grouped by the rates supplied in the sample data|Суммы налога по ставкам из примера данных
+Zbiorcze wskaźniki efektywności dla każdej kategorii produktów|Summary performance metrics for each product category|Сводные показатели эффективности по каждой категории товаров
+Podział przychodu na aplikacje dostawcze i POS|Revenue split by delivery apps vs POS|Распределение выручки между сервисами доставки и POS
+Rozkład przychodu w ciągu dnia do identyfikacji godzin szczytu|Revenue distribution throughout the day to identify peak hours|Распределение выручки в течение дня для определения пиковых часов
+Rozkład przychodu według dni tygodnia|Revenue distribution across days of the week|Распределение выручки по дням недели
+Przychód i procent napiwków według pracownika|Revenue generation and tip % per employee|Выручка и процент чаевых по каждому сотруднику
+Wnioski zakupowe na podstawie całych zamówień i paragonów|Behavioral insights based on entire orders and receipts|Поведенческие выводы на основе полных заказов и чеков
+Pełne dane transakcyjne POS dla wszystkich produktów sprzedanych w marcu|Full point-of-sale transaction data for all products sold in March|Полные данные POS по всем товарам, проданным в марте
+Wskaźnik dobierania: |Attachment rate: |Доля добавлений: 
+Błąd: nie można wczytać przykładowych danych sprzedaży.|Error: Cannot load sample sales data.|Ошибка: не удалось загрузить пример данных о продажах.
+Karta|Card|Карта
+Gotówka|Cash|Наличные
+Płatność online|Online|Онлайн
+Dostawa|Delivery|Доставка
+Ramen pistacjowy|Pistachio Ramen|Фисташковый рамен
+Piwo Asahi 0,33 l|Asahi Beer 0.33L|Пиво Asahi 0,33 л
+Gyoza z wieprzowiną|Pork Gyoza|Гёдза со свининой
+Kurczak Nanban|Chicken Nanban|Курица Нанбан
+Zestaw Satomi (duży)|Set Satomi (Large)|Сет Сатоми (большой)
+Zestaw Akane (1 os.)|Set Akane (1p)|Сет Аканэ (1 перс.)
+Zestaw Haruko (2 os.)|Set Haruko (2p)|Сет Харуко (2 перс.)
+Sake 100 ml|Sake 100 ml|Саке 100 мл
+Futomaki z łososiem|Salmon Futomaki|Футомаки с лососем
+Opłata serwisowa|Service Fee|Сервисный сбор
+Nigiri z łososiem|Salmon Nigiri|Нигири с лососем
+Nigiri z łososiem (2 szt.)|Salmon Nigiri (2 pcs)|Нигири с лососем (2 шт.)
+Woda niegazowana 0,3 l|Still Water 0.3L|Вода без газа 0,3 л
+Shoyu Ramen|Shoyu Ramen|Сёю рамен
+Tonkotsu Ramen|Tonkotsu Ramen|Тонкоцу рамен
+Tantanmen Classic|Tantanmen Classic|Тантанмэн классик
+Matcha Latte|Matcha Latte|Матча латте
+Dragon Maki|Dragon Maki|Дракон маки
+Edamame|Edamame|Эдамаме
+Kalamansi / limonka|Calamansi / lime|Каламанси / лайм
+Mieszanka|Mixed|Смесь
+Mikrolistki|Microgreens|Микрозелень
+Zestaw shotów|Shot selection|Набор шотов
+1 szt. ≈ 2,00|1 pc ≈ 2.00|1 шт. ≈ 2,00
+1kg = 15,00 PLN|1 kg = 15.00|1 кг = 15,00
+125g = 5,00 PLN|125 g = 5.00|125 г = 5,00
+100g = 12,00 PLN|100 g = 12.00|100 г = 12,00
+10 szt = 12,00 PLN|10 pcs = 12.00|10 шт. = 12,00
+500g = 4,00 PLN|500 g = 4.00|500 г = 4,00
+400g = 8,00 PLN|400 g = 8.00|400 г = 8,00
+1L = 9,00 PLN|1 L = 9.00|1 л = 9,00
+1kg = 2,50 PLN|1 kg = 2.50|1 кг = 2,50
+20g = 4,00 PLN|20 g = 4.00|20 г = 4,00
+300g bochenek = 8,00 PLN|300 g loaf = 8.00|Буханка 300 г = 8,00
+100g = 6,00 PLN|100 g = 6.00|100 г = 6,00
+1kg = 80,00 PLN|1 kg = 80.00|1 кг = 80,00
+100g = 5,00 PLN|100 g = 5.00|100 г = 5,00
+1kg = 12,00 PLN|1 kg = 12.00|1 кг = 12,00
+1kg = 4,00 PLN|1 kg = 4.00|1 кг = 4,00
+200g = 8,00 PLN|200 g = 8.00|200 г = 8,00
+200g = 7,00 PLN|200 g = 7.00|200 г = 7,00
+300g = 6,00 PLN|300 g = 6.00|300 г = 6,00
+400g = 45,00 PLN|400 g = 45.00|400 г = 45,00
+43g = 12,00 PLN|43 g = 12.00|43 г = 12,00
+1 szt = 2,00 PLN|1 pc = 2.00|1 шт. = 2,00
+50g = 3,00 PLN|50 g = 3.00|50 г = 3,00
+250ml = 14,00 PLN|250 ml = 14.00|250 мл = 14,00
+50g = 8,00 PLN|50 g = 8.00|50 г = 8,00
+500g = 7,00 PLN|500 g = 7.00|500 г = 7,00
+500g = 22,00 PLN|500 g = 22.00|500 г = 22,00
+500ml = 5,00 PLN|500 ml = 5.00|500 мл = 5,00
+1L = 4,00 PLN|1 L = 4.00|1 л = 4,00
+1kg = 3,00 PLN|1 kg = 3.00|1 кг = 3,00
+500ml = 18,00 PLN|500 ml = 18.00|500 мл = 18,00
+10g = 3,00 PLN|10 g = 3.00|10 г = 3,00
+1kg = 140,00 PLN|1 kg = 140.00|1 кг = 140,00
+50ml = 30,00 PLN|50 ml = 30.00|50 мл = 30,00
+10 jajek = 12,00 PLN|10 eggs = 12.00|10 яиц = 12,00
+100g = 10,00 PLN|100 g = 10.00|100 г = 10,00
+150ml = 8,00 PLN|150 ml = 8.00|150 мл = 8,00
+60ml = 12,00 PLN|60 ml = 12.00|60 мл = 12,00
+500ml = 12,00 PLN|500 ml = 12.00|500 мл = 12,00
+1kg = 8,00 PLN|1 kg = 8.00|1 кг = 8,00
+1L = 3,00 PLN|1 L = 3.00|1 л = 3,00
+700ml = 60,00 PLN|700 ml = 60.00|700 мл = 60,00
+500ml = 35,00 PLN|500 ml = 35.00|500 мл = 35,00
+500ml = 40,00 PLN|500 ml = 40.00|500 мл = 40,00
+500ml = 15,00 PLN|500 ml = 15.00|500 мл = 15,00
+500ml = 30,00 PLN|500 ml = 30.00|500 мл = 30,00
+200ml = 5,00 PLN|200 ml = 5.00|200 мл = 5,00
+750ml = 35,00 PLN|750 ml = 35.00|750 мл = 35,00
+4 plastry z 1 szt (2,00 PLN)|4 slices from 1 orange (2.00)|4 ломтика из 1 шт. (2,00)
+700ml = 55,00 PLN|700 ml = 55.00|700 мл = 55,00
+1 cytryna ≈ 1,50 PLN|1 lemon ≈ 1.50|1 лимон ≈ 1,50
+raport_sprzedazy_marzec.xlsx|march_sales_report.xlsx|otchet_prodazh_mart.xlsx
+koszty_personelu_v2.csv|staff_costs_v2.csv|rashody_personal_v2.csv
+24 KB|24 KB|24 КБ
+12 KB|12 KB|12 КБ
+Aleksandra Mazur|Alex Morgan|Александра Морозова
+Piotr Lis|Jordan Blake|Пётр Соколов
+Katarzyna Nowak|Casey Nguyen|Екатерина Новикова
+Michał Wójcik|Sam Carter|Михаил Волков
+Julia Wiśniewska|Quinn Thompson|Юлия Смирнова
+Tomasz Zieliński|Dakota Hall|Дмитрий Орлов
+Dodaj dane Supabase, aby włączyć logowanie.|Add the Supabase credentials to enable sign-in.|Добавьте ключи Supabase для входа.
+Drugi plik nie jest łączony:|Second file is not joined:|Второй файл не связан:
+Nieprawidłowe pole: |Invalid field: |Некорректное поле: 
+Nieprawidłowa liczba: |Invalid number: |Некорректное число: 
+brak odpowiadającego rekordu w drugim pliku.|no matching record in the second file.|нет соответствующей записи во втором файле.
+brak lub zerowa ilość.|missing or zero quantity.|отсутствует или нулевое количество.
+brak kwoty brutto.|missing gross amount.|нет суммы с налогом.
+brak nazwy i kodu produktu.|missing product name and code.|нет названия и кода товара.
+brak identyfikatora paragonu.|missing receipt ID.|нет ID чека.
+liczba komórek nie zgadza się z nagłówkiem.|cell count does not match header.|число столбцов не совпадает с заголовком.
+Brak kategorii|No category|Без категории
+Brak pracownika|No employee|Без сотрудника
+Brak źródła|No source|Без источника
+Brak płatności|No payment method|Без способа оплаты
+Poniedziałek|Monday|Понедельник
+Środa|Wednesday|Среда
+Piątek|Friday|Пятница
+Sobota|Saturday|Суббота
+· Receptura na|· Recipe for|· Рецептура на

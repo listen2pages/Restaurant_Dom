@@ -58,32 +58,82 @@ const nextConfig: NextConfig = {
     const routes = [
       {
         source: '/restauranthome',
-        destination: '/demo/panel_demo',
+        destination: '/demo/panel',
         permanent: true,
       },
       {
         source: '/menu',
-        destination: '/demo/kuchnia_demo',
+        destination: '/demo/kitchen',
         permanent: true,
       },
       {
         source: '/staff',
-        destination: '/demo/personel_demo',
+        destination: '/demo/staff',
         permanent: true,
       },
       {
         source: '/magazyn',
-        destination: '/demo/magazyn_demo',
+        destination: '/demo/inventory',
         permanent: true,
       },
       {
         source: '/inventory',
-        destination: '/demo/magazyn_demo',
+        destination: '/demo/inventory',
         permanent: true,
       },
       {
         source: '/home/zapasy',
-        destination: '/home/magazyn',
+        destination: '/home/inventory',
+        permanent: true,
+      },
+      {
+        source: '/cennik',
+        destination: '/pricing',
+        permanent: true,
+      },
+      {
+        source: '/polityka-prywatnosci',
+        destination: '/privacy-policy',
+        permanent: true,
+      },
+      {
+        source: '/regulamin',
+        destination: '/terms',
+        permanent: true,
+      },
+      {
+        source: '/demo/panel_demo',
+        destination: '/demo/panel',
+        permanent: true,
+      },
+      {
+        source: '/demo/kuchnia_demo',
+        destination: '/demo/kitchen',
+        permanent: true,
+      },
+      {
+        source: '/demo/personel_demo',
+        destination: '/demo/staff',
+        permanent: true,
+      },
+      {
+        source: '/demo/magazyn_demo',
+        destination: '/demo/inventory',
+        permanent: true,
+      },
+      {
+        source: '/home/kuchnia',
+        destination: '/home/kitchen',
+        permanent: true,
+      },
+      {
+        source: '/home/magazyn',
+        destination: '/home/inventory',
+        permanent: true,
+      },
+      {
+        source: '/home/personel',
+        destination: '/home/staff',
         permanent: true,
       },
     ];

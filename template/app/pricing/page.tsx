@@ -22,6 +22,7 @@ const PORTAL_HREF = '/api/stripe/portal';
 
 const features = [
   {
+    key: 'panel',
     icon: BarChart3,
     label: '01 / ANALITYKA POS',
     title: 'Twoje wyniki. Wreszcie czytelne.',
@@ -33,6 +34,7 @@ const features = [
     ],
   },
   {
+    key: 'kitchen',
     icon: ChefHat,
     label: '02 / KUCHNIA',
     title: 'Dobre danie powinno też zarabiać.',
@@ -44,6 +46,7 @@ const features = [
     ],
   },
   {
+    key: 'inventory',
     icon: Package,
     label: '03 / MAGAZYN',
     title: 'Wiesz, co kupujesz. I co tracisz.',
@@ -55,6 +58,7 @@ const features = [
     ],
   },
   {
+    key: 'staff',
     icon: Users,
     label: '04 / PERSONEL',
     title: 'Zespół i grafik, który się zgadza.',
@@ -67,7 +71,7 @@ const features = [
   },
 ];
 
-export default function CennikPage() {
+export default function PricingPage() {
   const [billing, setBilling] = useState<'month' | 'year'>('month');
   const checkoutHref = billing === 'year' ? CHECKOUT_YEARLY_HREF : CHECKOUT_MONTHLY_HREF;
   const stripeLink = billing === 'year' ? STRIPE_YEARLY_LINK : STRIPE_LINK;
@@ -83,7 +87,7 @@ export default function CennikPage() {
               <span className="landing-dot" />
               JEDEN PLAN. PEŁNE NARZĘDZIE.
             </span>
-            <h1 id="cennik-h1" style={{ fontSize: 20, marginTop: 26, marginBottom: 13 }}>
+            <h1 id="pricing-h1" style={{ fontSize: 20, marginTop: 26, marginBottom: 13 }}>
               jedzenie warszawa
             </h1>
             <h2 style={{ fontSize: 'clamp(38px,4vw,58px)', lineHeight: 1.1 }}>
@@ -312,7 +316,7 @@ export default function CennikPage() {
 
           <div className="landing-modules">
             {features.map(f => (
-              <article key={f.label} className={`landing-module landing-module-${f.label.split('/')[1].trim().toLowerCase()}`}>
+              <article key={f.key} className={`landing-module landing-module-${f.key}`}>
                 <div className="landing-module-copy">
                   <span className="landing-eyebrow">
                     <f.icon size={18} />
@@ -373,8 +377,8 @@ export default function CennikPage() {
         </div>
         <nav aria-label="Stopka">
           <Link href="/demo">Demo</Link>
-          <Link href="/polityka-prywatnosci">Prywatność</Link>
-          <Link href="/regulamin">Regulamin</Link>
+          <Link href="/privacy-policy">Prywatność</Link>
+          <Link href="/terms">Regulamin</Link>
         </nav>
       </footer>
     </div>

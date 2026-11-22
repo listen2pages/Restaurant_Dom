@@ -129,7 +129,7 @@ export default function LandingCharts({
                   />
                   <Bar
                     dataKey="value"
-                    name="Przychód"
+                    name="Выручка"
                     fill="#b87333"
                     radius={[8, 8, 0, 0]}
                     maxBarSize={60}
@@ -189,7 +189,7 @@ export default function LandingCharts({
                   <Area
                     type="monotone"
                     dataKey="revenue"
-                    name="Przychód brutto"
+                    name="Выручка с НДС"
                     stroke="#b87333"
                     strokeWidth={3}
                     fill="url(#landing-revenue-fill)"

@@ -80,35 +80,50 @@ export async function middleware(request: NextRequest) {
   let destination: string | null = null;
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      {
-        cookies: {
-          getAll: () => request.cookies.getAll(),
-          setAll(values) {
-            values.forEach(({ name, value }) => request.cookies.set(name, value));
-            response = makeResponse();
-            values.forEach(({ name, value, options }) =>
-              response.cookies.set(name, value, options),
-            );
+    let supabase: ReturnType<typeof createServerClient> | null = null;
+    let user: { id: string } | null = null;
+    try {
+      supabase = createServerClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        {
+          cookies: {
+            getAll: () => request.cookies.getAll(),
+            setAll(values) {
+              values.forEach(({ name, value }) => request.cookies.set(name, value));
+              response = makeResponse();
+              values.forEach(({ name, value, options }) =>
+                response.cookies.set(name, value, options),
+              );
+            },
           },
         },
-      },
-    );
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+      );
+      const authResult = await supabase.auth.getUser();
+      user = authResult?.data?.user ?? null;
+    } catch {
+      if (privatePage) {
+        const unavailable = new NextResponse(
+          {
+            en: 'Cannot verify your session. Try again.',
+            pl: 'Nie można zweryfikować sesji. Spróbuj ponownie.',
+            ru: 'Не удалось проверить сессию. Попробуйте снова.',
+          }[locale],
+          { status: 503 },
+        );
+        response.cookies.getAll().forEach(cookie => unavailable.cookies.set(cookie));
+        return applySecurityHeaders(unavailable, request);
+      }
+    }
 
     if (!user && privatePage) {
       destination = '/login';
     }
 
-    if (user && (privatePage || ['/', '/login', '/demo'].includes(path))) {
+    if (user && supabase && (privatePage || ['/', '/login', '/demo'].includes(path))) {
       try {
         const subscribed = await isSubscriber(supabase, user.id);
-        if (privatePage && !subscribed) destination = '/cennik';
+        if (privatePage && !subscribed) destination = '/pricing';
         if (!privatePage && subscribed) destination = '/home';
       } catch {
         if (privatePage) {

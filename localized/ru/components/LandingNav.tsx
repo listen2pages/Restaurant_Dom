@@ -19,9 +19,9 @@ type Profile = {
 /**
  * Shared public & marketing navigation bar.
  *
- * Shown on all public marketing and legal routes (`/`, `/demo`, `/login`, `/cennik`,
- * `/polityka-prywatnosci`, `/regulamin`) for both visitors and signed-in accounts so
- * non-subscribers on `/cennik` can still switch languages, manage billing, or sign out.
+ * Shown on all public marketing and legal routes (`/`, `/demo`, `/login`, `/pricing`,
+ * `/privacy-policy`, `/terms`) for both visitors and signed-in accounts so
+ * non-subscribers on `/pricing` can still switch languages, manage billing, or sign out.
  */
 export default function LandingNav() {
   const pathname = usePathname();
@@ -95,7 +95,7 @@ export default function LandingNav() {
 
   if (pathname?.startsWith('/home')) return null;
 
-  const publicRoutes = ['/', '/demo', '/login', '/cennik', '/polityka-prywatnosci', '/regulamin'];
+  const publicRoutes = ['/', '/demo', '/login', '/pricing', '/privacy-policy', '/terms'];
   const isPublicRoute = publicRoutes.includes(pathname ?? '');
 
   if (!isPublicRoute) {
@@ -139,12 +139,12 @@ export default function LandingNav() {
       <nav aria-label="Главная навигация" className="landing-desktop-nav">
         {isHomepage && (
           <>
-            <Link href="#funkcje">{"Возможности"}</Link>
-            <Link href="#jak-to-dziala">{"Как это работает"}</Link>
+            <Link href="#features">{"Возможности"}</Link>
+            <Link href="#how-it-works">{"Как это работает"}</Link>
           </>
         )}
         <Link href="/demo">{"Демо"}</Link>
-        <Link href="/cennik">{"Тарифы"}</Link>
+        <Link href="/pricing">{"Тарифы"}</Link>
       </nav>
 
       <div className="landing-nav-actions">
@@ -344,7 +344,7 @@ export default function LandingNav() {
           <>
             <Link href="/login" className="landing-login">
               {" Войти "}</Link>
-            <Link href="/cennik" className="landing-button">
+            <Link href="/pricing" className="landing-button">
               {" Выбрать тариф "}<ArrowRight size={16} />
             </Link>
           </>

@@ -1,6 +1,7 @@
 'use client';
 import { fetch } from '@/i18n/fetch';
 import {getSettings} from '@/utils/global-settings';
+import {translate} from '@/i18n/translate';
 
 import Link from "@/i18n/navigation";
 import { useEffect, useRef, useState, type RefObject } from 'react';
@@ -27,7 +28,7 @@ export default function HomeClient() {
   }, []);
   async function upload(file: File) {
     const invalid = validateUpload(file.name, file.size, files);
-    if (invalid) { setError(invalid); return; }
+    if (invalid) { setError(translate(invalid, "en")); return; }
     setBusy(true); setError(''); setNotice('');
     try {
       const body = new FormData(); body.append('file', file);

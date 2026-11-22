@@ -13,13 +13,13 @@ function LoginContent() {
   const [loginError, setLoginError] = useState('');
 
   const handleGoogleLogin = async () => {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) { setLoginError('Add the Supabase credentials to enable sign-in.'); return; }
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) { setLoginError('Dodaj dane Supabase, aby włączyć logowanie.'); return; }
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         // This tells Supabase where to send the user after a successful login
-        redirectTo: `${window.location.origin}/auth/callback?locale=pl&next=${encodeURIComponent(searchParams.get('next') || '/cennik')}`,
+        redirectTo: `${window.location.origin}/auth/callback?locale=pl&next=${encodeURIComponent(searchParams.get('next') || '/pricing')}`,
       }
     });
     if (error) setLoginError('Nie udało się rozpocząć logowania. Spróbuj ponownie.');
@@ -78,7 +78,7 @@ function LoginContent() {
       </div>
       <div className="px-8 py-5 bg-brand-dark-beige/50 border-t-2 border-brand-green/5 text-center">
         <p className="text-[11px] text-brand-brown/50">
-          {" Logując się, akceptujesz nasz "}<Link href="/regulamin" className="underline hover:text-brand-green">{"Regulamin"}</Link> {" oraz "}<Link href="/polityka-prywatnosci" className="underline hover:text-brand-green">{"Politykę Prywatności"}</Link>.
+          {" Logując się, akceptujesz nasz "}<Link href="/terms" className="underline hover:text-brand-green">{"Regulamin"}</Link> {" oraz "}<Link href="/privacy-policy" className="underline hover:text-brand-green">{"Politykę Prywatności"}</Link>.
         </p>
       </div>
     </div>

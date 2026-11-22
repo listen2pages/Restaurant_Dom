@@ -1,5 +1,6 @@
 'use client';
 import {useRegionalSettings} from '@/i18n/useRegionalSettings';
+import {unitShort} from '@/i18n/units';
 import {formatMoney,getCurrency} from '@/utils/global-settings';
 
 
@@ -49,7 +50,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Parmezan', ilosc: '20', jednostka: 'g', cenaSkładnika: 2.40, notatka: '100g = 12,00 PLN' },
       { nazwa: 'Jajka', ilosc: '2', jednostka: 'szt', cenaSkładnika: 2.40, notatka: '10 szt = 12,00 PLN' },
       { nazwa: 'Bułka tarta', ilosc: '60', jednostka: 'g', cenaSkładnika: 0.48, notatka: '500g = 4,00 PLN' },
-      { nazwa: 'Calamansi / limonka', ilosc: '30', jednostka: 'ml', cenaSkładnika: 2.00, notatka: '1 szt ≈ 2,00 PLN' },
+      { nazwa: 'Kalamansi / limonka', ilosc: '30', jednostka: 'ml', cenaSkładnika: 2.00, notatka: '1 szt. ≈ 2,00' },
       { nazwa: 'Majonez', ilosc: '40', jednostka: 'g', cenaSkładnika: 0.80, notatka: '400g = 8,00 PLN' },
       { nazwa: 'Czosnek', ilosc: '5', jednostka: 'g', cenaSkładnika: 0.30, notatka: '50g główka = 3,00 PLN' },
       { nazwa: 'Olej do smażenia', ilosc: '200', jednostka: 'ml', cenaSkładnika: 1.80, notatka: '1L = 9,00 PLN' },
@@ -78,7 +79,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Musztarda Dijon', ilosc: '15', jednostka: 'g', cenaSkładnika: 0.60, notatka: '200g = 8,00 PLN' },
       { nazwa: 'Masło', ilosc: '15', jednostka: 'g', cenaSkładnika: 0.53, notatka: '200g = 7,00 PLN' },
       { nazwa: 'Korniszony', ilosc: '20', jednostka: 'g', cenaSkładnika: 0.40, notatka: '300g = 6,00 PLN' },
-      { nazwa: 'Sól / pieprz', ilosc: '3', jednostka: 'g', cenaSkładnika: 0.05, notatka: 'Mix' },
+      { nazwa: 'Sól / pieprz', ilosc: '3', jednostka: 'g', cenaSkładnika: 0.05, notatka: 'Mieszanka' },
     ],
   },
   {
@@ -101,7 +102,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Olej sezamowy', ilosc: '10', jednostka: 'ml', cenaSkładnika: 0.56, notatka: '250ml = 14,00 PLN' },
       { nazwa: 'Sól', ilosc: '2', jednostka: 'g', cenaSkładnika: 0.01, notatka: '1kg = 2,50 PLN' },
       { nazwa: 'Sezam', ilosc: '5', jednostka: 'g', cenaSkładnika: 0.25, notatka: '100g = 5,00 PLN' },
-      { nazwa: 'Microgreens', ilosc: '10', jednostka: 'g', cenaSkładnika: 1.60, notatka: '50g = 8,00 PLN' },
+      { nazwa: 'Mikrolistki', ilosc: '10', jednostka: 'g', cenaSkładnika: 1.60, notatka: '50g = 8,00 PLN' },
     ],
   },
   {
@@ -129,7 +130,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Oliwa z oliwek', ilosc: '15', jednostka: 'ml', cenaSkładnika: 0.54, notatka: '500ml = 18,00 PLN' },
       { nazwa: 'Oregano suszone', ilosc: '2', jednostka: 'g', cenaSkładnika: 0.60, notatka: '10g = 3,00 PLN' },
       { nazwa: 'Bazylia świeża', ilosc: '5', jednostka: 'g', cenaSkładnika: 1.00, notatka: '20g = 4,00 PLN' },
-      { nazwa: 'Sól / pieprz', ilosc: '4', jednostka: 'g', cenaSkładnika: 0.05, notatka: 'Mix' },
+      { nazwa: 'Sól / pieprz', ilosc: '4', jednostka: 'g', cenaSkładnika: 0.05, notatka: 'Mieszanka' },
     ],
   },
   {
@@ -155,7 +156,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Tabasco', ilosc: '2', jednostka: 'ml', cenaSkładnika: 0.40, notatka: '60ml = 12,00 PLN' },
       { nazwa: 'Ziemniaki (frytki)', ilosc: '200', jednostka: 'g', cenaSkładnika: 0.60, notatka: '1kg = 3,00 PLN' },
       { nazwa: 'Olej do smażenia', ilosc: '150', jednostka: 'ml', cenaSkładnika: 1.35, notatka: '1L = 9,00 PLN' },
-      { nazwa: 'Sól / pieprz', ilosc: '4', jednostka: 'g', cenaSkładnika: 0.05, notatka: 'Mix' },
+      { nazwa: 'Sól / pieprz', ilosc: '4', jednostka: 'g', cenaSkładnika: 0.05, notatka: 'Mieszanka' },
     ],
   },
   {
@@ -175,12 +176,12 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Syrop cukrowy', ilosc: '30', jednostka: 'ml', cenaSkładnika: 0.72, notatka: '500ml = 12,00 PLN' },
       { nazwa: 'Ogórek', ilosc: '30', jednostka: 'g', cenaSkładnika: 0.24, notatka: '1kg = 8,00 PLN' },
       { nazwa: 'Woda gazowana', ilosc: '150', jednostka: 'ml', cenaSkładnika: 0.45, notatka: '1L = 3,00 PLN' },
-      { nazwa: 'Lód', ilosc: '100', jednostka: 'g', cenaSkładnika: 0.30, notatka: 'Estimated' },
+      { nazwa: 'Lód', ilosc: '100', jednostka: 'g', cenaSkładnika: 0.30, notatka: 'Szacunek' },
     ],
   },
   {
     id: 2002,
-    nazwa: 'Set Shotow',
+    nazwa: 'Zestaw shotów',
     kategoria: 'Alkohol',
     cena: 72.00,
     vat: 23,
@@ -197,7 +198,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Grenadina', ilosc: '20', jednostka: 'ml', cenaSkładnika: 0.60, notatka: '500ml = 15,00 PLN' },
       { nazwa: 'Blue Curaçao', ilosc: '30', jednostka: 'ml', cenaSkładnika: 1.80, notatka: '500ml = 30,00 PLN' },
       { nazwa: 'Śmietanka 30%', ilosc: '20', jednostka: 'ml', cenaSkładnika: 0.50, notatka: '200ml = 5,00 PLN' },
-      { nazwa: 'Lód', ilosc: '150', jednostka: 'g', cenaSkładnika: 0.45, notatka: 'Estimated' },
+      { nazwa: 'Lód', ilosc: '150', jednostka: 'g', cenaSkładnika: 0.45, notatka: 'Szacunek' },
     ],
   },
   {
@@ -216,7 +217,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Prosecco', ilosc: '75', jednostka: 'ml', cenaSkładnika: 3.50, notatka: '750ml = 35,00 PLN' },
       { nazwa: 'Woda gazowana', ilosc: '50', jednostka: 'ml', cenaSkładnika: 0.15, notatka: '1L = 3,00 PLN' },
       { nazwa: 'Pomarańcza (plaster)', ilosc: '1', jednostka: 'szt', cenaSkładnika: 0.50, notatka: '4 plastry z 1 szt (2,00 PLN)' },
-      { nazwa: 'Lód', ilosc: '100', jednostka: 'g', cenaSkładnika: 0.30, notatka: 'Estimated' },
+      { nazwa: 'Lód', ilosc: '100', jednostka: 'g', cenaSkładnika: 0.30, notatka: 'Szacunek' },
     ],
   },
   {
@@ -235,7 +236,7 @@ const menuItems: MenuItem[] = [
       { nazwa: 'Bazylia świeża', ilosc: '15', jednostka: 'g', cenaSkładnika: 3.00, notatka: '20g = 4,00 PLN' },
       { nazwa: 'Syrop cukrowy', ilosc: '25', jednostka: 'ml', cenaSkładnika: 0.60, notatka: '500ml = 12,00 PLN' },
       { nazwa: 'Sok z cytryny', ilosc: '25', jednostka: 'ml', cenaSkładnika: 0.75, notatka: '1 cytryna ≈ 1,50 PLN' },
-      { nazwa: 'Lód', ilosc: '100', jednostka: 'g', cenaSkładnika: 0.30, notatka: 'Estimated' },
+      { nazwa: 'Lód', ilosc: '100', jednostka: 'g', cenaSkładnika: 0.30, notatka: 'Szacunek' },
     ],
   },
 ];
@@ -297,7 +298,7 @@ export default function MenuPage() {useRegionalSettings();
   const [feature, setFeature] = useState<string | null>(null);
   const filtered = menuItems.filter(item => (item.nazwa + ' ' + item.kategoria).toLocaleLowerCase('pl-PL').includes(searchQuery.toLocaleLowerCase('pl-PL')));
   return <main className="demo-shell demo-kitchen demo-has-floating"><div className="demo-container">
-    <DemoNavigation current="kuchnia" /><DemoFooter />
+    <DemoNavigation current="kitchen" /><DemoFooter />
     <DemoHeading eyebrow="02 / Kuchnia" title="Dobre menu zaczyna się od liczb.">Sprawdź koszt porcji, porównaj marże i zajrzyj do receptur. Otwórz kartę dania, aby poznać szczegóły.</DemoHeading>
     <div className="demo-mobile-first">
       <section className="demo-kpis demo-kitchen-stats" aria-label="Podsumowanie menu" style={{ marginTop: 16 }}>
@@ -357,7 +358,7 @@ function MenuCard({ item, isExpanded, onToggle, listMode }: { item: MenuItem; is
           </div>
           <div className="flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-[#4a7c7c]" />
-            <span className="text-sm text-[#6d594d]">{item.prepTime} min</span>
+            <span className="text-sm text-[#6d594d]">{item.prepTime} {'min'}</span>
           </div>
           {item.diet && item.diet !== '—' && (
             <div className="flex items-center gap-1.5">
@@ -433,7 +434,7 @@ function MenuCard({ item, isExpanded, onToggle, listMode }: { item: MenuItem; is
                   {item.skladniki.map((s, i) => (
                     <tr key={i} className={`border-t border-[#5a4335]/6 ${i % 2 === 0 ? 'bg-[#faf7f3]' : 'bg-[#f7f4ef]'} hover:bg-[#efe8df] transition-colors`}>
                       <td className="px-3 py-2 text-[#3e2f29] font-medium text-xs">{s.nazwa}</td>
-                      <td className="px-3 py-2 text-right text-xs text-[#6d594d] font-mono">{s.ilosc} {s.jednostka}</td>
+                      <td className="px-3 py-2 text-right text-xs text-[#6d594d] font-mono">{s.ilosc} {unitShort(s.jednostka, 'pl')}</td>
                       <td className="px-3 py-2 text-right text-xs font-semibold text-[#b87333]">{moneyAmount(s.cenaSkładnika)}</td>
                       <td className="px-3 py-2 text-left text-[10px] text-[#9a877c] italic">{s.notatka}</td>
                     </tr>

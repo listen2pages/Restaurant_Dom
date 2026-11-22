@@ -31,7 +31,7 @@ test('a database failure never grants subscriber access', async () => {
   await assert.rejects(isSubscriber(client(null, { message: 'offline' }), 'owner'));
 });
 test('callback rejects external and malformed redirect destinations', () => {
-  for (const path of ['https://evil.test', '//evil.test', '/\\evil.test', '/\n/evil.test', null]) assert.equal(safeReturnPath(path), '/cennik');
+  for (const path of ['https://evil.test', '//evil.test', '/\\evil.test', '/\n/evil.test', null]) assert.equal(safeReturnPath(path), '/pricing');
   assert.equal(safeReturnPath('/demo?source=login'), '/demo?source=login');
 });
 test('uploads reject empty, unsupported, oversized files and full accounts', () => {

@@ -5,5 +5,5 @@ export async function isSubscriber(supabase: SupabaseClient, userId: string) {
   return Boolean(data?.length);
 }
 export function safeReturnPath(value: string | null) {
-  return value && value.startsWith('/') && !value.startsWith('//') && !/[\\\r\n]/.test(value) ? value : '/cennik';
+  return value && value.startsWith('/') && !value.startsWith('//') && !/[\\\r\n]/.test(value) ? value : '/pricing';
 }

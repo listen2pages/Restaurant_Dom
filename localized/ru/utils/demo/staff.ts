@@ -8,12 +8,12 @@ export const money = (value: number) => formatMoney(value,getCurrency(), "ru-RU"
 export const number = (value: number) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value);
 export type DemoEmployee = { id: number; name: string; role: string; department: string; rate: number; avatar: string; joined: string };
 export const employees: DemoEmployee[] = [
-  { id: 1, name: 'Aleksandra Mazur', role: "Управляющая", department: "Управление", rate: 48, avatar: '/staff/alex-morgan.avif', joined: '02.01.2026' },
-  { id: 2, name: 'Piotr Lis', role: "Шеф-повар", department: "Кухня", rate: 52, avatar: '/staff/jordan-blake.avif', joined: '01.09.2025' },
-  { id: 3, name: 'Katarzyna Nowak', role: "Повар", department: "Кухня", rate: 38, avatar: '/staff/casey-nguyen.avif', joined: '15.01.2026' },
-  { id: 4, name: 'Michał Wójcik', role: "Официант", department: "Зал", rate: 32, avatar: '/staff/sam-carter.avif', joined: '28.12.2025' },
-  { id: 5, name: 'Julia Wiśniewska', role: "Кассир", department: "Зал", rate: 33, avatar: '/staff/quinn-thompson.avif', joined: '05.02.2026' },
-  { id: 6, name: 'Tomasz Zieliński', role: "Поставщик", department: "Поставки", rate: 34, avatar: '/staff/dakota-hall.avif', joined: '23.12.2025' },
+  { id: 1, name: "Александра Морозова", role: "Управляющая", department: "Управление", rate: 48, avatar: '/staff/alex-morgan.avif', joined: '02.01.2026' },
+  { id: 2, name: "Пётр Соколов", role: "Шеф-повар", department: "Кухня", rate: 52, avatar: '/staff/jordan-blake.avif', joined: '01.09.2025' },
+  { id: 3, name: "Екатерина Новикова", role: "Повар", department: "Кухня", rate: 38, avatar: '/staff/casey-nguyen.avif', joined: '15.01.2026' },
+  { id: 4, name: "Михаил Волков", role: "Официант", department: "Зал", rate: 32, avatar: '/staff/sam-carter.avif', joined: '28.12.2025' },
+  { id: 5, name: "Юлия Смирнова", role: "Кассир", department: "Зал", rate: 33, avatar: '/staff/quinn-thompson.avif', joined: '05.02.2026' },
+  { id: 6, name: "Дмитрий Орлов", role: "Поставщик", department: "Поставки", rate: 34, avatar: '/staff/dakota-hall.avif', joined: '23.12.2025' },
 ];
 export type Shift = { date: string; start: string; end: string; breakMinutes: number };
 const patterns = [

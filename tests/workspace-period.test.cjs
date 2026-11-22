@@ -7,7 +7,7 @@ test('workspace month validates supported months',()=>{
  for(const value of ['2026-00','2026-13','2026-1','2028-01',null])assert.equal(validWorkspaceMonth(value),false);
 });
 test('month follows every localized workspace module while preserving query and anchor',()=>{
- for(const locale of ['en','pl','ru'])for(const page of ['panel','magazyn','personel','kuchnia']){
+ for(const locale of ['en','pl','ru'])for(const page of ['panel','inventory','staff','kitchen']){
   assert.equal(withWorkspaceMonth(`/${locale}/home/${page}?view=list#content`,'2026-10'),`/${locale}/home/${page}?view=list&month=2026-10#content`);
  }
  assert.equal(withWorkspaceMonth('/home','2026-10'),'/home?month=2026-10');

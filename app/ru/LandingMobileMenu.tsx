@@ -24,10 +24,10 @@ export default function LandingMobileMenu() {
           if ((e.target as HTMLElement).closest("a"))setOpen(false);
         }}
       >
-        <Link href="#funkcje">{"Возможности"}</Link>
-        <Link href="#jak-to-dziala">{"Как это работает"}</Link>
+        <Link href="#features">{"Возможности"}</Link>
+        <Link href="#how-it-works">{"Как это работает"}</Link>
         <Link href="/demo">{"Демо"}</Link>
-        <Link href="/cennik">{"Выбрать подписку"}</Link>
+        <Link href="/pricing">{"Выбрать подписку"}</Link>
         <Link href="/login">{"Войти"}</Link>
       </nav>}
     </div>

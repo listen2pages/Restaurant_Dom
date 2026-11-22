@@ -19,9 +19,9 @@ type Profile = {
 /**
  * Shared public & marketing navigation bar.
  *
- * Shown on all public marketing and legal routes (`/`, `/demo`, `/login`, `/cennik`,
- * `/polityka-prywatnosci`, `/regulamin`) for both visitors and signed-in accounts so
- * non-subscribers on `/cennik` can still switch languages, manage billing, or sign out.
+ * Shown on all public marketing and legal routes (`/`, `/demo`, `/login`, `/pricing`,
+ * `/privacy-policy`, `/terms`) for both visitors and signed-in accounts so
+ * non-subscribers on `/pricing` can still switch languages, manage billing, or sign out.
  */
 export default function LandingNav() {
   const pathname = usePathname();
@@ -95,7 +95,7 @@ export default function LandingNav() {
 
   if (pathname?.startsWith('/home')) return null;
 
-  const publicRoutes = ['/', '/demo', '/login', '/cennik', '/polityka-prywatnosci', '/regulamin'];
+  const publicRoutes = ['/', '/demo', '/login', '/pricing', '/privacy-policy', '/terms'];
   const isPublicRoute = publicRoutes.includes(pathname ?? '');
 
   if (!isPublicRoute) {
@@ -139,12 +139,12 @@ export default function LandingNav() {
       <nav aria-label="Main navigation" className="landing-desktop-nav">
         {isHomepage && (
           <>
-            <Link href="#funkcje">{"Features"}</Link>
-            <Link href="#jak-to-dziala">{"How it works"}</Link>
+            <Link href="#features">{"Features"}</Link>
+            <Link href="#how-it-works">{"How it works"}</Link>
           </>
         )}
         <Link href="/demo">{"Demo"}</Link>
-        <Link href="/cennik">{"Plans"}</Link>
+        <Link href="/pricing">{"Plans"}</Link>
       </nav>
 
       <div className="landing-nav-actions">
@@ -344,7 +344,7 @@ export default function LandingNav() {
           <>
             <Link href="/login" className="landing-login">
               {" Sign in "}</Link>
-            <Link href="/cennik" className="landing-button">
+            <Link href="/pricing" className="landing-button">
               {" Choose plan "}<ArrowRight size={16} />
             </Link>
           </>

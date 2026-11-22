@@ -9,6 +9,6 @@ export default async function HomeLayout({ children }: { children: React.ReactNo
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
-  if (!await isSubscriber(supabase, user.id)) redirect('/cennik');
+  if (!await isSubscriber(supabase, user.id)) redirect('/pricing');
   return <WorkspaceShell>{children}</WorkspaceShell>;
 }

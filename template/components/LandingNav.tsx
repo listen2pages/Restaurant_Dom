@@ -19,9 +19,9 @@ type Profile = {
 /**
  * Shared public & marketing navigation bar.
  *
- * Shown on all public marketing and legal routes (`/`, `/demo`, `/login`, `/cennik`,
- * `/polityka-prywatnosci`, `/regulamin`) for both visitors and signed-in accounts so
- * non-subscribers on `/cennik` can still switch languages, manage billing, or sign out.
+ * Shown on all public marketing and legal routes (`/`, `/demo`, `/login`, `/pricing`,
+ * `/privacy-policy`, `/terms`) for both visitors and signed-in accounts so
+ * non-subscribers on `/pricing` can still switch languages, manage billing, or sign out.
  */
 export default function LandingNav() {
   const pathname = usePathname();
@@ -95,7 +95,7 @@ export default function LandingNav() {
 
   if (pathname?.startsWith('/home')) return null;
 
-  const publicRoutes = ['/', '/demo', '/login', '/cennik', '/polityka-prywatnosci', '/regulamin'];
+  const publicRoutes = ['/', '/demo', '/login', '/pricing', '/privacy-policy', '/terms'];
   const isPublicRoute = publicRoutes.includes(pathname ?? '');
 
   if (!isPublicRoute) {
@@ -140,12 +140,12 @@ export default function LandingNav() {
       <nav aria-label="Nawigacja główna" className="landing-desktop-nav">
         {isHomepage && (
           <>
-            <Link href="#funkcje">Możliwości</Link>
-            <Link href="#jak-to-dziala">Jak to działa</Link>
+            <Link href="#features">Możliwości</Link>
+            <Link href="#how-it-works">Jak to działa</Link>
           </>
         )}
         <Link href="/demo">Demo</Link>
-        <Link href="/cennik">Oferta</Link>
+        <Link href="/pricing">Oferta</Link>
       </nav>
 
       <div className="landing-nav-actions">
@@ -349,7 +349,7 @@ export default function LandingNav() {
             <Link href="/login" className="landing-login">
               Zaloguj się
             </Link>
-            <Link href="/cennik" className="landing-button">
+            <Link href="/pricing" className="landing-button">
               Wybierz plan <ArrowRight size={16} />
             </Link>
           </>
