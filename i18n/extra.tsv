@@ -302,3 +302,29 @@ Dostęp do interaktywnego trybu demonstracyjnego (Demo) czterech modułów Serwi
 Subskrypcja w cenie 400 zł / miesiąc rozpoczyna się 7-dniowym bezpłatnym okresem próbnym, odnawia się automatycznie co miesiąc i może zostać anulowana w dowolnym momencie przed końcem okresu próbnego lub bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo.|The PLN 400 / month subscription starts with a 7-day free trial, renews automatically each month, and can be cancelled at any time before the end of the trial or current billing period via the Stripe billing portal or by email.|Подписка стоимостью 400 PLN / месяц начинается с 7-дневного бесплатного пробного периода, автоматически продлевается каждый месяц и может быть отменена в любой момент до окончания пробного или текущего расчётного периода через платёжный портал Stripe или по электронной почте.
 Logowanie i utworzenie konta w Serwisie realizowane jest bezhasłowo za pomocą uwierzytelniania Google OAuth.|Signing in and creating an account in the Service is performed passwordlessly using Google OAuth authentication.|Вход и создание аккаунта в Сервисе осуществляются без пароля с помощью аутентификации Google OAuth.
 Anulowanie subskrypcji w trakcie 7-dniowego okresu próbnego powoduje brak naliczenia opłaty, a anulowanie aktywnej subskrypcji zatrzymuje kolejne odnowienia na koniec opłaconego okresu rozliczeniowego.|Cancelling during the 7-day free trial results in no charge, and cancelling an active subscription stops future renewals at the end of the paid billing period.|Отмена подписки в течение 7-дневного пробного периода означает отсутствие списания средств, а отмена активной подписки останавливает дальнейшие продления в конце оплаченного расчётного периода.
+Demo oprogramowania dla gastronomii|Restaurant management software demo|Демо программы для управления рестораном
+Sprawdź przykładowy panel sprzedaży, kuchnię, personel i magazyn bez logowania.|Explore a sample sales dashboard, kitchen, staff and inventory without signing in.|Изучите пример панели продаж, кухни, персонала и склада без входа в аккаунт.
+Oferta — $99 / miesiąc|Plan — $99 / month|Тариф — $99 / месяц
+Oferta — $99 / miesiąc — Jedzenie Warszawa|Plan — $99 / month — alxorithm|Тариф — $99 / месяц — alxorithm
+Pełny dostęp do narzędzi zarządzania restauracją za $99 miesięcznie lub $990 rocznie (2 miesiące gratis).|Full access to restaurant management tools for $99 monthly or $990 yearly (2 months free).|Полный доступ к инструментам управления рестораном за $99 в месяц или $990 в год (2 месяца бесплатно).
+$99 / miesiąc.|$99 / month.|$99 / месяц.
+2 miesiące gratis rocznie.|2 months free yearly.|2 месяца бесплатно за год.
+Miesięcznie|Monthly|Ежемесячно
+Rocznie|Yearly|Ежегодно
+2 miesiące gratis|2 months free|2 месяца бесплатно
+/ rok|/ year|/ год
+/ miesiąc|/ month|/ месяц
+Równowartość $82,50 / miesiąc — oszczędzasz $198 rocznie (2 miesiące gratis). Ceny netto (+ podatek w zależności od lokalizacji).|Equivalent to $82.50 / month — save $198 per year (2 months free). Prices exclude applicable tax.|Эквивалент $82,50 / месяц — экономия $198 в год (2 месяца бесплатно). Цены без учёта применимого налога.
+Rozliczenie miesięczne bez długoterminowej umowy. Anuluj w dowolnym momencie. Ceny netto (+ podatek w zależności od lokalizacji).|Monthly billing with no long-term contract. Cancel anytime. Prices exclude applicable tax.|Ежемесячная оплата без долгосрочного контракта. Отмена в любой момент. Цены без учёта применимого налога.
+Rozliczenie miesięczne ($99) lub roczne ($990 — 2 miesiące gratis)|Monthly ($99) or yearly ($990 — 2 months free) billing|Ежемесячная ($99) или годовая ($990 — 2 месяца бесплатно) оплата
+Anuluj w dowolnym momencie w portalu Stripe|Cancel anytime in the Stripe portal|Отмена в любой момент в портале Stripe
+Automatyczne odnowienie — bez ukrytych opłat|Automatic renewal — no hidden fees|Автоматическое продление — без скрытых комиссий
+Wybierz plan roczny ($990 / rok)|Choose yearly plan ($990 / year)|Выбрать годовой тариф ($990 / год)
+Subskrybuj teraz ($99 / miesiąc)|Subscribe now ($99 / month)|Оформить подписку ($99 / месяц)
+Zarządzaj subskrypcją|Manage subscription|Управление подпиской
+PROSTY CENNIK|SIMPLE PRICING|ПРОСТОЙ ТАРИФ
+$99 miesięcznie.|$99 per month.|$99 в месяц.
+Lub 2 miesiące gratis rocznie.|Or 2 months free yearly.|Или 2 месяца бесплатно за год.
+Pełny dostęp do wszystkich czterech modułów od pierwszego dnia. Wybierz rozliczenie miesięczne ($99) lub roczne ($990) i anuluj kiedy chcesz.|Full access to all four modules from day one. Choose monthly ($99) or yearly ($990) billing and cancel anytime.|Полный доступ ко всем четырём модулям с первого дня. Выберите ежемесячную ($99) или годовую ($990) оплату и отменяйте в любой момент.
+Bezpieczna płatność przez Stripe · bez umów długoterminowych · anuluj kiedy chcesz|Secure payment via Stripe · no long-term contracts · cancel anytime|Безопасная оплата через Stripe · без долгосрочных контрактов · отмена в любой момент
+Subskrypcja w cenie $99 / miesiąc (lub $990 / rok z 2 miesiącami gratis) odnawia się automatycznie i może zostać anulowana w dowolnym momencie przed końcem bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo.|The subscription at $99 / month (or $990 / year with 2 months free) renews automatically and can be cancelled at any time before the end of the current billing period via the Stripe billing portal or by email.|Подписка стоимостью $99 / месяц (или $990 / год с 2 месяцами бесплатно) продлевается автоматически и может быть отменена в любой момент до окончания текущего расчётного периода через платёжный портал Stripe или по электронной почте.

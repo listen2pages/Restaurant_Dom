@@ -8,7 +8,7 @@ test('locale switching preserves canonical English URLs, private routes and API 
   assert.equal(localizedPath('/api/uploads','ru'),'/api/uploads');
   assert.equal(localizedPath('https://buy.stripe.com/example','pl'),'https://buy.stripe.com/example');
   assert.equal(stripLocale('/ru/home/panel'),'/home/panel');
-  assert.deepEqual(languageAlternates('https://alxorithm.com/pl/demo'),{en:'https://alxorithm.com/demo',pl:'https://alxorithm.com/pl/demo',ru:'https://alxorithm.com/ru/demo','x-default':'https://alxorithm.com/demo'});
+  assert.deepEqual(languageAlternates('https://restaurantdom.com/pl/demo'),{en:'https://restaurantdom.com/demo',pl:'https://restaurantdom.com/pl/demo',ru:'https://restaurantdom.com/ru/demo','x-default':'https://restaurantdom.com/demo'});
 });
 test('retired public features stay absent from source, localized output and navigation',()=>{
   for(const locale of ['en','pl','ru']){

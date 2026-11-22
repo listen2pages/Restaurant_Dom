@@ -39,8 +39,11 @@ export async function GET(request: NextRequest) {
     return redirect(page('/cennik?checkout=error'));
   }
 
+  const interval = request.nextUrl.searchParams.get('interval') === 'year' ? 'year' : 'month';
   const config = stripeConfig();
-  if (!config.secretKey || !config.priceId) return redirect(boundPaymentLink(config.paymentLink, user, locale));
+  const selectedPriceId = interval === 'year' ? config.yearlyPriceId : config.priceId;
+  const selectedPaymentLink = interval === 'year' ? config.yearlyPaymentLink : config.paymentLink;
+  if (!config.secretKey || !selectedPriceId) return redirect(boundPaymentLink(selectedPaymentLink, user, locale));
 
   try {
     const { data: existing } = await supabase.from('subscriptions').select('stripe_customer_id').eq('user_id', user.id).maybeSingle();
@@ -50,12 +53,14 @@ export async function GET(request: NextRequest) {
       client_reference_id: user.id,
       customer: customer ?? undefined,
       customer_email: customer ? undefined : user.email ?? undefined,
-      line_items: [{ price: config.priceId, quantity: 1 }],
+      line_items: [{ price: selectedPriceId, quantity: 1 }],
+      automatic_tax: { enabled: true },
+      tax_id_collection: { enabled: true },
       allow_promotion_codes: true,
       locale: locale === 'en' ? 'en' : locale,
-      metadata: { user_id: user.id },
+      metadata: { user_id: user.id, billing_interval: interval },
       subscription_data: {
-        metadata: { user_id: user.id },
+        metadata: { user_id: user.id, billing_interval: interval },
         trial_period_days: config.trialDays > 0 ? config.trialDays : undefined,
       },
       success_url: page('/home') + '?checkout=success',

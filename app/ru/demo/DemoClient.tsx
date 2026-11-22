@@ -3,14 +3,15 @@
 import Link from "@/i18n/navigation";
 import { useState } from 'react';
 import { ArrowRight, FileSpreadsheet, Plus, UploadCloud, Trash2, MessageCircle } from 'lucide-react';
-import { DemoFooter, SubscribeDialog, modules } from "@/localized/ru/components/demo/DemoExperience";
+import { DemoFooter, DemoHeading, SubscribeDialog, modules } from "@/localized/ru/components/demo/DemoExperience";
 
 export default function DemoClient() {
   const [feature, setFeature] = useState<string | null>(null);
   const [showContact, setShowContact] = useState(false);
   const [message, setMessage] = useState('');
   return <main className="demo-shell"><div className="demo-container">
-    <section aria-label="Демонстрационные модули" style={{ paddingTop: 32 }}>
+    <DemoHeading eyebrow="Центр демо" title="Демо программы для управления рестораном">{"Изучите пример панели продаж, кухни, персонала и склада без входа в аккаунт."}</DemoHeading>
+    <section aria-label="Демонстрационные модули" style={{ paddingTop: 12 }}>
       <div className="demo-modules">{modules.map((m,i) => <Link id={`demo-${m.key}`} key={m.key} href={m.href} className="demo-module-card"><div className="demo-module-top"><span className={`demo-feature-icon ${m.color}`}><m.icon size={25} /></span><span className="demo-module-number">0{i+1} / 04</span></div><h3>{m.name}</h3><p>{m.description}</p><p style={{ fontSize: 12, marginTop: 9 }}>{m.detail}</p><span className="demo-module-open">{"Открыть демо "}<ArrowRight size={19} /></span></Link>)}</div>
     </section>
     <DemoFooter />

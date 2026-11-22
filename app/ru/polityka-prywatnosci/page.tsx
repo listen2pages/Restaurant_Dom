@@ -9,10 +9,10 @@ export const metadata: Metadata = {
     canonical: "/ru/polityka-prywatnosci", languages: languageAlternates("/ru/polityka-prywatnosci"),
   },
   openGraph: {
-    title: "Политика конфиденциальности и cookies — alxorithm.com",
+    title: "Политика конфиденциальности и cookies — restaurantdom.com",
     description:
       "Узнайте, как мы защищаем данные, какую информацию собираем и зачем обрабатываем её согласно GDPR.",
-    url: "https://alxorithm.com/ru/polityka-prywatnosci",
+    url: "https://restaurantdom.com/ru/polityka-prywatnosci",
   },
 };
 

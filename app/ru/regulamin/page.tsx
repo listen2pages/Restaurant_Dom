@@ -4,15 +4,15 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: "Условия использования",
   description:
-    "Условия использования alxorithm.com, права и обязанности пользователей, технические требования и регистрация.",
+    "Условия использования restaurantdom.com, права и обязанности пользователей, технические требования и регистрация.",
   alternates: {
     canonical: "/ru/regulamin", languages: languageAlternates("/ru/regulamin"),
   },
   openGraph: {
-    title: "Условия использования — alxorithm.com",
+    title: "Условия использования — restaurantdom.com",
     description:
-      "Условия использования alxorithm.com, права и обязанности пользователей, технические требования и регистрация.",
-    url: "https://alxorithm.com/ru/regulamin",
+      "Условия использования restaurantdom.com, права и обязанности пользователей, технические требования и регистрация.",
+    url: "https://restaurantdom.com/ru/regulamin",
   },
 };
 
@@ -21,7 +21,7 @@ export default function RegulaminPage() {
     <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12">
         <h1 className="text-4xl sm:text-5xl font-display font-bold text-brand-brown mb-8 text-center">
-          {" Условия использования alxorithm.com "}</h1>
+          {" Условия использования restaurantdom.com "}</h1>
 
         <div className="space-y-8 text-brand-brown/80 font-jakarta leading-relaxed">
           <section>
@@ -30,10 +30,10 @@ export default function RegulaminPage() {
             <p className="mb-2">
               {" Настоящие условия регулируют использование сайта по адресу"}{' '}
               <a
-                href="https://alxorithm.com/ru"
+                href="https://restaurantdom.com/ru"
                 className="text-brand-orange hover:underline"
               >
-                {" https://alxorithm.com/ "}</a>{' '}
+                {" https://restaurantdom.com/ "}</a>{' '}
               {"(далее «Сервис»)."}
             </p>
             <p className="mb-2">
@@ -61,7 +61,7 @@ export default function RegulaminPage() {
             <p className="mb-2">
               {" Инструменты управления заведением доступны по подписке, описанной на странице тарифа. "}</p>
             <p>
-              {" Подписка стоимостью 400 PLN / месяц начинается с 7-дневного бесплатного пробного периода, автоматически продлевается каждый месяц и может быть отменена в любой момент до окончания пробного или текущего расчётного периода через платёжный портал Stripe или по электронной почте. "}</p>
+              {" Подписка стоимостью $99 / месяц (или $990 / год с 2 месяцами бесплатно) продлевается автоматически и может быть отменена в любой момент до окончания текущего расчётного периода через платёжный портал Stripe или по электронной почте. "}</p>
           </section>
 
           <section>

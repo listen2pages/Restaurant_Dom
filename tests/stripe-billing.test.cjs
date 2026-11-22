@@ -9,13 +9,13 @@ test('stripe server utilities bind user identity, encode forms, and verify webho
   const url = new URL(
     stripe.boundPaymentLink(
       stripe.LEGACY_PAYMENT_LINK,
-      { id: '11111111-2222-3333-4444-555555555555', email: 'chef@alxorithm.com' },
+      { id: '11111111-2222-3333-4444-555555555555', email: 'chef@restaurantdom.com' },
       'pl',
     ),
   );
   assert.equal(url.origin, 'https://buy.stripe.com');
   assert.equal(url.searchParams.get('client_reference_id'), '11111111-2222-3333-4444-555555555555');
-  assert.equal(url.searchParams.get('prefilled_email'), 'chef@alxorithm.com');
+  assert.equal(url.searchParams.get('prefilled_email'), 'chef@restaurantdom.com');
   assert.equal(url.searchParams.get('locale'), 'pl');
 
   const form = new URLSearchParams(

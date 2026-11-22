@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Oferta — 400 zł / miesiąc',
-  description: 'Pełny dostęp do narzędzi zarządzania restauracją za 400 zł miesięcznie. 7 dni bezpłatnego okresu próbnego — zacznij bez ryzyka.',
+  title: 'Oferta — $99 / miesiąc',
+  description: 'Pełny dostęp do narzędzi zarządzania restauracją za $99 miesięcznie lub $990 rocznie (2 miesiące gratis).',
   alternates: { canonical: '/cennik' },
   openGraph: {
-    title: 'Oferta — 400 zł / miesiąc | Jedzenie Warszawa',
-    description: 'Pełny dostęp do narzędzi zarządzania restauracją za 400 zł miesięcznie. 7 dni bezpłatnego okresu próbnego — zacznij bez ryzyka.',
+    title: 'Oferta — $99 / miesiąc — Jedzenie Warszawa',
+    description: 'Pełny dostęp do narzędzi zarządzania restauracją za $99 miesięcznie lub $990 rocznie (2 miesiące gratis).',
     url: '/cennik',
   },
 };

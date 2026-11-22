@@ -32,10 +32,10 @@ export default function Page() {
             "@graph": [
               {
                 "@type": "Organization",
-                "@id": "https://alxorithm.com/pl/#organization",
+                "@id": "https://restaurantdom.com/pl/#organization",
                 name: "alxorithm",
-                url: "https://alxorithm.com/pl",
-                logo: "https://alxorithm.com/logo.png",
+                url: "https://restaurantdom.com/pl",
+                logo: "https://restaurantdom.com/logo.png",
               },
               {
                 "@type": "SoftwareApplication",
@@ -43,10 +43,10 @@ export default function Page() {
                 applicationCategory: "BusinessApplication",
                 operatingSystem: "Web",
                 inLanguage: "pl",
-                url: "https://alxorithm.com/pl",
+                url: "https://restaurantdom.com/pl",
                 description,
                 publisher: {
-                  "@id": "https://alxorithm.com/pl/#organization",
+                  "@id": "https://restaurantdom.com/pl/#organization",
                 },
                 featureList: [
                   "Analiza plików CSV z POS",

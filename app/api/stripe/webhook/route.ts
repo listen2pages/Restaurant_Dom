@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Stripe webhook: keeps `public.subscriptions` in sync with Stripe.
- * Register https://alxorithm.com/api/stripe/webhook in Stripe for the
+ * Register https://restaurantdom.com/api/stripe/webhook in Stripe for the
  * checkout.session.completed and customer.subscription.* events.
  */
 export async function POST(request: NextRequest) {

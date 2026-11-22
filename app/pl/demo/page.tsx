@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Demo zarządzania restauracją | alxorithm",
     description: 'Wypróbuj wersję demonstracyjną naszego zaawansowanego panelu do zarządzania restauracją. Panel sprzedaży, kuchnia, personel i magazyn w jednym miejscu.',
-    url: "https://alxorithm.com/pl/demo",
+    url: "https://restaurantdom.com/pl/demo",
     images: [
       {
         url: "/pl/pages/demo01.png",

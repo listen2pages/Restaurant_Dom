@@ -30,13 +30,13 @@ No new project, tables, migrations or users are required. The same Supabase URL 
 
 In the **existing project's Authentication → URL Configuration**, add these additional Redirect URLs while keeping the Polish site's existing entries:
 
-- `https://alxorithm.com/auth/callback`
-- `https://alxorithm.com/auth/callback?locale=en`
-- `https://alxorithm.com/auth/callback?locale=pl`
-- `https://alxorithm.com/auth/callback?locale=ru`
+- `https://restaurantdom.com/auth/callback`
+- `https://restaurantdom.com/auth/callback?locale=en`
+- `https://restaurantdom.com/auth/callback?locale=pl`
+- `https://restaurantdom.com/auth/callback?locale=ru`
 - Equivalent `http://localhost:3000/auth/callback` entries for local testing, including the three locale query variants.
 
-If hosting on `www.alxorithm.com`, redirect it permanently to `https://alxorithm.com`. Keep the original Google OAuth provider and Supabase callback configuration. Do not change the project's primary Site URL merely to add this second website; retain the original site's settings and add the new allowed redirects. Deployment provider environment variables must contain the same credentials, followed by a rebuild.
+If hosting on `www.restaurantdom.com`, redirect it permanently to `https://restaurantdom.com`. Keep the original Google OAuth provider and Supabase callback configuration. Do not change the project's primary Site URL merely to add this second website; retain the original site's settings and add the new allowed redirects. Deployment provider environment variables must contain the same credentials, followed by a rebuild.
 
 The SQL files in `supabase/` are copied reference files. **Do not rerun them on the shared production database** just to launch this copy. The API uses the original `subscriptions`, `users`, workspace tables, RPCs and private storage buckets unchanged.
 
@@ -52,13 +52,13 @@ Review the management link's existing post-payment redirect in Stripe. If it poi
 
 ## Search indexing and deployment
 
-The new site uses `https://alxorithm.com` for metadata and structured data. Pages have localized titles/descriptions, canonical URLs, `hreflang` for en/pl/ru and x-default, correct HTML language and Open Graph locale. `/sitemap.xml` includes the marketing, pricing, legal and demo routes in every language. `/robots.txt` excludes private workspace, login, auth and API paths. The web app manifest and social sharing image use alxorithm branding.
+The new site uses `https://restaurantdom.com` for metadata and structured data. Pages have localized titles/descriptions, canonical URLs, `hreflang` for en/pl/ru and x-default, correct HTML language and Open Graph locale. `/sitemap.xml` includes the marketing, pricing, legal and demo routes in every language. `/robots.txt` excludes private workspace, login, auth and API paths. The web app manifest and social sharing image use alxorithm branding.
 
-1. Deploy this folder as a separate Next.js application, fill its environment variables and point alxorithm.com DNS to the deployment.
+1. Deploy this folder as a separate Next.js application, fill its environment variables and point restaurantdom.com DNS to the deployment.
 2. Add the Supabase allowed redirects above.
 3. Verify an existing Polish subscriber can log in, see the same data and switch languages on each workspace module.
 4. Verify the management Stripe Payment Link and the shared subscription updater in your normal test procedure.
-5. Add the **alxorithm.com domain property** in Google Search Console, verify DNS ownership, and submit `https://alxorithm.com/sitemap.xml`. Do not redirect jedzeniewarszawa.pl or submit a Change of Address: it remains a separate website.
+5. Add the **restaurantdom.com domain property** in Google Search Console, verify DNS ownership, and submit `https://restaurantdom.com/sitemap.xml`. Do not redirect jedzeniewarszawa.pl or submit a Change of Address: it remains a separate website.
 
 Legal pages preserve the original operator details. Indexing, DNS, provider configuration and live account/payment verification require deployment and the actual account settings.
 

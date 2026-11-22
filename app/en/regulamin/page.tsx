@@ -4,15 +4,15 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms for using alxorithm.com, user rights and obligations, technical requirements and registration.",
+    "Terms for using restaurantdom.com, user rights and obligations, technical requirements and registration.",
   alternates: {
     canonical: '/regulamin', languages: languageAlternates('/regulamin'),
   },
   openGraph: {
-    title: "Terms of Service — alxorithm.com",
+    title: "Terms of Service — restaurantdom.com",
     description:
-      "Terms for using alxorithm.com, user rights and obligations, technical requirements and registration.",
-    url: "https://alxorithm.com/regulamin",
+      "Terms for using restaurantdom.com, user rights and obligations, technical requirements and registration.",
+    url: "https://restaurantdom.com/regulamin",
   },
 };
 
@@ -21,7 +21,7 @@ export default function RegulaminPage() {
     <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12">
         <h1 className="text-4xl sm:text-5xl font-display font-bold text-brand-brown mb-8 text-center">
-          {" alxorithm.com Terms of Service "}</h1>
+          {" restaurantdom.com Terms of Service "}</h1>
 
         <div className="space-y-8 text-brand-brown/80 font-jakarta leading-relaxed">
           <section>
@@ -30,10 +30,10 @@ export default function RegulaminPage() {
             <p className="mb-2">
               {" These terms govern use of the website available at"}{' '}
               <a
-                href="https://alxorithm.com/"
+                href="https://restaurantdom.com/"
                 className="text-brand-orange hover:underline"
               >
-                {" https://alxorithm.com/ "}</a>{' '}
+                {" https://restaurantdom.com/ "}</a>{' '}
               {"(the “Service”)."}
             </p>
             <p className="mb-2">
@@ -61,7 +61,7 @@ export default function RegulaminPage() {
             <p className="mb-2">
               {" Business management tools are available through the subscription described on the pricing page. "}</p>
             <p>
-              {" The PLN 400 / month subscription starts with a 7-day free trial, renews automatically each month, and can be cancelled at any time before the end of the trial or current billing period via the Stripe billing portal or by email. "}</p>
+              {" The subscription at $99 / month (or $990 / year with 2 months free) renews automatically and can be cancelled at any time before the end of the current billing period via the Stripe billing portal or by email. "}</p>
           </section>
 
           <section>

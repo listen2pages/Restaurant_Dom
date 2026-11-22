@@ -24,7 +24,7 @@ const fragments = require('../i18n/fragments.json');
 
 function brand(s) {
   return s
-    .replace(/(?:www\.)?jedzeniewarszawa\.pl/g, 'alxorithm.com')
+    .replace(/(?:www\.)?jedzeniewarszawa\.pl/g, 'restaurantdom.com')
     .replace(/JedzenieWarszawa|Jedzenie Warszawa|jedzenie warszawa/g, 'alxorithm');
 }
 
@@ -211,7 +211,7 @@ function convert(source, file, locale) {
           !/\.(png|jpg|avif|ico|svg)$/.test(s)
         ) {
           value =
-            'https://alxorithm.com' +
+            'https://restaurantdom.com' +
             localPath(s.replace('https://www.jedzeniewarszawa.pl', '') || '/', locale);
         }
       }
@@ -224,7 +224,7 @@ function convert(source, file, locale) {
       let value = trans(n.text);
       if (n.text.startsWith('https://www.jedzeniewarszawa.pl/')) {
         value =
-          'https://alxorithm.com' +
+          'https://restaurantdom.com' +
           localPath(n.text.replace('https://www.jedzeniewarszawa.pl', ''), locale);
         if (n.text.endsWith('/') && !value.endsWith('/')) value += '/';
       }

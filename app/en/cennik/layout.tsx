@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: "Plan — PLN 400 / month",
-  description: "Full access to restaurant management tools for PLN 400 monthly. Start with a 7-day free trial.",
+  title: "Plan — $99 / month",
+  description: "Full access to restaurant management tools for $99 monthly or $990 yearly (2 months free).",
   alternates: { canonical: '/cennik', languages: languageAlternates('/cennik') },
   openGraph: {
-    title: "Plan — PLN 400 / month — alxorithm",
-    description: "Full access to restaurant management tools for PLN 400 monthly. Start with a 7-day free trial.",
+    title: "Plan — $99 / month — alxorithm",
+    description: "Full access to restaurant management tools for $99 monthly or $990 yearly (2 months free).",
     url: '/cennik',
   },
 };

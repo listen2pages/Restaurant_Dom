@@ -144,6 +144,8 @@ export async function middleware(request: NextRequest) {
     return applySecurityHeaders(redirect, request);
   }
 
+  const noindexPage = privatePage || path === '/login';
+
   if (!resource) {
     response.cookies.set('alxorithm-locale', locale, {
       path: '/',
@@ -152,15 +154,21 @@ export async function middleware(request: NextRequest) {
       secure: request.nextUrl.protocol === 'https:',
     });
     response.headers.set('Content-Language', locale);
-    response.headers.set(
-      'Link',
-      [
-        ...locales.map(
-          l => `<${BASE_URL + localizedPath(path, l)}>; rel="alternate"; hreflang="${l}"`,
-        ),
-        `<${BASE_URL + path}>; rel="alternate"; hreflang="x-default"`,
-      ].join(', '),
-    );
+    if (!noindexPage) {
+      response.headers.set(
+        'Link',
+        [
+          ...locales.map(
+            l => `<${BASE_URL + localizedPath(path, l)}>; rel="alternate"; hreflang="${l}"`,
+          ),
+          `<${BASE_URL + path}>; rel="alternate"; hreflang="x-default"`,
+        ].join(', '),
+      );
+    }
+  }
+
+  if (resource || noindexPage) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
   if (resource || privatePage) {

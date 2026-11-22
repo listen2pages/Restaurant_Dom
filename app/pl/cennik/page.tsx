@@ -1,4 +1,7 @@
+'use client';
 import { languageAlternates } from '@/i18n/routing';
+
+import { useState } from 'react';
 import Link from "@/i18n/navigation";
 import {
   Check,
@@ -12,8 +15,10 @@ import {
 } from 'lucide-react';
 import '../landing.css';
 
-const STRIPE_LINK = 'https://buy.stripe.com/28E9ASacmewvaWQ0843Je04';
-const CHECKOUT_HREF = '/api/stripe/checkout';
+const STRIPE_LINK = 'https://buy.stripe.com/6oU6oG0BM2NNghabQM3Je05';
+const STRIPE_YEARLY_LINK = 'https://buy.stripe.com/4gM5kC1FQ0FF9SM8EA3Je06';
+const CHECKOUT_MONTHLY_HREF = '/api/stripe/checkout?interval=month';
+const CHECKOUT_YEARLY_HREF = '/api/stripe/checkout?interval=year';
 const PORTAL_HREF = '/api/stripe/portal';
 
 const features = [
@@ -64,6 +69,10 @@ const features = [
 ];
 
 export default function CennikPage() {
+  const [billing, setBilling] = useState<'month' | 'year'>('month');
+  const checkoutHref = billing === 'year' ? CHECKOUT_YEARLY_HREF : CHECKOUT_MONTHLY_HREF;
+  const stripeLink = billing === 'year' ? STRIPE_YEARLY_LINK : STRIPE_LINK;
+
   return (
     <div className="saas-landing">
       <main>
@@ -77,8 +86,8 @@ export default function CennikPage() {
             <h1 id="cennik-h1" style={{ fontSize: 20, marginTop: 26, marginBottom: 13 }}>
               {" alxorithm "}</h1>
             <h2 style={{ fontSize: 'clamp(38px,4vw,58px)', lineHeight: 1.1 }}>
-              {" 400 zł / miesiąc. "}<br />
-              <span>{"7 dni za darmo."}</span>
+              {" $99 / miesiąc. "}<br />
+              <span>{"2 miesiące gratis rocznie."}</span>
             </h2>
             <p style={{ fontSize: 16, marginTop: 22, marginBottom: 28, maxWidth: 480 }}>
               {" Jeden plan obejmuje wszystkie cztery moduły: analitykę POS, kuchnię i receptury, magazyn oraz personel i grafik. Żadnych ukrytych kosztów, żadnych dodatków. "}</p>
@@ -89,21 +98,94 @@ export default function CennikPage() {
               borderRadius: 18,
               padding: '28px 32px',
               background: '#fff',
-              maxWidth: 420,
+              maxWidth: 440,
               marginBottom: 28,
             }}>
+              {/* Billing interval toggle */}
+              <div
+                role="group"
+                aria-label="Okres rozliczeniowy"
+                style={{
+                  display: 'inline-flex',
+                  gap: 6,
+                  padding: 4,
+                  borderRadius: 12,
+                  background: '#f5f0e8',
+                  marginBottom: 20,
+                  width: '100%',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setBilling('month')}
+                  aria-pressed={billing === 'month'}
+                  style={{
+                    flex: 1,
+                    border: 'none',
+                    borderRadius: 9,
+                    padding: '10px 12px',
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: billing === 'month' ? '#fff' : 'transparent',
+                    color: billing === 'month' ? '#29402e' : 'var(--muted)',
+                    boxShadow: billing === 'month' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                  }}
+                >
+                  {" Miesięcznie "}</button>
+                <button
+                  type="button"
+                  onClick={() => setBilling('year')}
+                  aria-pressed={billing === 'year'}
+                  style={{
+                    flex: 1,
+                    border: 'none',
+                    borderRadius: 9,
+                    padding: '10px 12px',
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: billing === 'year' ? '#fff' : 'transparent',
+                    color: billing === 'year' ? '#29402e' : 'var(--muted)',
+                    boxShadow: billing === 'year' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 6,
+                  }}
+                >
+                  {" Rocznie "}<span style={{
+                    fontSize: 10,
+                    fontWeight: 800,
+                    padding: '2px 7px',
+                    borderRadius: 999,
+                    background: '#edf2e8',
+                    color: 'var(--green)',
+                  }}>
+                    {" 2 miesiące gratis "}</span>
+                </button>
+              </div>
+
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 6 }}>
-                <span style={{ fontSize: 52, fontWeight: 850, letterSpacing: '-2px', color: 'var(--green)' }}>400</span>
-                <span style={{ fontSize: 18, color: 'var(--muted)', fontWeight: 500 }}>{"zł / miesiąc"}</span>
+                <span style={{ fontSize: 52, fontWeight: 850, letterSpacing: '-2px', color: 'var(--green)' }}>
+                  {billing === 'year' ? '$990' : '$99'}
+                </span>
+                <span style={{ fontSize: 18, color: 'var(--muted)', fontWeight: 500 }}>
+                  {billing === 'year' ? '/ rok' : '/ miesiąc'}
+                </span>
               </div>
               <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 20, lineHeight: 1.6 }}>
-                {" Po 7-dniowym bezpłatnym okresie próbnym. Anuluj w każdej chwili przed końcem próby — nic nie zapłacisz. "}</p>
+                {billing === 'year'
+                  ? 'Równowartość $82,50 / miesiąc — oszczędzasz $198 rocznie (2 miesiące gratis). Ceny netto (+ podatek w zależności od lokalizacji).'
+                  : 'Rozliczenie miesięczne bez długoterminowej umowy. Anuluj w dowolnym momencie. Ceny netto (+ podatek w zależności od lokalizacji).'}
+              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
                 {[
-                  '7 dni bezpłatnie — karta wymagana, opłata po próbie',
                   'Pełny dostęp do 4 modułów od pierwszego dnia',
-                  'Anuluj przed końcem próby — bez opłat',
-                  'Automatyczne odnowienie co miesiąc',
+                  'Rozliczenie miesięczne ($99) lub roczne ($990 — 2 miesiące gratis)',
+                  'Anuluj w dowolnym momencie w portalu Stripe',
+                  'Automatyczne odnowienie — bez ukrytych opłat',
                 ].map(t => (
                   <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, fontWeight: 600 }}>
                     <div style={{
@@ -117,12 +199,12 @@ export default function CennikPage() {
                 ))}
               </div>
               <a
-                href={CHECKOUT_HREF}
-                data-stripe-link={STRIPE_LINK}
+                href={checkoutHref}
+                data-stripe-link={stripeLink}
                 className="landing-button"
                 style={{ width: '100%', justifyContent: 'center', padding: '16px 24px', fontSize: 14, borderRadius: 11, boxSizing: 'border-box' }}
               >
-                {" Zacznij 7 dni za darmo "}<ArrowRight size={17} />
+                {billing === 'year' ? 'Wybierz plan roczny ($990 / rok)' : 'Subskrybuj teraz ($99 / miesiąc)'} <ArrowRight size={17} />
               </a>
               <p style={{ textAlign: 'center', fontSize: 10, color: 'var(--muted)', marginTop: 12 }}>
                 {" Bezpieczna płatność przez Stripe · anuluj kiedy chcesz "}</p>
@@ -131,7 +213,7 @@ export default function CennikPage() {
                   href={PORTAL_HREF}
                   style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline' }}
                 >
-                  {" Zarządzaj subskrypcją lub anuluj okres próbny "}</a>
+                  {" Zarządzaj subskrypcją "}</a>
               </p>
             </div>
 
@@ -242,22 +324,22 @@ export default function CennikPage() {
         {/* ── FINAL CTA ── */}
         <section className="landing-final" aria-labelledby="cta-title">
           <div className="landing-wrap">
-            <span className="landing-eyebrow">{"ZACZNIJ BEZ RYZYKA"}</span>
+            <span className="landing-eyebrow">{"PROSTY CENNIK"}</span>
             <h2 id="cta-title">
-              {" 7 dni bezpłatnie. "}<br />
-              {" Anuluj zanim zapłacisz. "}</h2>
+              {" $99 miesięcznie. "}<br />
+              {" Lub 2 miesiące gratis rocznie. "}</h2>
             <p style={{ maxWidth: 480, marginInline: 'auto' }}>
-              {" Przetestuj pełny dostęp do wszystkich modułów przez tydzień. Jeśli zdecydujesz się zostać — 400 zł miesięcznie i żadnych niespodzianek. "}</p>
+              {" Pełny dostęp do wszystkich czterech modułów od pierwszego dnia. Wybierz rozliczenie miesięczne ($99) lub roczne ($990) i anuluj kiedy chcesz. "}</p>
             <div className="landing-actions" style={{ justifyContent: 'center', marginTop: 32 }}>
-              <a href={CHECKOUT_HREF} data-stripe-link={STRIPE_LINK} className="landing-button">
-                {" Zacznij 7 dni za darmo "}<ArrowRight size={18} />
+              <a href={checkoutHref} data-stripe-link={stripeLink} className="landing-button">
+                {billing === 'year' ? 'Wybierz plan roczny ($990 / rok)' : 'Subskrybuj teraz ($99 / miesiąc)'} <ArrowRight size={18} />
               </a>
               <Link href="/demo" className="landing-button landing-secondary">
                 {" Otwórz demo najpierw "}<ArrowRight size={18} />
               </Link>
             </div>
             <small style={{ display: 'block', marginTop: 20, color: '#d5dfd0', fontSize: 11 }}>
-              {" Karta wymagana przy rejestracji · opłata dopiero po 7 dniach · anuluj kiedy chcesz "}</small>
+              {" Bezpieczna płatność przez Stripe · bez umów długoterminowych · anuluj kiedy chcesz "}</small>
           </div>
         </section>
 

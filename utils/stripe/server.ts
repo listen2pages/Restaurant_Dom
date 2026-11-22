@@ -7,28 +7,33 @@
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-/** Legacy hosted Payment Link shared with the original Polish deployment. */
-export const LEGACY_PAYMENT_LINK = 'https://buy.stripe.com/28E9ASacmewvaWQ0843Je04';
+/** Hosted Payment Links for Restaurant Dom subscriptions. */
+export const LEGACY_PAYMENT_LINK = 'https://buy.stripe.com/6oU6oG0BM2NNghabQM3Je05';
+export const LEGACY_YEARLY_PAYMENT_LINK = 'https://buy.stripe.com/4gM5kC1FQ0FF9SM8EA3Je06';
 const STRIPE_API = 'https://api.stripe.com/v1';
 
 export type StripeConfig = {
   secretKey: string | null;
   priceId: string | null;
+  yearlyPriceId: string | null;
   webhookSecret: string | null;
   paymentLink: string;
+  yearlyPaymentLink: string;
   portalLink: string | null;
   trialDays: number;
 };
 
 export function stripeConfig(env: Record<string, string | undefined> = process.env): StripeConfig {
-  const trialDays = Number.parseInt(env.STRIPE_TRIAL_DAYS || '7', 10);
+  const trialDays = Number.parseInt(env.STRIPE_TRIAL_DAYS || '0', 10);
   return {
     secretKey: env.STRIPE_SECRET_KEY || null,
     priceId: env.STRIPE_PRICE_ID || null,
+    yearlyPriceId: env.STRIPE_YEARLY_PRICE_ID || null,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || null,
     paymentLink: env.STRIPE_PAYMENT_LINK || LEGACY_PAYMENT_LINK,
+    yearlyPaymentLink: env.STRIPE_YEARLY_PAYMENT_LINK || LEGACY_YEARLY_PAYMENT_LINK,
     portalLink: env.STRIPE_CUSTOMER_PORTAL_URL || null,
-    trialDays: Number.isFinite(trialDays) && trialDays >= 0 && trialDays <= 30 ? trialDays : 7,
+    trialDays: Number.isFinite(trialDays) && trialDays >= 0 && trialDays <= 30 ? trialDays : 0,
   };
 }
 

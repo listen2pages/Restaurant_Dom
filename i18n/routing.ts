@@ -1,6 +1,6 @@
 export const locales = ['en', 'pl', 'ru'] as const;
 export type Locale = typeof locales[number];
-export const BASE_URL = 'https://alxorithm.com';
+export const BASE_URL = 'https://restaurantdom.com';
 export function localeFromPath(path: string): Locale {
   const first = path.split('/')[1];
   return locales.includes(first as Locale) ? first as Locale : 'en';

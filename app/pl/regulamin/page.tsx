@@ -4,15 +4,15 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Regulamin Serwisu',
   description:
-    "Zasady korzystania z serwisu internetowego alxorithm.com, prawa i obowiązki użytkowników oraz warunki techniczne i rejestracja.",
+    "Zasady korzystania z serwisu internetowego restaurantdom.com, prawa i obowiązki użytkowników oraz warunki techniczne i rejestracja.",
   alternates: {
     canonical: "/pl/regulamin", languages: languageAlternates("/pl/regulamin"),
   },
   openGraph: {
-    title: "Regulamin Serwisu | alxorithm.com",
+    title: "Regulamin Serwisu | restaurantdom.com",
     description:
-      "Zasady korzystania z serwisu internetowego alxorithm.com, prawa i obowiązki użytkowników oraz warunki techniczne i rejestracja.",
-    url: "https://alxorithm.com/pl/regulamin",
+      "Zasady korzystania z serwisu internetowego restaurantdom.com, prawa i obowiązki użytkowników oraz warunki techniczne i rejestracja.",
+    url: "https://restaurantdom.com/pl/regulamin",
   },
 };
 
@@ -21,7 +21,7 @@ export default function RegulaminPage() {
     <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12">
         <h1 className="text-4xl sm:text-5xl font-display font-bold text-brand-brown mb-8 text-center">
-          {" Regulamin Serwisu alxorithm.com "}</h1>
+          {" Regulamin Serwisu restaurantdom.com "}</h1>
 
         <div className="space-y-8 text-brand-brown/80 font-jakarta leading-relaxed">
           <section>
@@ -30,10 +30,10 @@ export default function RegulaminPage() {
             <p className="mb-2">
               {" Niniejszy Regulamin określa zasady korzystania z serwisu internetowego dostępnego pod adresem"}{' '}
               <a
-                href="https://alxorithm.com/pl"
+                href="https://restaurantdom.com/pl"
                 className="text-brand-orange hover:underline"
               >
-                {" https://alxorithm.com/ "}</a>{' '}
+                {" https://restaurantdom.com/ "}</a>{' '}
               {'(dalej: "Serwis").'}
             </p>
             <p className="mb-2">
@@ -61,7 +61,7 @@ export default function RegulaminPage() {
             <p className="mb-2">
               {" Narzędzia zarządzania lokalem są dostępne w ramach subskrypcji opisanej na stronie oferty. "}</p>
             <p>
-              {" Subskrypcja w cenie 400 zł / miesiąc rozpoczyna się 7-dniowym bezpłatnym okresem próbnym, odnawia się automatycznie co miesiąc i może zostać anulowana w dowolnym momencie przed końcem okresu próbnego lub bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo. "}</p>
+              {" Subskrypcja w cenie $99 / miesiąc (lub $990 / rok z 2 miesiącami gratis) odnawia się automatycznie i może zostać anulowana w dowolnym momencie przed końcem bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo. "}</p>
           </section>
 
           <section>

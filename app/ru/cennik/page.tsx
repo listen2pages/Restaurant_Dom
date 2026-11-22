@@ -1,4 +1,7 @@
+'use client';
 import { languageAlternates } from '@/i18n/routing';
+
+import { useState } from 'react';
 import Link from "@/i18n/navigation";
 import {
   Check,
@@ -12,8 +15,10 @@ import {
 } from 'lucide-react';
 import '../landing.css';
 
-const STRIPE_LINK = 'https://buy.stripe.com/28E9ASacmewvaWQ0843Je04';
-const CHECKOUT_HREF = '/api/stripe/checkout';
+const STRIPE_LINK = 'https://buy.stripe.com/6oU6oG0BM2NNghabQM3Je05';
+const STRIPE_YEARLY_LINK = 'https://buy.stripe.com/4gM5kC1FQ0FF9SM8EA3Je06';
+const CHECKOUT_MONTHLY_HREF = '/api/stripe/checkout?interval=month';
+const CHECKOUT_YEARLY_HREF = '/api/stripe/checkout?interval=year';
 const PORTAL_HREF = '/api/stripe/portal';
 
 const features = [
@@ -64,6 +69,10 @@ const features = [
 ];
 
 export default function CennikPage() {
+  const [billing, setBilling] = useState<'month' | 'year'>('month');
+  const checkoutHref = billing === 'year' ? CHECKOUT_YEARLY_HREF : CHECKOUT_MONTHLY_HREF;
+  const stripeLink = billing === 'year' ? STRIPE_YEARLY_LINK : STRIPE_LINK;
+
   return (
     <div className="saas-landing">
       <main>
@@ -77,8 +86,8 @@ export default function CennikPage() {
             <h1 id="cennik-h1" style={{ fontSize: 20, marginTop: 26, marginBottom: 13 }}>
               {" alxorithm "}</h1>
             <h2 style={{ fontSize: 'clamp(38px,4vw,58px)', lineHeight: 1.1 }}>
-              {" 400 PLN / месяц. "}<br />
-              <span>{"7 дней бесплатно."}</span>
+              {" $99 / месяц. "}<br />
+              <span>{"2 месяца бесплатно за год."}</span>
             </h2>
             <p style={{ fontSize: 16, marginTop: 22, marginBottom: 28, maxWidth: 480 }}>
               {" Один тариф включает все четыре модуля: POS-аналитику, кухню и рецептуры, склад, персонал и график. Без скрытых расходов и дополнений. "}</p>
@@ -89,21 +98,94 @@ export default function CennikPage() {
               borderRadius: 18,
               padding: '28px 32px',
               background: '#fff',
-              maxWidth: 420,
+              maxWidth: 440,
               marginBottom: 28,
             }}>
+              {/* Billing interval toggle */}
+              <div
+                role="group"
+                aria-label="Отчётный период"
+                style={{
+                  display: 'inline-flex',
+                  gap: 6,
+                  padding: 4,
+                  borderRadius: 12,
+                  background: '#f5f0e8',
+                  marginBottom: 20,
+                  width: '100%',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setBilling('month')}
+                  aria-pressed={billing === 'month'}
+                  style={{
+                    flex: 1,
+                    border: 'none',
+                    borderRadius: 9,
+                    padding: '10px 12px',
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: billing === 'month' ? '#fff' : 'transparent',
+                    color: billing === 'month' ? '#29402e' : 'var(--muted)',
+                    boxShadow: billing === 'month' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                  }}
+                >
+                  {" Ежемесячно "}</button>
+                <button
+                  type="button"
+                  onClick={() => setBilling('year')}
+                  aria-pressed={billing === 'year'}
+                  style={{
+                    flex: 1,
+                    border: 'none',
+                    borderRadius: 9,
+                    padding: '10px 12px',
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: billing === 'year' ? '#fff' : 'transparent',
+                    color: billing === 'year' ? '#29402e' : 'var(--muted)',
+                    boxShadow: billing === 'year' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 6,
+                  }}
+                >
+                  {" Ежегодно "}<span style={{
+                    fontSize: 10,
+                    fontWeight: 800,
+                    padding: '2px 7px',
+                    borderRadius: 999,
+                    background: '#edf2e8',
+                    color: 'var(--green)',
+                  }}>
+                    {" 2 месяца бесплатно "}</span>
+                </button>
+              </div>
+
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 6 }}>
-                <span style={{ fontSize: 52, fontWeight: 850, letterSpacing: '-2px', color: 'var(--green)' }}>400</span>
-                <span style={{ fontSize: 18, color: 'var(--muted)', fontWeight: 500 }}>{"PLN / месяц"}</span>
+                <span style={{ fontSize: 52, fontWeight: 850, letterSpacing: '-2px', color: 'var(--green)' }}>
+                  {billing === 'year' ? '$990' : '$99'}
+                </span>
+                <span style={{ fontSize: 18, color: 'var(--muted)', fontWeight: 500 }}>
+                  {billing === 'year' ? "/ год" : "/ месяц"}
+                </span>
               </div>
               <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 20, lineHeight: 1.6 }}>
-                {" После 7 дней бесплатного периода. Отмените до его окончания, и плата не спишется. "}</p>
+                {billing === 'year'
+                  ? "Эквивалент $82,50 / месяц — экономия $198 в год (2 месяца бесплатно). Цены без учёта применимого налога."
+                  : "Ежемесячная оплата без долгосрочного контракта. Отмена в любой момент. Цены без учёта применимого налога."}
+              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
                 {[
-                  "7 дней бесплатно — нужна карта, оплата после пробного периода",
                   "Полный доступ к 4 модулям с первого дня",
-                  "Отмена до окончания пробного периода — бесплатно",
-                  "Автоматическое продление каждый месяц",
+                  "Ежемесячная ($99) или годовая ($990 — 2 месяца бесплатно) оплата",
+                  "Отмена в любой момент в портале Stripe",
+                  "Автоматическое продление — без скрытых комиссий",
                 ].map(t => (
                   <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, fontWeight: 600 }}>
                     <div style={{
@@ -117,12 +199,12 @@ export default function CennikPage() {
                 ))}
               </div>
               <a
-                href={CHECKOUT_HREF}
-                data-stripe-link={STRIPE_LINK}
+                href={checkoutHref}
+                data-stripe-link={stripeLink}
                 className="landing-button"
                 style={{ width: '100%', justifyContent: 'center', padding: '16px 24px', fontSize: 14, borderRadius: 11, boxSizing: 'border-box' }}
               >
-                {" Начать 7 дней бесплатно "}<ArrowRight size={17} />
+                {billing === 'year' ? "Выбрать годовой тариф ($990 / год)" : "Оформить подписку ($99 / месяц)"} <ArrowRight size={17} />
               </a>
               <p style={{ textAlign: 'center', fontSize: 10, color: 'var(--muted)', marginTop: 12 }}>
                 {" Безопасная оплата через Stripe · отмена в любое время "}</p>
@@ -131,7 +213,7 @@ export default function CennikPage() {
                   href={PORTAL_HREF}
                   style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline' }}
                 >
-                  {" Управление подпиской или отмена пробного периода "}</a>
+                  {" Управление подпиской "}</a>
               </p>
             </div>
 
@@ -242,22 +324,22 @@ export default function CennikPage() {
         {/* ── FINAL CTA ── */}
         <section className="landing-final" aria-labelledby="cta-title">
           <div className="landing-wrap">
-            <span className="landing-eyebrow">{"НАЧНИТЕ БЕЗ РИСКА"}</span>
+            <span className="landing-eyebrow">{"ПРОСТОЙ ТАРИФ"}</span>
             <h2 id="cta-title">
-              {" 7 дней бесплатно. "}<br />
-              {" Отмените до оплаты. "}</h2>
+              {" $99 в месяц. "}<br />
+              {" Или 2 месяца бесплатно за год. "}</h2>
             <p style={{ maxWidth: 480, marginInline: 'auto' }}>
-              {" Попробуйте все модули в течение недели. Продолжите за 400 PLN в месяц без сюрпризов. "}</p>
+              {" Полный доступ ко всем четырём модулям с первого дня. Выберите ежемесячную ($99) или годовую ($990) оплату и отменяйте в любой момент. "}</p>
             <div className="landing-actions" style={{ justifyContent: 'center', marginTop: 32 }}>
-              <a href={CHECKOUT_HREF} data-stripe-link={STRIPE_LINK} className="landing-button">
-                {" Начать 7 дней бесплатно "}<ArrowRight size={18} />
+              <a href={checkoutHref} data-stripe-link={stripeLink} className="landing-button">
+                {billing === 'year' ? "Выбрать годовой тариф ($990 / год)" : "Оформить подписку ($99 / месяц)"} <ArrowRight size={18} />
               </a>
               <Link href="/demo" className="landing-button landing-secondary">
                 {" Сначала открыть демо "}<ArrowRight size={18} />
               </Link>
             </div>
             <small style={{ display: 'block', marginTop: 20, color: '#d5dfd0', fontSize: 11 }}>
-              {" Карта при регистрации · оплата через 7 дней · отмена в любое время "}</small>
+              {" Безопасная оплата через Stripe · без долгосрочных контрактов · отмена в любой момент "}</small>
           </div>
         </section>
 

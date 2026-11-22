@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Демо управления рестораном — alxorithm",
     description: "Попробуйте демо панели управления рестораном. Продажи, кухня, персонал и склад в одном месте.",
-    url: "https://alxorithm.com/ru/demo",
+    url: "https://restaurantdom.com/ru/demo",
     images: [
       {
         url: "/ru/pages/demo01.png",
