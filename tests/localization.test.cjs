@@ -53,8 +53,10 @@ test('dynamic service messages, units, chart series names and key UI regressions
   assert.equal(measureLabel('kg','en'),'kilogram');
   assert.equal(measureLabel('kg','ru'),'килограмм');
   for(const locale of ['en','ru']){
-    const dash=fs.readFileSync(`app/${locale}/demo/panel/DashboardClient.tsx`,'utf8');
-    assert.ok(dash.includes('dataKey="brutto"'),`${locale} DashboardClient dataKey`);
+    const reportView=fs.readFileSync(`app/${locale}/home/panel/ReportView.tsx`,'utf8');
+    assert.ok(reportView.includes('dataKey="value"'),`${locale} ReportView dataKey`);
+    const demoPanel=fs.readFileSync(`app/${locale}/demo/panel/DemoPanelClient.tsx`,'utf8');
+    assert.ok(demoPanel.includes(`@/app/${locale}/home/panel/ReportView`),`${locale} DemoPanelClient reuses localized ReportView`);
     assert.ok(!fs.readFileSync(`app/${locale}/home/inventory/InventoryClient.tsx`,'utf8').includes('Zakup / dostawa'),`${locale} InventoryClient`);
     assert.ok(!fs.readFileSync(`app/${locale}/home/staff/ShiftEditor.tsx`,'utf8').includes("'Sb'"),`${locale} ShiftEditor`);
     assert.ok(!fs.readFileSync(`app/${locale}/home/kitchen/KitchenClient.tsx`,'utf8').includes('(szacowana cena)'),`${locale} KitchenClient`);

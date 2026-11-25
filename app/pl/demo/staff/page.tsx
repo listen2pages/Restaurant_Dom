@@ -1,6 +1,9 @@
 import { languageAlternates } from '@/i18n/routing';
 import type { Metadata } from 'next';
-import StaffClient from './StaffClient';
+import { loadDemoStaff } from '@/utils/demo/server';
+import DemoStaffClient from './DemoStaffClient';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Demo personelu — grafik i wynagrodzenia',
@@ -9,4 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Demo personelu — grafik i wynagrodzenia', description: 'Przeglądaj zespół, grafik pracy i kalkulator wynagrodzeń. Porównuj godziny i koszty w interaktywnej wersji demonstracyjnej.', url: "/pl/demo/staff" },
 };
 
-export default function Page() { return <StaffClient />; }
+export default async function DemoStaffPage() {
+  const data = await loadDemoStaff();
+  return <DemoStaffClient members={data.members} shifts={data.shifts} initialRates={data.rates} />;
+}

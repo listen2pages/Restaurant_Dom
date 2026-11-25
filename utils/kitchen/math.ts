@@ -1,6 +1,6 @@
 export type Ingredient={id:string;name:string;unit:'kg'|'l'|'szt'|'m';price:number|null;price_origin:'manual'|'import'|'estimate';source_url:string|null;checked_at:string|null;revision:string};
 export type RecipeLine={ingredient_id:string;quantity:number;unit:'mg'|'g'|'kg'|'ml'|'cl'|'dl'|'l'|'szt'|'cm'|'m'};
-export type Dish={id:string;name:string;category:string;sale_price:number|null;vat:number|null;prep_minutes:number|null;status:string;diet:string;allergens:string[];description:string;portions:number;estimated_fields:string[];revision:string;recipe:RecipeLine[]};
+export type Dish={id:string;name:string;category:string;sale_price:number|null;vat:number|null;prep_minutes:number|null;status:string;diet:string;allergens:string[];description:string;portions:number;estimated_fields:string[];revision:string;image_path?:string|null;image_url?:string|null;recipe:RecipeLine[]};
 export type DraftDish=Omit<Dish,'id'|'revision'|'recipe'> & {recipe:(Omit<RecipeLine,'ingredient_id'> & {name:string;price:number|null;price_unit:Ingredient['unit'];price_origin:Ingredient['price_origin'];source_url:string|null;checked_at:string|null})[]};
 export function baseQuantity(quantity:number,unit:RecipeLine['unit'],base:Ingredient['unit']){
   if(!Number.isFinite(quantity)||quantity<0)throw new Error('Ilość musi być nieujemną liczbą.');

@@ -1,56 +1,86 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const ts = require('typescript');
-function load(relativePath) {
-  const source = fs.readFileSync(path.join(__dirname, '..', relativePath), 'utf8');
-  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
-  const exports = {};
-  new Function('exports', compiled)(exports);
-  return exports;
-}
-const staff = load('utils/demo/staff.ts');
-const inventory = load('utils/demo/inventory.ts');
-const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.00001, `${actual} != ${expected}`);
-test('weekly salaries use the exact same shifts and rates as employee cards', () => {
-  const actual = staff.employees.map(e => staff.payroll(e.id, staff.DEMO_START, staff.DEMO_END, e.rate));
-  assert.deepEqual(actual.map(s => s.hours), [40,40,40,38,41,38]);
-  assert.deepEqual(actual.map(s => s.pay), [1920,2080,1520,1216,1353,1292]);
-  assert.equal(actual.reduce((sum, s) => sum + s.pay, 0), 9381);
-  assert.equal(actual.reduce((sum, s) => sum + s.hours, 0), 237);
+const { load } = require('./helpers/ts-loader.cjs');
+
+const demo = load('utils/demo/server.ts', {
+  '@/utils/supabase/admin': { createAdminClient: () => null },
+  '@/utils/workspace/server': { readAll: async () => [], signWorkspaceImages: async () => new Map() },
 });
-test('date range is inclusive and off days have no pay', () => {
-  assert.equal(staff.payroll(1,'2026-09-07','2026-09-07',48).hours,8);
-  assert.equal(staff.payroll(5,'2026-09-07','2026-09-07',33).pay,0);
-  assert.equal(staff.payroll(4,'2026-09-12','2026-09-12',32).pay,256);
-  assert.equal(staff.validRange('2026-09-12','2026-09-07'),false);
-  assert.equal(staff.validRange('','2026-09-13'),false);
-  assert.equal(staff.validRange('2026-08-01','2026-09-13'),false);
+
+test('stripStorageOwner removes private user IDs and upload UUID prefixes', () => {
+  const userId = 'fc6fddde-fd2f-475d-aab9-2875187a4cc8';
+  assert.equal(
+    demo.stripStorageOwner(`${userId}/43c6c1ad-da36-4b51-a2b4-a5164a6629f5--PaymentDetails.csv`, userId),
+    'PaymentDetails.csv',
+  );
+  assert.equal(demo.stripStorageOwner('plain.csv', userId), 'plain.csv');
 });
-test('overnight and minute-based shifts calculate correctly', () => {
-  assert.equal(staff.shiftHours({start:'18:00',end:'02:00',breakMinutes:0}),8);
-  assert.equal(staff.shiftHours({start:'09:15',end:'17:45',breakMinutes:30}),8);
-  assert.equal(staff.payroll(1,staff.DEMO_START,staff.DEMO_END,50).pay,2000);
-  assert.equal(staff.payroll(1,staff.DEMO_START,staff.DEMO_END,0).pay,0);
+
+test('sanitizeDemoUpload skips placeholders and strips storage identifiers', () => {
+  assert.equal(demo.sanitizeDemoUpload({ id: '1', name: '.emptyFolderPlaceholder' }, 0), null);
+  assert.equal(demo.sanitizeDemoUpload({ id: null, name: 'test.csv' }, 0), null);
+  const cleaned = demo.sanitizeDemoUpload(
+    {
+      id: 'obj-1',
+      name: '54a1c7e6-db46-4181-9b22-2d37cdd9fced--ItemSelectionDetails.csv',
+      metadata: { size: '1194826' },
+      created_at: '2026-11-22T14:46:44Z',
+    },
+    2,
+  );
+  assert.deepEqual(cleaned, {
+    name: 'ItemSelectionDetails.csv',
+    path: 'demo-upload-2-ItemSelectionDetails.csv',
+    size: 1194826,
+    uploaded_at: '2026-11-22T14:46:44Z',
+  });
 });
-test('inventory waste is deducted before calculating unexplained shortages', () => {
-  const tomato=inventory.stockBalance(inventory.stockItems[0],4.5);
-  assert.equal(tomato.expected,5);
-  assert.equal(tomato.shortage,0.5);
-  assert.equal(tomato.recordedWasteCost,12);
-  assert.equal(tomato.shortageCost,6);
-  assert.equal(tomato.totalLoss,18);
-  assert.equal(inventory.stockBalance(inventory.stockItems[0],5).totalLoss,12);
+
+test('sanitizeMonthFiles strips user_id prefixes from panel file paths', () => {
+  const userId = 'fc6fddde-fd2f-475d-aab9-2875187a4cc8';
+  const result = demo.sanitizeMonthFiles(
+    {
+      sales: {
+        name: 'OrderDetails.csv',
+        path: `${userId}/c074e68f-b8d8-4e8a-a4e1-47c8ae46b0d2--OrderDetails.csv`,
+        size: 425082,
+        uploaded_at: '2026-11-22T14:46:45Z',
+        sha256: 'abc',
+        headers: ['Order Id', 'Total'],
+      },
+    },
+    userId,
+  );
+  assert.equal(result.sales.path, 'demo/OrderDetails.csv');
+  assert.ok(!result.sales.path.includes(userId));
 });
-test('inventory uses unit prices consistently and never offsets waste with surplus', () => {
-  const rows=inventory.stockItems.map(i=>inventory.stockBalance(i,i.counted));
-  close(rows.reduce((s,r)=>s+r.stockValue,0),1047.9);
-  close(rows.reduce((s,r)=>s+r.recordedWasteCost,0),112.4);
-  close(rows.reduce((s,r)=>s+r.shortageCost,0),72.9);
-  close(rows.reduce((s,r)=>s+r.totalLoss,0),185.3);
-  assert.equal(rows[3].surplusValue,7.5);
-  assert.equal(rows[3].totalLoss,0);
-  assert.equal(inventory.stockBalance(inventory.stockItems[0],10).totalLoss,12);
-  assert.equal(inventory.stockBalance(inventory.stockItems[0],0).stockValue,0);
+
+test('pickDefaultDemoPeriod prefers 2026-10 when ready and falls back to latest ready report', () => {
+  const months = {
+    '2026-03': { period: '2026-03', revision: 'r1', report_revision: 'r1', report: { version: 1 } },
+    '2026-10': { period: '2026-10', revision: 'r2', report_revision: 'r2', report: { version: 1 } },
+  };
+  assert.equal(demo.pickDefaultDemoPeriod(months), '2026-10');
+  delete months['2026-10'];
+  assert.equal(demo.pickDefaultDemoPeriod(months), '2026-03');
+  assert.equal(demo.pickDefaultDemoPeriod({}), '2026-10');
+});
+
+test('numeric coercion helpers handle strings, numbers and nulls safely', () => {
+  assert.equal(demo.toNum('24.5000'), 24.5);
+  assert.equal(demo.toNum('bad', 7), 7);
+  assert.equal(demo.toNullableNum(null), null);
+  assert.equal(demo.toNullableNum(''), null);
+  assert.equal(demo.toNullableNum('8.00'), 8);
+});
+
+test('demo loaders return empty datasets gracefully when admin client is unavailable', async () => {
+  demo.clearDemoCache();
+  assert.deepEqual(await demo.loadDemoUploads(), []);
+  assert.deepEqual(await demo.loadDemoKitchen(), { items: [], ingredients: [] });
+  assert.deepEqual(await demo.loadDemoInventory(), { items: [], movements: [] });
+  assert.deepEqual(await demo.loadDemoStaff(), { members: [], shifts: [], rates: [] });
+  const panel = await demo.loadDemoPanel();
+  assert.deepEqual(panel.months, {});
+  assert.equal(panel.defaultPeriod, '2026-10');
 });

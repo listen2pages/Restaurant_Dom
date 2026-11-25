@@ -8,7 +8,8 @@ export function validateDish(input:unknown){
   const name=text(d.name,'Nazwa');if(!name)throw new Error('Podaj nazwę dania.');
   const portions=numeric(d.portions,'Porcje',false,10000)!;if(portions<=0)throw new Error('Liczba porcji musi być większa od zera.');
   if(!Array.isArray(d.allergens)||d.allergens.length>40||!Array.isArray(d.estimated_fields)||d.estimated_fields.length>30)throw new Error('Nieprawidłowa lista oznaczeń.');
-  return {name,category:text(d.category,'Kategoria')||'Inne',sale_price:numeric(d.sale_price,'Cena'),vat:numeric(d.vat,'VAT',true,100),prep_minutes:numeric(d.prep_minutes,'Czas',true,10000),status:text(d.status,'Status'),diet:text(d.diet,'Dieta'),allergens:d.allergens.map(v=>text(v,'Alergen')),description:text(d.description,'Opis',4000),portions,estimated_fields:d.estimated_fields.map(v=>text(v,'Szacunek'))};
+  const image_path=d.image_path===null||d.image_path===undefined?null:text(d.image_path,'Zdjęcie',500)||null;
+  return {name,category:text(d.category,'Kategoria')||'Inne',sale_price:numeric(d.sale_price,'Cena'),vat:numeric(d.vat,'VAT',true,100),prep_minutes:numeric(d.prep_minutes,'Czas',true,10000),status:text(d.status,'Status'),diet:text(d.diet,'Dieta'),allergens:d.allergens.map(v=>text(v,'Alergen')),description:text(d.description,'Opis',4000),portions,estimated_fields:d.estimated_fields.map(v=>text(v,'Szacunek')),image_path};
 }
 export function validateIngredient(input:unknown){
   const i=input as Ingredient;if(!i||!['kg','l','szt','m'].includes(i.unit))throw new Error('Jednostka ceny: kg, l lub szt.');

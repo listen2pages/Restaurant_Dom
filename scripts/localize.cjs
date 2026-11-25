@@ -89,7 +89,7 @@ function write(f, s) {
 }
 
 const baseFiles = files('template');
-const presentationUtils = ['utils/demo/', 'utils/panel/types.ts', 'utils/panel/categories.ts'];
+const presentationUtils = ['utils/panel/types.ts', 'utils/panel/categories.ts'];
 
 function localPath(s, locale) {
   return locale === 'en' ? s : '/' + locale + (s === '/' ? '' : s);

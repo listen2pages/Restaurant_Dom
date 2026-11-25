@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
+import { loadDemoUploads } from '@/utils/demo/server';
 import DemoClient from './DemoClient';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Oprogramowanie dla Gastronomii',
@@ -28,6 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DemoPage() {
-  return <DemoClient />;
+export default async function DemoPage() {
+  const files = await loadDemoUploads();
+  return <DemoClient files={files} />;
 }

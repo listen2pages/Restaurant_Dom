@@ -1,6 +1,9 @@
 import { languageAlternates } from '@/i18n/routing';
 import type { Metadata } from 'next';
-import MenuClient from './MenuClient';
+import { loadDemoKitchen } from '@/utils/demo/server';
+import DemoKitchenClient from './DemoKitchenClient';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Demo kuchni — receptury i koszty porcji',
@@ -9,4 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Demo kuchni — receptury i koszty porcji', description: 'Poznaj przykładowe karty dań, receptury, koszty składników oraz marże. Odkryj możliwości zarządzania kuchnią.', url: "/pl/demo/kitchen" },
 };
 
-export default function Page() { return <MenuClient />; }
+export default async function DemoKitchenPage() {
+  const data = await loadDemoKitchen();
+  return <DemoKitchenClient items={data.items} ingredients={data.ingredients} />;
+}

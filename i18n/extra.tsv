@@ -466,3 +466,40 @@ Poniedziałek|Monday|Понедельник
 Piątek|Friday|Пятница
 Sobota|Saturday|Суббота
 · Receptura na|· Recipe for|· Рецептура на
+Otwórz demo magazynu. Sprawdź zakupy, zużycie, historię dostaw i koszt zarejestrowanych strat.|Open the inventory demo. Check purchases, usage, delivery history and recorded waste costs.|Откройте демо склада. Изучите закупки, расход, историю поставок и стоимость списаний.
+To przykładowy raport sprzedaży restauracji. Karty pokazują przychód, podatek, wolumen i strukturę kategorii.|This is a sample restaurant sales report. The cards show revenue, tax, volume and category mix.|Это пример отчёта о продажах ресторана. Карточки показывают выручку, налог, объём и структуру категорий.
+Przewiń do wykresów i porównaj produkty, dni, godziny oraz kanały sprzedaży. Możesz też przełączać miesiące w panelu bocznym.|Scroll to the charts to compare products, days, hours and sales channels. You can also switch months in the sidebar.|Прокрутите к графикам, чтобы сравнить товары, дни, часы и каналы продаж. В боковой панели можно переключать месяцы.
+Wybierz subskrypcję, aby wgrać własne eksporty POS i wygenerować analizę swojej restauracji.|Choose a subscription to upload your own POS exports and generate analytics for your restaurant.|Выберите подписку, чтобы загрузить свои экспорты POS и построить аналитику вашего ресторана.
+Tutaj zobaczysz pełne menu demo: zdjęcia, cenę sprzedaży, koszt porcji i marżę. Wyszukaj danie lub przełącz widok.|Here you can browse the full demo menu: photos, sale price, portion cost and margin. Search for a dish or switch views.|Здесь доступно полное демо-меню: фото, цена продажи, себестоимость порции и маржа. Ищите блюда или меняйте вид.
+Kliknij „Otwórz recepturę” na dowolnym daniu, aby otworzyć panel ze składnikami, kosztami i strukturą marży.|Click "Open recipe" on any dish to open the drawer with ingredients, costs and margin breakdown.|Нажмите «Открыть рецептуру» на любом блюде, чтобы открыть панель с ингредиентами, себестоимостью и маржой.
+Dodawanie i edycja dań oraz import dokumentów odblokujesz w subskrypcji.|Adding and editing dishes as well as importing documents are unlocked with a subscription.|Добавление и редактирование блюд, а также импорт документов доступны по подписке.
+Wybierz zakładkę „Grafik i płace”. Zobaczysz zmiany, obsadę i kalkulator wynagrodzeń dla całego zespołu.|Select the "Schedule & pay" tab to see shifts, staffing coverage and the team payroll calculator.|Откройте вкладку «График и оплата», чтобы увидеть смены, укомплектованность и калькулятор зарплат команды.
+Zmień zakres dat lub przetestuj stawkę w kalkulatorze. Karty i podsumowania przeliczą się razem.|Change the date range or test a rate in the calculator. Cards and totals recalculate together.|Измените период или проверьте ставку в калькуляторе — карточки и итоги пересчитаются вместе.
+Zobacz zakupy i straty|See purchases and waste|Смотрите закупки и потери
+Ten magazyn zawiera pełne przykładowe dane. Sprawdź stany, zakupy, dostawy oraz wartość zarejestrowanych strat.|This inventory holds full sample data. Inspect stock levels, purchases, deliveries and recorded waste costs.|На этом складе загружены полные примеры данных. Проверьте остатки, закупки, поставки и стоимость потерь.
+Sprawdź historię i porównania|Explore history and comparisons|Изучите историю и сравнения
+Rozwiń historię ruchów produktu, porównaj miesiące lub przetestuj dodanie wpisu bez zapisywania w bazie.|Expand any item's movement history, compare months or try adding an entry without saving to the database.|Разверните историю движений товара, сравните месяцы или протестируйте добавление записи без сохранения в базу.
+Dodawanie i edycję własnych produktów oraz trwały zapis historii odblokujesz w subskrypcji.|Adding and editing your own products and saving history permanently are unlocked with a subscription.|Добавление и редактирование своих товаров и сохранение истории доступны по подписке.
+Brak przykładowych plików.|No sample files available.|Нет примеров файлов.
+Pobieranie własnych plików|Downloading your own files|Скачивание ваших файлов
+Import własnych plików POS|Importing your own POS files|Импорт ваших файлов POS
+Zarządzanie plikami POS|Managing POS files|Управление файлами POS
+Automatyczne rozpoznawanie kolumn|Automatic column detection|Автоматическое распознавание столбцов
+Edycja mapowania kolumn|Editing column mapping|Редактирование сопоставления столбцов
+Obliczanie raportu miesięcznego|Calculating monthly report|Расчёт ежемесячного отчёта
+Dla wybranego miesiąca brak zapisanego raportu demo. Otwórz miesiąc z gotową analizą:|No saved demo report for the selected month. Open a month with ready analytics:|Для выбранного месяца нет сохранённого демо-отчёта. Откройте месяц с готовой аналитикой:
+Edycja dań i receptur|Editing dishes and recipes|Редактирование блюд и рецептур
+Edycja receptur|Editing recipes|Редактирование рецептур
+Podgląd demo|Demo preview|Демо-просмотр
+Podgląd zaktualizowany lokalnie. Zmiany w demo nie są zapisywane w bazie.|Preview updated locally. Demo changes are not saved to the database.|Предпросмотр обновлён локально. Изменения в демо не сохраняются в базе.
+Resetuj podgląd|Reset preview|Сбросить просмотр
+Edycja produktów magazynowych|Editing inventory products|Редактирование товаров склада
+Podgląd demo — zmiany przeliczają się lokalnie i nie są zapisywane.|Demo preview — changes recalculate locally and are not saved.|Демо-просмотр — изменения пересчитываются локально и не сохраняются.
+Przetestuj w demo|Test in demo|Протестировать в демо
+Zapisz w bazie (subskrypcja)|Save to account (subscription)|Сохранить в аккаунте (подписка)
+Zapis historii magazynowej|Saving inventory history|Сохранение истории склада
+Sprawdź demo magazynu restauracji. Porównaj stany, zakupy, zużycie i koszty strat w wersji demonstracyjnej.|Explore the restaurant inventory demo. Compare stock, purchases, usage and waste costs in the interactive preview.|Изучите демо склада ресторана. Сравнивайте остатки, закупки, расход и стоимость потерь в интерактивном режиме.
+Usuwanie pracowników|Removing employees|Удаление сотрудников
+Stawka miesięczna|Monthly salary|Месячный оклад
+Stawka godzinowa|Hourly rate|Почасовая ставка
+Stawka: |Pay rate: |Ставка: 

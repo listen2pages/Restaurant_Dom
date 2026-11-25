@@ -12,11 +12,14 @@ import Link, { useLocale, usePathname } from '@/i18n/navigation';
 import { localizedPath } from '@/i18n/routing';
 import { createClient } from '@/utils/supabase/client';
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BarChart3,
   ChefHat,
   CreditCard,
   LayoutDashboard,
+  LogIn,
   LogOut,
   Package,
   PanelLeftClose,
@@ -50,6 +53,13 @@ const words = {
     billing: 'Subscription & billing',
     signOut: 'Sign out',
     loading: 'Loading workspace…',
+    demoSubtitle: 'Interactive demo',
+    demoNav: 'Demo modules',
+    demoStatus: 'Interactive demo',
+    demoNote: 'Real restaurant sample data. Try every module before you subscribe.',
+    choosePlan: 'Choose a plan',
+    signIn: 'Sign in / Sign up',
+    backHome: 'Back to website',
   },
   pl: {
     workspace: 'Twoja przestrzeń',
@@ -70,6 +80,13 @@ const words = {
     billing: 'Subskrypcja i płatności',
     signOut: 'Wyloguj się',
     loading: 'Ładowanie przestrzeni roboczej…',
+    demoSubtitle: 'Interaktywne demo',
+    demoNav: 'Moduły demo',
+    demoStatus: 'Interaktywne demo',
+    demoNote: 'Przykładowe dane restauracji. Poznaj każdy moduł przed subskrypcją.',
+    choosePlan: 'Wybierz plan',
+    signIn: 'Zaloguj się / Załóż konto',
+    backHome: 'Strona główna',
   },
   ru: {
     workspace: 'Ваше рабочее пространство',
@@ -90,6 +107,13 @@ const words = {
     billing: 'Подписка и оплата',
     signOut: 'Выйти',
     loading: 'Загрузка рабочего пространства…',
+    demoSubtitle: 'Интерактивное демо',
+    demoNav: 'Модули демо',
+    demoStatus: 'Интерактивное демо',
+    demoNote: 'Примеры данных ресторана. Изучите каждый модуль перед подпиской.',
+    choosePlan: 'Выбрать тариф',
+    signIn: 'Войти / Регистрация',
+    backHome: 'На главную',
   },
 };
 
@@ -121,17 +145,31 @@ const sidebarLabels = {
   ru: { hide: 'Скрыть боковую панель', show: 'Показать боковую панель' },
 };
 
-export default function WorkspaceShell({ children }: { children: ReactNode }) {
+type ShellProps = {
+  children: ReactNode;
+  mode?: 'workspace' | 'demo';
+  topbarExtra?: ReactNode;
+};
+
+export default function WorkspaceShell({ children, mode = 'workspace', topbarExtra }: ShellProps) {
+  const isDemo = mode === 'demo';
   return (
     <Suspense fallback={null}>
-      <WorkspacePeriodProvider>
-        <WorkspaceFrame>{children}</WorkspaceFrame>
+      <WorkspacePeriodProvider
+        defaultMonth={isDemo ? '2026-10' : undefined}
+        storageKey={isDemo ? 'alxorithm-demo-month' : undefined}
+      >
+        <WorkspaceFrame mode={mode} topbarExtra={topbarExtra}>
+          {children}
+        </WorkspaceFrame>
       </WorkspacePeriodProvider>
     </Suspense>
   );
 }
 
-function WorkspaceFrame({ children }: { children: ReactNode }) {
+function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProps) {
+  const isDemo = mode === 'demo';
+  const base = isDemo ? '/demo' : '/home';
   const { ready } = useWorkspacePeriod();
   const locale = useLocale();
   const pathname = usePathname();
@@ -168,11 +206,11 @@ function WorkspaceFrame({ children }: { children: ReactNode }) {
   const trigger = useRef<HTMLButtonElement>(null);
 
   const links = [
-    { href: '/home', label: w.overview, icon: LayoutDashboard },
-    { href: '/home/panel', label: w.panel, icon: BarChart3 },
-    { href: '/home/kitchen', label: w.kitchen, icon: ChefHat },
-    { href: '/home/inventory', label: w.inventory, icon: Package },
-    { href: '/home/staff', label: w.staff, icon: Users },
+    { href: base, label: w.overview, icon: LayoutDashboard },
+    { href: `${base}/panel`, label: w.panel, icon: BarChart3 },
+    { href: `${base}/kitchen`, label: w.kitchen, icon: ChefHat },
+    { href: `${base}/inventory`, label: w.inventory, icon: Package },
+    { href: `${base}/staff`, label: w.staff, icon: Users },
   ];
 
   const active =
@@ -212,17 +250,17 @@ function WorkspaceFrame({ children }: { children: ReactNode }) {
         {w.skip}
       </a>
       <aside id="workspace-sidebar" className="workspace-sidebar">
-        <Link href="/home" className="workspace-brand" aria-label="alxorithm">
+        <Link href={base} className="workspace-brand" aria-label="alxorithm">
           <span className="workspace-brand-mark">
             a<span>.</span>
           </span>
           <span>
-            alxorithm<small>{w.workspace}</small>
+            alxorithm<small>{isDemo ? w.demoSubtitle : w.workspace}</small>
           </span>
         </Link>
         <WorkspaceMonthSelector />
-        <div className="workspace-nav-label">{w.workspace}</div>
-        <nav className="workspace-nav" aria-label={w.workspace}>
+        <div className="workspace-nav-label">{isDemo ? w.demoNav : w.workspace}</div>
+        <nav className="workspace-nav" aria-label={isDemo ? w.demoNav : w.workspace}>
           {links.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
@@ -237,22 +275,39 @@ function WorkspaceFrame({ children }: { children: ReactNode }) {
         </nav>
         <div className="workspace-sidebar-footer">
           <span className="workspace-status-dot" />
-          {w.private}
-          <p>{w.note}</p>
-          <div className="workspace-account-links">
-            <a href="/api/stripe/portal" className="workspace-account-link">
-              <CreditCard size={14} />
-              <span>{w.billing}</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="workspace-account-link workspace-signout-btn"
-            >
-              <LogOut size={14} />
-              <span>{w.signOut}</span>
-            </button>
-          </div>
+          {isDemo ? w.demoStatus : w.private}
+          <p>{isDemo ? w.demoNote : w.note}</p>
+          {isDemo ? (
+            <div className="workspace-account-links">
+              <Link href="/pricing" className="demo-button workspace-demo-cta-sidebar">
+                <span>{w.choosePlan}</span>
+                <ArrowRight size={14} />
+              </Link>
+              <Link href="/login" className="workspace-account-link">
+                <LogIn size={14} />
+                <span>{w.signIn}</span>
+              </Link>
+              <Link href="/" className="workspace-account-link">
+                <ArrowLeft size={14} />
+                <span>{w.backHome}</span>
+              </Link>
+            </div>
+          ) : (
+            <div className="workspace-account-links">
+              <a href="/api/stripe/portal" className="workspace-account-link">
+                <CreditCard size={14} />
+                <span>{w.billing}</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="workspace-account-link workspace-signout-btn"
+              >
+                <LogOut size={14} />
+                <span>{w.signOut}</span>
+              </button>
+            </div>
+          )}
         </div>
       </aside>
       <div className="workspace-body">
@@ -290,23 +345,29 @@ function WorkspaceFrame({ children }: { children: ReactNode }) {
             </button>
             <LanguageSelector />
             <RegionalSettings />
-            <a
-              href="/api/stripe/portal"
-              className="workspace-topbar-icon-btn"
-              aria-label={w.billing}
-              title={w.billing}
-            >
-              <CreditCard size={15} />
-            </a>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="workspace-topbar-icon-btn workspace-topbar-signout"
-              aria-label={w.signOut}
-              title={w.signOut}
-            >
-              <LogOut size={15} />
-            </button>
+            {isDemo ? (
+              topbarExtra
+            ) : (
+              <>
+                <a
+                  href="/api/stripe/portal"
+                  className="workspace-topbar-icon-btn"
+                  aria-label={w.billing}
+                  title={w.billing}
+                >
+                  <CreditCard size={15} />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="workspace-topbar-icon-btn workspace-topbar-signout"
+                  aria-label={w.signOut}
+                  title={w.signOut}
+                >
+                  <LogOut size={15} />
+                </button>
+              </>
+            )}
           </div>
         </header>
         <div className="workspace-mobile-period">

@@ -3,6 +3,7 @@ import {useRegionalSettings} from '@/i18n/useRegionalSettings';
 import {unitShort} from '@/i18n/units';
 import {formatMoney,getCurrency} from '@/utils/global-settings';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import {useState} from 'react';
 import {Plus,Search,ArrowUpRight,Clock,DollarSign,Utensils,ChefHat} from 'lucide-react';
@@ -18,7 +19,7 @@ function sanitizeSearchHtml(raw:string):string{
   const cleaned=String(raw||'').replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<(iframe|object|embed|form|meta|base)\b[^>]*>/gi,'').replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,'').replace(/(href|src)\s*=\s*(["'])\s*(?:javascript|vbscript|data):[\s\S]*?\2/gi,'$1=$2#$2');
   return `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; font-src https: data:;">${cleaned}`;
 }
-const emptyDish: Dish={id:'',name:'',category:'Inne',sale_price:null,vat:null,prep_minutes:null,status:'Aktywny',diet:'',allergens:[],description:'',portions:1,estimated_fields:[],revision:'',recipe:[]};
+const emptyDish: Dish={id:'',name:'',category:'Inne',sale_price:null,vat:null,prep_minutes:null,status:'Aktywny',diet:'',allergens:[],description:'',portions:1,estimated_fields:[],revision:'',image_path:null,image_url:null,recipe:[]};
 export default function KitchenClient(){useRegionalSettings();
   const {data,error,setError,loading,refresh}=useData<{userId:string;items:Dish[];ingredients:Ingredient[];imports:ImportRecord[]}>('/api/kitchen',['inventory_items','kitchen_items','kitchen_recipe_lines']);
   const items=data?.items||[],ingredients=data?.ingredients||[],imports=data?.imports||[],preview=ingredients;
@@ -77,14 +78,24 @@ const getEmoji = (cat: string) => categoryEmoji[cat] ?? '🍽️';
 const moneyAmount = (v: number | null) => v === null ? 'Brak danych' : formatMoney(v,getCurrency(), 'pl-PL');
 
 // ─── DishCard Component ───────────────────────────────────────────────────────
-function DishCard({dish,ingredients,onRecipe,busy,onEdit}:{dish:Dish;ingredients:Ingredient[];onRecipe:()=>void;busy:boolean;onEdit:()=>void;}){useRegionalSettings();
+export function DishCard({dish,ingredients,onRecipe,busy,onEdit}:{dish:Dish;ingredients:Ingredient[];onRecipe:()=>void;busy:boolean;onEdit:()=>void;}){useRegionalSettings();
   const m = dishMetrics(dish, ingredients);
   const color = getColor(dish.category);
   const margin = m.margin;
   return (
-    <article className="workspace-dish-card overflow-hidden transition-all duration-300">
+    <article className="workspace-dish-card overflow-hidden transition-all duration-300 flex flex-col">
+      {/* ── Dish Photo Header ── */}
+      {dish.image_url ? (
+        <div className="relative w-full h-44 bg-[#efe8df] overflow-hidden">
+          <Image unoptimized src={dish.image_url} alt={dish.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
+          <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#faf7f2]/90 backdrop-blur-sm text-[#6b8e6b] shadow-sm">
+            ● {dish.status}
+          </span>
+        </div>
+      ) : null}
+
       {/* ── Card Header ── */}
-      <div className="p-5">
+      <div className="p-5 flex-1 flex flex-col">
         {/* Status & Category badges */}
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2 flex-wrap">
@@ -97,9 +108,11 @@ function DishCard({dish,ingredients,onRecipe,busy,onEdit}:{dish:Dish;ingredients
               </span>
             )}
           </div>
-          <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#6b8e6b]/15 text-[#6b8e6b]">
-            ● {dish.status}
-          </span>
+          {!dish.image_url && (
+            <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#6b8e6b]/15 text-[#6b8e6b]">
+              ● {dish.status}
+            </span>
+          )}
         </div>
 
         {/* Name & description */}
