@@ -39,11 +39,13 @@ test('monthly route PATCH saves manual bills alongside the analysis and validate
   const patch=(body)=>new NextRequest('http://localhost/api/panel/2026-08',{method:'PATCH',body:JSON.stringify(body)});
   const get=()=>new NextRequest('http://localhost/api/panel/2026-08',{method:'GET'});
 
-  const saved=await api.PATCH(patch({bills:{electricity:420.5,water_sewer:115,gas:230.75,trash_recycling:85,other:{name:'Internet',amount:60},ignored:999}}),ctx('2026-08'));
+  const saved=await api.PATCH(patch({bills:{electricity:420.5,water_sewer:115,gas:230.75,trash_recycling:85,other:{name:'Internet',amount:60},include_in_revenue:true,ignored:999}}),ctx('2026-08'));
   assert.equal(saved.status,200);
   const savedJson=await saved.json();
-  assert.deepEqual(savedJson.bills,{electricity:420.5,water_sewer:115,gas:230.75,trash_recycling:85,other:{name:'Internet',amount:60}});
+  assert.deepEqual(savedJson.bills,{electricity:420.5,water_sewer:115,gas:230.75,trash_recycling:85,other:{name:'Internet',amount:60},include_in_revenue:true});
   assert.deepEqual(row.bills,savedJson.bills);
+  const {sumBills}=load('utils/panel/bills.ts');
+  assert.equal(sumBills(savedJson.bills),911.25);
 
   const loaded=await (await api.GET(get(),ctx('2026-08'))).json();
   assert.deepEqual(loaded.month.bills,savedJson.bills);

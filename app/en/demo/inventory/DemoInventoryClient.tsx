@@ -17,6 +17,10 @@ import { DemoFooter, SubscribeDialog } from "@/localized/en/components/demo/Demo
 const money = (n: number) => formatMoney(n, getCurrency(), "en-GB");
 const num = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits: 3 });
 const names = { order: "Purchase / delivery", use: "Usage", waste: "Waste", adjustment: "Stock adjustment" };
+const entryKinds: [('order' | 'waste'), string][] = [
+  ['order', "Purchase / delivery"],
+  ['waste', "Waste"],
+];
 
 export default function DemoInventoryClient({
   items,
@@ -48,10 +52,11 @@ export default function DemoInventoryClient({
     if (comparable < otherRange.end) otherRange.end = comparable;
   }
 
-  const stats = (id: string, p = range) => inventoryStats(movements, id, p.start, p.end);
+  const stats = (item: InventoryItem, p = range) =>
+    inventoryStats(movements, item.id, p.start, p.end, Number(item.opening_stock || 0), item.opening_stock_date);
   const total = items.reduce(
     (s, i) => {
-      const r = stats(i.id);
+      const r = stats(i);
       return { spend: s.spend + r.spend, waste: s.waste + r.waste, orders: s.orders + r.orders };
     },
     { spend: 0, waste: 0, orders: 0 },
@@ -64,10 +69,11 @@ export default function DemoInventoryClient({
   );
 
   function newOrder(item: InventoryItem) {
+    const liveToday = today(getSettings().timeZone);
     setOrder(item);
     setMovement({
       kind: 'order',
-      date: range.end >= range.start ? range.end : today(getSettings().timeZone),
+      date: liveToday < '2027-12-31' ? liveToday : '2027-12-31',
       quantity: 1,
       notes: '',
     });
@@ -184,15 +190,15 @@ export default function DemoInventoryClient({
         </div>
 
         <p className="demo-muted mb-4">
-          {" Stock = deliveries + adjustments − usage − waste. Recording a purchase does not send an order to the supplier. POS sales do not automatically deduct stock. "}</p>
+          {" Stock = opening stock + deliveries − waste. Saving a purchase does not send an order to the supplier. POS sales do not deduct stock automatically. "}</p>
 
         {!filtered.length ? (
           <p className="demo-empty">{"No products. Add your first product or change filters."}</p>
         ) : (
           <div id="inventory-items" className="workspace-inventory-grid">
             {filtered.map(item => {
-              const s = stats(item.id);
-              const previous = stats(item.id, otherRange);
+              const s = stats(item);
+              const previous = stats(item, otherRange);
               return (
                 <article key={item.id} className="demo-card">
                   <div className="flex flex-wrap gap-4 items-start">
@@ -233,7 +239,13 @@ export default function DemoInventoryClient({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-sm">
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-4 text-sm">
+                    <p>
+                      {" Opening stock "}<br />
+                      <strong>
+                        {num(s.opening)} {unitShort(item.unit, "en")}
+                      </strong>
+                    </p>
                     <p>
                       {" Purchases "}<br />
                       <strong>{money(s.spend)}</strong>
@@ -333,7 +345,7 @@ export default function DemoInventoryClient({
                     value={movement.kind}
                     onChange={e => setMovement(m => ({ ...m, kind: e.target.value as Movement['kind'] }))}
                   >
-                    {Object.entries(names).map(([key, label]) => (
+                    {entryKinds.map(([key, label]) => (
                       <option key={key} value={key}>
                         {label}
                       </option>
@@ -360,7 +372,7 @@ export default function DemoInventoryClient({
                     className="demo-input w-full"
                     type="number"
                     step="any"
-                    min={movement.kind === 'adjustment' ? undefined : 0.0001}
+                    min={0.0001}
                     value={movement.quantity}
                     onChange={e => setMovement(m => ({ ...m, quantity: Number(e.target.value) }))}
                   />
@@ -376,7 +388,7 @@ export default function DemoInventoryClient({
               <p className="demo-stock-note">
                 {movement.kind === 'order'
                   ? `One purchase item = ${order.purchase_quantity} ${unitShort(order.purchase_unit, "en")}, total ${num(order.purchase_base_quantity)} ${unitShort(order.unit, "en")}. Cost: ${order.purchase_price === null ? "enter price" : money(order.purchase_price * movement.quantity)}.`
-                  : "Usage and waste reduce stock. A positive adjustment increases stock; a negative one reduces it."}{' '}
+                  : "Waste reduces current physical stock and records the cost in history."}{' '}
                 {" Demo preview — changes recalculate locally and are not saved. "}</p>
               <div className="demo-actions">
                 <button type="submit" className="demo-button">

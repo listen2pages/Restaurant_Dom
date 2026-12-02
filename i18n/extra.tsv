@@ -519,3 +519,17 @@ Nieprawidłowa kwota rachunku.|Invalid bill amount.|Некорректная с�
 Nieprawidłowe dane rachunków.|Invalid bill data.|Некорректные данные счетов.
 Nieprawidłowa nazwa rachunku.|Invalid bill name.|Некорректное название счёта.
 Nazwa rachunku jest zbyt długa.|Bill name is too long.|Название счёта слишком длинное.
+Stan początkowy|Opening stock|Начальный остаток
+Stan = stan początkowy + dostawy − straty. Zapis zakupu nie wysyła zamówienia do dostawcy. Sprzedaż z POS nie odejmuje stanów automatycznie.|Stock = opening stock + deliveries − waste. Saving a purchase does not send an order to the supplier. POS sales do not deduct stock automatically.|Остаток = начальный остаток + поставки − списания. Сохранение закупки не отправляет заказ поставщику. Продажи POS не списывают остатки автоматически.
+Strata zmniejsza aktualny stan magazynowy i zapisuje koszt w historii.|Waste reduces current physical stock and records the cost in history.|Списание уменьшает текущий остаток на складе и сохраняет стоимость в истории.
+Nieprawidłowy stan początkowy.|Invalid opening stock.|Некорректный начальный остаток.
+Nieprawidłowa data stanu początkowego.|Invalid opening stock date.|Некорректная дата начального остатка.
+Suma rachunków|Total bills|Сумма счетов
+Uwzględnij rachunki w przychodzie|Include bills in revenue|Учитывать счета в выручке
+Włączone|On|Вкл.
+Wyłączone|Off|Выкл.
+Przychód po rachunkach (Brutto)|Revenue after bills (gross)|Выручка после счетов (с налогом)
+Rachunki: −|Bills: −|Счета: −
+ · Netto: | · Net: | · Без налога: 
+Grafik|Schedule|График
+Płace|Pay|Оплата

@@ -1590,5 +1590,19 @@
   "Nieprawidłowa kwota rachunku.": "Nieprawidłowa kwota rachunku.",
   "Nieprawidłowe dane rachunków.": "Nieprawidłowe dane rachunków.",
   "Nieprawidłowa nazwa rachunku.": "Nieprawidłowa nazwa rachunku.",
-  "Nazwa rachunku jest zbyt długa.": "Nazwa rachunku jest zbyt długa."
+  "Nazwa rachunku jest zbyt długa.": "Nazwa rachunku jest zbyt długa.",
+  "Stan początkowy": "Stan początkowy",
+  "Stan = stan początkowy + dostawy − straty. Zapis zakupu nie wysyła zamówienia do dostawcy. Sprzedaż z POS nie odejmuje stanów automatycznie.": "Stan = stan początkowy + dostawy − straty. Zapis zakupu nie wysyła zamówienia do dostawcy. Sprzedaż z POS nie odejmuje stanów automatycznie.",
+  "Strata zmniejsza aktualny stan magazynowy i zapisuje koszt w historii.": "Strata zmniejsza aktualny stan magazynowy i zapisuje koszt w historii.",
+  "Nieprawidłowy stan początkowy.": "Nieprawidłowy stan początkowy.",
+  "Nieprawidłowa data stanu początkowego.": "Nieprawidłowa data stanu początkowego.",
+  "Suma rachunków": "Suma rachunków",
+  "Uwzględnij rachunki w przychodzie": "Uwzględnij rachunki w przychodzie",
+  "Włączone": "Włączone",
+  "Wyłączone": "Wyłączone",
+  "Przychód po rachunkach (Brutto)": "Przychód po rachunkach (Brutto)",
+  "Rachunki: −": "Rachunki: −",
+  " · Netto: ": " · Netto: ",
+  "Grafik": "Grafik",
+  "Płace": "Płace"
 }

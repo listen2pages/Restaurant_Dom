@@ -334,9 +334,21 @@ function convert(source, file, locale) {
   return source;
 }
 
+function pruneStale(dir, keep) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      pruneStale(full, keep);
+      if (fs.readdirSync(full).length === 0) fs.rmdirSync(full);
+    } else if (!keep.has(full.replaceAll('\\', '/'))) {
+      fs.rmSync(full, { force: true });
+    }
+  }
+}
+
 for (const locale of locales) {
-  fs.rmSync(`app/${locale}`, { recursive: true, force: true });
-  fs.rmSync(`localized/${locale}`, { recursive: true, force: true });
+  const generated = new Set();
   for (const f of baseFiles) {
     const rel = f.slice('template/'.length).replaceAll('\\', '/');
     if (
@@ -359,9 +371,12 @@ for (const locale of locales) {
       continue;
     }
     const out = rel.startsWith('app/') ? `app/${locale}/` + rel.slice(4) : `localized/${locale}/` + rel;
+    generated.add(out);
     const source = fs.readFileSync(f);
     write(out, /\.tsx?$/.test(f) ? convert(source.toString('utf8'), rel, locale) : source);
   }
+  pruneStale(`app/${locale}`, generated);
+  pruneStale(`localized/${locale}`, generated);
 }
 
 for (const f of baseFiles) {

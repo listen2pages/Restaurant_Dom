@@ -17,6 +17,10 @@ import { DemoFooter, SubscribeDialog } from "@/localized/ru/components/demo/Demo
 const money = (n: number) => formatMoney(n, getCurrency(), "ru-RU");
 const num = (n: number) => n.toLocaleString("ru-RU", { maximumFractionDigits: 3 });
 const names = { order: "Закупка / поставка", use: "Расход", waste: "Списание", adjustment: "Корректировка остатка" };
+const entryKinds: [('order' | 'waste'), string][] = [
+  ['order', "Закупка / поставка"],
+  ['waste', "Списание"],
+];
 
 export default function DemoInventoryClient({
   items,
@@ -48,10 +52,11 @@ export default function DemoInventoryClient({
     if (comparable < otherRange.end) otherRange.end = comparable;
   }
 
-  const stats = (id: string, p = range) => inventoryStats(movements, id, p.start, p.end);
+  const stats = (item: InventoryItem, p = range) =>
+    inventoryStats(movements, item.id, p.start, p.end, Number(item.opening_stock || 0), item.opening_stock_date);
   const total = items.reduce(
     (s, i) => {
-      const r = stats(i.id);
+      const r = stats(i);
       return { spend: s.spend + r.spend, waste: s.waste + r.waste, orders: s.orders + r.orders };
     },
     { spend: 0, waste: 0, orders: 0 },
@@ -64,10 +69,11 @@ export default function DemoInventoryClient({
   );
 
   function newOrder(item: InventoryItem) {
+    const liveToday = today(getSettings().timeZone);
     setOrder(item);
     setMovement({
       kind: 'order',
-      date: range.end >= range.start ? range.end : today(getSettings().timeZone),
+      date: liveToday < '2027-12-31' ? liveToday : '2027-12-31',
       quantity: 1,
       notes: '',
     });
@@ -184,15 +190,15 @@ export default function DemoInventoryClient({
         </div>
 
         <p className="demo-muted mb-4">
-          {" Остаток = поставки + корректировки − расход − списания. Запись закупки не отправляет заказ поставщику. Продажи POS не уменьшают остатки автоматически. "}</p>
+          {" Остаток = начальный остаток + поставки − списания. Сохранение закупки не отправляет заказ поставщику. Продажи POS не списывают остатки автоматически. "}</p>
 
         {!filtered.length ? (
           <p className="demo-empty">{"Товаров нет. Добавьте первый товар или измените фильтры."}</p>
         ) : (
           <div id="inventory-items" className="workspace-inventory-grid">
             {filtered.map(item => {
-              const s = stats(item.id);
-              const previous = stats(item.id, otherRange);
+              const s = stats(item);
+              const previous = stats(item, otherRange);
               return (
                 <article key={item.id} className="demo-card">
                   <div className="flex flex-wrap gap-4 items-start">
@@ -233,7 +239,13 @@ export default function DemoInventoryClient({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-sm">
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-4 text-sm">
+                    <p>
+                      {" Начальный остаток "}<br />
+                      <strong>
+                        {num(s.opening)} {unitShort(item.unit, "ru")}
+                      </strong>
+                    </p>
                     <p>
                       {" Закупки "}<br />
                       <strong>{money(s.spend)}</strong>
@@ -333,7 +345,7 @@ export default function DemoInventoryClient({
                     value={movement.kind}
                     onChange={e => setMovement(m => ({ ...m, kind: e.target.value as Movement['kind'] }))}
                   >
-                    {Object.entries(names).map(([key, label]) => (
+                    {entryKinds.map(([key, label]) => (
                       <option key={key} value={key}>
                         {label}
                       </option>
@@ -360,7 +372,7 @@ export default function DemoInventoryClient({
                     className="demo-input w-full"
                     type="number"
                     step="any"
-                    min={movement.kind === 'adjustment' ? undefined : 0.0001}
+                    min={0.0001}
                     value={movement.quantity}
                     onChange={e => setMovement(m => ({ ...m, quantity: Number(e.target.value) }))}
                   />
@@ -376,7 +388,7 @@ export default function DemoInventoryClient({
               <p className="demo-stock-note">
                 {movement.kind === 'order'
                   ? `Одна позиция закупки = ${order.purchase_quantity} ${unitShort(order.purchase_unit, "ru")}, всего ${num(order.purchase_base_quantity)} ${unitShort(order.unit, "ru")}. Стоимость: ${order.purchase_price === null ? "укажите цену" : money(order.purchase_price * movement.quantity)}.`
-                  : "Расход и списания уменьшают остаток. Положительная корректировка увеличивает, отрицательная уменьшает."}{' '}
+                  : "Списание уменьшает текущий остаток на складе и сохраняет стоимость в истории."}{' '}
                 {" Демо-просмотр — изменения пересчитываются локально и не сохраняются. "}</p>
               <div className="demo-actions">
                 <button type="submit" className="demo-button">

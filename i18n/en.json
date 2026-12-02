@@ -1590,5 +1590,19 @@
   "Nieprawidłowa kwota rachunku.": "Invalid bill amount.",
   "Nieprawidłowe dane rachunków.": "Invalid bill data.",
   "Nieprawidłowa nazwa rachunku.": "Invalid bill name.",
-  "Nazwa rachunku jest zbyt długa.": "Bill name is too long."
+  "Nazwa rachunku jest zbyt długa.": "Bill name is too long.",
+  "Stan początkowy": "Opening stock",
+  "Stan = stan początkowy + dostawy − straty. Zapis zakupu nie wysyła zamówienia do dostawcy. Sprzedaż z POS nie odejmuje stanów automatycznie.": "Stock = opening stock + deliveries − waste. Saving a purchase does not send an order to the supplier. POS sales do not deduct stock automatically.",
+  "Strata zmniejsza aktualny stan magazynowy i zapisuje koszt w historii.": "Waste reduces current physical stock and records the cost in history.",
+  "Nieprawidłowy stan początkowy.": "Invalid opening stock.",
+  "Nieprawidłowa data stanu początkowego.": "Invalid opening stock date.",
+  "Suma rachunków": "Total bills",
+  "Uwzględnij rachunki w przychodzie": "Include bills in revenue",
+  "Włączone": "On",
+  "Wyłączone": "Off",
+  "Przychód po rachunkach (Brutto)": "Revenue after bills (gross)",
+  "Rachunki: −": "Bills: −",
+  " · Netto: ": " · Net: ",
+  "Grafik": "Schedule",
+  "Płace": "Pay"
 }

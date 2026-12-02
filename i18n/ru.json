@@ -1590,5 +1590,19 @@
   "Nieprawidłowa kwota rachunku.": "Некорректная сумма счёта.",
   "Nieprawidłowe dane rachunków.": "Некорректные данные счетов.",
   "Nieprawidłowa nazwa rachunku.": "Некорректное название счёта.",
-  "Nazwa rachunku jest zbyt długa.": "Название счёта слишком длинное."
+  "Nazwa rachunku jest zbyt długa.": "Название счёта слишком длинное.",
+  "Stan początkowy": "Начальный остаток",
+  "Stan = stan początkowy + dostawy − straty. Zapis zakupu nie wysyła zamówienia do dostawcy. Sprzedaż z POS nie odejmuje stanów automatycznie.": "Остаток = начальный остаток + поставки − списания. Сохранение закупки не отправляет заказ поставщику. Продажи POS не списывают остатки автоматически.",
+  "Strata zmniejsza aktualny stan magazynowy i zapisuje koszt w historii.": "Списание уменьшает текущий остаток на складе и сохраняет стоимость в истории.",
+  "Nieprawidłowy stan początkowy.": "Некорректный начальный остаток.",
+  "Nieprawidłowa data stanu początkowego.": "Некорректная дата начального остатка.",
+  "Suma rachunków": "Сумма счетов",
+  "Uwzględnij rachunki w przychodzie": "Учитывать счета в выручке",
+  "Włączone": "Вкл.",
+  "Wyłączone": "Выкл.",
+  "Przychód po rachunkach (Brutto)": "Выручка после счетов (с налогом)",
+  "Rachunki: −": "Счета: −",
+  " · Netto: ": " · Без налога: ",
+  "Grafik": "График",
+  "Płace": "Оплата"
 }

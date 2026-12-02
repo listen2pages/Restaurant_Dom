@@ -41,6 +41,7 @@ export async function GET() {
       userId,
       items: items.map(i => ({
         ...i,
+        opening_stock: Number(i.opening_stock ?? 0),
         image_url: (i.image_path && signedUrls.get(i.image_path)) || null,
       })),
       movements,
@@ -63,9 +64,9 @@ export async function POST(request: NextRequest) {
         throw new HttpError('Wybierz datę z lat 2025–2027, nie późniejszą niż dziś.');
       }
       if (
-        !['order', 'use', 'waste', 'adjustment'].includes(body.kind) ||
+        !['order', 'waste'].includes(body.kind) ||
         !Number.isFinite(body.quantity) ||
-        !body.quantity
+        body.quantity <= 0
       ) {
         throw new HttpError('Sprawdź rodzaj i ilość ruchu.');
       }
@@ -92,6 +93,14 @@ export async function POST(request: NextRequest) {
     }
     if (i.purchase_price === null) throw new HttpError('Podaj cenę zakupu.');
     const normalized = normalizePurchase(i);
+    const openingStock = i.opening_stock === undefined || i.opening_stock === null ? 0 : Number(i.opening_stock);
+    if (!Number.isFinite(openingStock) || openingStock < 0 || openingStock > 1000000) {
+      throw new HttpError('Nieprawidłowy stan początkowy.');
+    }
+    const openingStockDate = i.opening_stock_date || null;
+    if (openingStockDate && (!validDate(openingStockDate) || !validPeriod(openingStockDate.slice(0, 7)))) {
+      throw new HttpError('Nieprawidłowa data stanu początkowego.');
+    }
     const name = text(i.name, 'Nazwa');
     if (!name) throw new HttpError('Podaj nazwę.');
     if (i.image_path && !ownsUpload(i.image_path, userId)) {
@@ -120,6 +129,8 @@ export async function POST(request: NextRequest) {
       content_quantity: i.content_quantity,
       content_unit: i.content_unit,
       ...normalized,
+      opening_stock: Math.round(openingStock * 10000) / 10000,
+      opening_stock_date: openingStockDate,
       supplier_name: text(i.supplier_name, 'Dostawca'),
       supplier_contact: text(i.supplier_contact, 'Kontakt'),
       description: text(i.description, 'Opis', 4000),

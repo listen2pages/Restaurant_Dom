@@ -294,6 +294,8 @@ export async function loadDemoInventory(): Promise<DemoInventoryData> {
         purchase_base_quantity: toNum(i.purchase_base_quantity, 1),
         unit: String(i.unit || 'kg'),
         price: toNullableNum(i.price),
+        opening_stock: toNum(i.opening_stock, 0),
+        opening_stock_date: typeof i.opening_stock_date === 'string' ? i.opening_stock_date : null,
         description: String(i.description || ''),
         notes: String(i.notes || ''),
         supplier_name: String(i.supplier_name || ''),

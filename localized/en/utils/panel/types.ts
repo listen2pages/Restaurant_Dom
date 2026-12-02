@@ -55,6 +55,7 @@ export type PanelBills = {
   gas?: number | null;
   trash_recycling?: number | null;
   other?: { name: string; amount: number | null } | null;
+  include_in_revenue?: boolean;
 };
 export type Month = { period: string; revision: string; files: MonthFiles; bills?: PanelBills | null; mapping: Mapping | null; report: Report | null; report_revision: string | null; status: string; error: string | null; lease_until: string | null; updated_at: string };
 export function validPeriod(period: unknown): period is string { return typeof period === 'string' && /^202[567]-(0[1-9]|1[0-2])$/.test(period); }

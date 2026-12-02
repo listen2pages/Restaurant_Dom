@@ -179,8 +179,9 @@ body:has(.workspace-app) { background:#f7f6f1; padding-bottom:0; }
 .staff-week-nav > span { min-width:138px; text-align:center; font-size:12px; font-weight:650; color:#4b5b3e; font-variant-numeric:tabular-nums; }
 .workspace-app .staff-week-nav .demo-icon-button { width:30px; height:32px; border:1px solid #e2e3d6; border-radius:7px; }
 .staff-schedule-tools { display:flex; align-items:center; gap:10px; }
-.staff-payroll-link { display:flex; align-items:center; gap:6px; font-size:11px; color:#647252; padding:7px 0; }
+.staff-payroll-link { display:flex; align-items:center; gap:6px; font-size:11px; color:#647252; padding:7px 0; background:transparent; border:0; cursor:pointer; }
 .staff-payroll-link:hover { color:#205d40; text-decoration:underline; }
+.staff-pay-tab { margin-top:8px!important; }
 .staff-schedule-help { position:relative; }
 .staff-schedule-help > summary { display:flex; align-items:center; justify-content:center; width:30px; height:32px; list-style:none; cursor:pointer; color:#839074; border-radius:6px; }
 .staff-schedule-help[open] > summary { background:#e9efdf; color:#205d40; }
@@ -194,7 +195,7 @@ body:has(.workspace-app) { background:#f7f6f1; padding-bottom:0; }
 .staff-payroll-method > summary { cursor:pointer; font-weight:600; }
 .staff-payroll-method > p { margin-top:10px; line-height:1.7; }
 @media(max-width:1050px) and (min-width:641px) { .staff-controls { gap:9px; grid-template-columns:auto 1fr; grid-template-areas:'tabs search' 'period period'; } .staff-period-controls { justify-content:flex-start; } }
-@media(max-width:640px) { .staff-controls { grid-template-columns:minmax(0,1.65fr) minmax(90px,1fr); grid-template-areas:'tabs search' 'period period'; gap:9px; padding-bottom:10px; } .workspace-app .staff-view-tabs { width:100%; } .workspace-app .staff-view-tabs button { padding:7px; font-size:10px; gap:5px; } .staff-view-tabs button > svg { display:none; } .staff-search { width:100%; padding-inline:8px; } .staff-period-controls { justify-content:space-between; gap:7px; } .staff-period-select { flex:1; max-width:none; } .staff-range-popover { right:0; width:330px; } .staff-week-nav { gap:4px; } .staff-week-nav > span { min-width:112px; font-size:11px; } .staff-schedule-tools { gap:5px; } .staff-payroll-link { gap:4px; font-size:10px; } .workspace-app .demo-staff .demo-heading h1 { font-size:28px; } }
+@media(max-width:640px) { .staff-controls { grid-template-columns:auto minmax(90px,1fr); grid-template-areas:'tabs tabs' 'period search'; gap:9px; padding-bottom:10px; } .workspace-app .staff-view-tabs { width:100%; } .workspace-app .staff-view-tabs button { flex:1; justify-content:center; padding:7px; font-size:10px; gap:5px; } .staff-view-tabs button > svg { display:none; } .staff-search { width:100%; padding-inline:8px; } .staff-period-controls { justify-content:space-between; gap:7px; } .staff-period-select { flex:1; max-width:none; } .staff-range-popover { right:0; width:330px; } .staff-week-nav { gap:4px; } .staff-week-nav > span { min-width:112px; font-size:11px; } .staff-schedule-tools { gap:5px; } .staff-payroll-link { gap:4px; font-size:10px; } .workspace-app .demo-staff .demo-heading h1 { font-size:28px; } }
 @media(prefers-reduced-motion:no-preference) { .staff-range-menu[open] > div,.staff-schedule-help[open] > div { animation:workspace-command-in .16s ease-out; } }
 .workspace-app .demo-card :is(input,select) { max-width:100%; }
 .workspace-app .workspace-panel-heading { margin-bottom:16px; }
@@ -211,6 +212,23 @@ body:has(.workspace-app) { background:#f7f6f1; padding-bottom:0; }
 .report-kpi-value { font-size:clamp(17px,1.9vw,25px); line-height:1.25; letter-spacing:-.04em; font-weight:650; margin:7px 0; color:#354b32; overflow-wrap:anywhere; }
 .report-kpi-note { color:#7c7d6e; font-size:10px; line-height:1.5; }
 .report-kpi:last-child .report-kpi-value { font-size:18px; }
+.report-bills-wrap { margin:16px 0; }
+.report-bills-wrap .report-bills { margin:10px 0 0; }
+.report-bills-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border:1px solid var(--ws-line); border-radius:12px; background:#f8f8f1; }
+.report-bills-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:12px; color:#575f4b; }
+.report-bills-title { font-weight:700; color:#354b32; }
+.report-bills-total { color:#6c7260; font-variant-numeric:tabular-nums; }
+.report-bills-total strong { color:#354b32; font-weight:650; }
+.report-bills-toggle { display:inline-flex; align-items:center; gap:9px; padding:6px 12px 6px 8px; border:1px solid #d2d7c8; border-radius:999px; background:#fffefa; color:#4b5545; font-size:12px; font-weight:600; cursor:pointer; transition:border-color .18s,background-color .18s,color .18s; }
+.report-bills-toggle:hover:not(:disabled) { border-color:#8fa67c; }
+.report-bills-toggle.is-on { border-color:#4a6144; background:#e9f0e2; color:#2b4128; }
+.report-bills-toggle:disabled { opacity:.65; cursor:default; }
+.report-bills-switch { width:34px; height:20px; border-radius:999px; background:#cfd5c5; padding:2px; display:inline-flex; align-items:center; transition:background-color .18s; }
+.report-bills-switch span { width:16px; height:16px; border-radius:999px; background:#ffffff; box-shadow:0 1px 3px #00000024; transform:translateX(0); transition:transform .18s; }
+.report-bills-toggle.is-on .report-bills-switch { background:#4a6144; }
+.report-bills-toggle.is-on .report-bills-switch span { transform:translateX(14px); }
+.report-bills-state { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:999px; background:#e8ebe1; color:#5c6352; }
+.report-bills-toggle.is-on .report-bills-state { background:#4a6144; color:#ffffff; }
 .report-bills .report-kpi:first-child { background:#fffefa; border-color:var(--ws-line); }
 .report-bills .report-kpi:last-child .report-kpi-value { font-size:clamp(17px,1.9vw,25px); }
 .report-bill-card { text-align:left; cursor:pointer; width:100%; display:flex; flex-direction:column; transition:border-color .18s,box-shadow .18s,background-color .18s; }

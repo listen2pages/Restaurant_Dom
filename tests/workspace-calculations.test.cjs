@@ -14,7 +14,17 @@ test('inventory normalizes salt, toilet paper, oil and beer multi-packs',()=>{
 });
 test('monthly history uses purchase snapshots, carries stock forward and separates waste',()=>{
   const movements=[{item_id:'a',occurred_on:'2026-08-31',kind:'order',base_quantity:12,cost:30},{item_id:'a',occurred_on:'2026-09-01',kind:'order',base_quantity:24,cost:70},{item_id:'a',occurred_on:'2026-09-02',kind:'use',base_quantity:4,cost:10},{item_id:'a',occurred_on:'2026-09-03',kind:'waste',base_quantity:2,cost:5},{item_id:'a',occurred_on:'2026-09-30',kind:'order',base_quantity:12,cost:40}];
-  assert.deepEqual(inventoryStats(movements,'a','2026-09-01','2026-09-14'),{stock:30,orders:1,purchased:24,spend:70,waste:5});
+  assert.deepEqual(inventoryStats(movements,'a','2026-09-01','2026-09-14'),{opening:12,stock:30,orders:1,purchased:24,spend:70,waste:5});
+  const tracked=[
+    {item_id:'onion',occurred_on:'2026-10-02',kind:'order',base_quantity:3,cost:15},
+    {item_id:'onion',occurred_on:'2026-10-05',kind:'waste',base_quantity:1,cost:5},
+    {item_id:'onion',occurred_on:'2026-11-04',kind:'order',base_quantity:4,cost:20},
+    {item_id:'onion',occurred_on:'2026-11-10',kind:'waste',base_quantity:1.5,cost:7.5},
+  ];
+  assert.deepEqual(inventoryStats(tracked,'onion','2026-10-01','2026-10-31',5,'2026-10-01'),{opening:5,stock:7,orders:1,purchased:3,spend:15,waste:5});
+  assert.deepEqual(inventoryStats(tracked,'onion','2026-11-01','2026-11-30',5,'2026-10-01'),{opening:7,stock:9.5,orders:1,purchased:4,spend:20,waste:7.5});
+  assert.deepEqual(inventoryStats(tracked,'onion','2026-12-01','2026-12-31',5,'2026-10-01'),{opening:9.5,stock:9.5,orders:0,purchased:0,spend:0,waste:0});
+  assert.deepEqual(inventoryStats(tracked,'onion','2026-09-01','2026-09-30',5,'2026-10-01'),{opening:0,stock:0,orders:0,purchased:0,spend:0,waste:0});
 });
 const member={id:'a',employed_on:'2026-09-01'};
 test('hourly payroll subtracts breaks and uses dated pay history for overnight shifts',()=>{

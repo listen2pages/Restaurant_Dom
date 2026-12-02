@@ -202,7 +202,7 @@ export default function DemoStaffClient({
               )}
             </div>
           </section>
-        ) : (
+        ) : tab === 'schedule' ? (
           <section role="tabpanel" id="schedule-panel" aria-labelledby="schedule-tab">
             <ScheduleNavigator
               start={visibleDates[0] || ''}
@@ -210,6 +210,7 @@ export default function DemoStaffClient({
               page={page}
               totalDays={dates.length}
               onPage={setPage}
+              onPay={() => setTab('pay')}
             />
 
             <div className="demo-table-wrap demo-schedule-desktop">
@@ -327,8 +328,10 @@ export default function DemoStaffClient({
                 })}
               </div>
             </details>
-
-            <section className="demo-payroll" aria-labelledby="payroll-title">
+          </section>
+        ) : (
+          <section role="tabpanel" id="pay-panel" aria-labelledby="pay-tab">
+            <section className="demo-payroll staff-pay-tab" aria-labelledby="payroll-title">
               <div className="demo-section-head">
                 <div>
                   <p className="demo-eyebrow">{"Hours and rates"}</p>

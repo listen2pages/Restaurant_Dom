@@ -43,5 +43,24 @@ export function validateBills(input: unknown): PanelBills {
       out.other = { name, amount };
     }
   }
+  if ('include_in_revenue' in raw && raw.include_in_revenue !== undefined) {
+    if (typeof raw.include_in_revenue !== 'boolean') {
+      throw new Error('Nieprawidłowe dane rachunków.');
+    }
+    if (raw.include_in_revenue) out.include_in_revenue = true;
+  }
   return out;
+}
+
+export function sumBills(bills?: PanelBills | null): number {
+  if (!bills) return 0;
+  const fixed = FIXED_BILL_KEYS.reduce((total, key) => {
+    const value = bills[key];
+    return total + (typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0);
+  }, 0);
+  const otherAmount =
+    typeof bills.other?.amount === 'number' && Number.isFinite(bills.other.amount) && bills.other.amount > 0
+      ? bills.other.amount
+      : 0;
+  return Math.round((fixed + otherAmount) * 1000) / 1000;
 }

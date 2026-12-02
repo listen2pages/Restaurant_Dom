@@ -2,9 +2,10 @@
 import {useRegionalSettings} from '@/i18n/useRegionalSettings';
 import {formatMoney,getCurrency} from '@/utils/global-settings';
 
-import { createContext,useContext,useState,type FormEvent,type KeyboardEvent,type ReactNode } from 'react';
+import { createContext,useContext,useEffect,useState,type FormEvent,type KeyboardEvent,type ReactNode } from 'react';
 import { ResponsiveContainer,BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,PieChart,Pie,Cell,Legend,AreaChart,Area } from 'recharts';
 import type { Report,PanelBills } from "@/localized/en/utils/panel/types";
+import {sumBills} from '@/utils/panel/bills';
 import {categoryKind} from "@/localized/en/utils/panel/categories";
 import EstimateNotice from '@/i18n/EstimateNotice';
 import {Banknote,Receipt,Package,Calculator,UtensilsCrossed,Zap,Droplets,Flame,Trash2,FileText,Pencil} from 'lucide-react';
@@ -24,7 +25,7 @@ function PieData({data}:{data:ChartRow[]}){const money=useReportMoney(),reduced=
   return <div className="h-[280px]"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie isAnimationActive={!reduced} animationDuration={500} data={data} dataKey="value" nameKey="name" innerRadius={60} outerRadius={95} paddingAngle={3} stroke="#f7f4ef">{data.map((d,i)=><Cell key={d.name} fill={colors[i%colors.length]}/>)}</Pie><Tooltip formatter={value=>money(Number(value))}/><Legend iconType="circle" iconSize={10}/></PieChart></ResponsiveContainer></div>;
 }
 type BillCardId='electricity'|'water_sewer'|'gas'|'trash_recycling'|'other';
-function BillsSection({bills,onSaveBills}:{bills?:PanelBills|null;onSaveBills:(next:PanelBills)=>Promise<void>}){
+function BillsSection({bills,includeBills,togglingBills,onToggleInclude,onSaveBills}:{bills?:PanelBills|null;includeBills:boolean;togglingBills:boolean;onToggleInclude:()=>void;onSaveBills:(next:PanelBills)=>Promise<void>}){
   const money=useReportMoney();
   const [editing,setEditing]=useState<BillCardId|null>(null);
   const [draftAmount,setDraftAmount]=useState('');
@@ -32,6 +33,7 @@ function BillsSection({bills,onSaveBills}:{bills?:PanelBills|null;onSaveBills:(n
   const [saving,setSaving]=useState(false);
   const [billError,setBillError]=useState('');
   const current=bills||{};
+  const billsTotal=sumBills(bills);
   const items:[BillCardId,string,typeof Zap][]=[
     ['electricity',"Electricity",Zap],
     ['water_sewer',"Water & Sewer",Droplets],
@@ -69,7 +71,7 @@ function BillsSection({bills,onSaveBills}:{bills?:PanelBills|null;onSaveBills:(n
       }
       parsed=Math.round(n*1000)/1000;
     }
-    const next:PanelBills={...current};
+    const next:PanelBills={...current,include_in_revenue:includeBills};
     if(editing==='other'){
       const name=draftName.trim();
       if(!name&&parsed===null)delete next.other;
@@ -92,39 +94,72 @@ function BillsSection({bills,onSaveBills}:{bills?:PanelBills|null;onSaveBills:(n
   function onKeyDown(event:KeyboardEvent){
     if(event.key==='Escape')cancelEdit();
   }
-  return <div className="report-kpis report-bills" aria-label="Monthly bills">
-    {items.map(([id,defaultLabel,Icon])=>{
-      const isOther=id==='other';
-      const amount=isOther?(current.other?.amount??null):(current[id]??null);
-      const customName=isOther?(current.other?.name?.trim()||''):'';
-      const label=customName||defaultLabel;
-      const isEditing=editing===id;
-      if(isEditing){
-        return <form key={id} className="report-kpi report-bill-card is-editing" onSubmit={submitEdit} onKeyDown={onKeyDown}>
+  return <div className="report-bills-wrap">
+    <div className="report-bills-bar">
+      <div className="report-bills-meta">
+        <span className="report-bills-title">{"Monthly bills"}</span>
+        <span className="report-bills-total">{"Total bills"}: <strong>{money(billsTotal)}</strong></span>
+      </div>
+      <button type="button" role="switch" aria-checked={includeBills} disabled={togglingBills||saving} className={'report-bills-toggle'+(includeBills?' is-on':'')} onClick={onToggleInclude}>
+        <span className="report-bills-switch" aria-hidden="true"><span/></span>
+        <span>{"Include bills in revenue"}</span>
+        <span className="report-bills-state">{includeBills?"On":"Off"}</span>
+      </button>
+    </div>
+    <div className="report-kpis report-bills" aria-label="Monthly bills">
+      {items.map(([id,defaultLabel,Icon])=>{
+        const isOther=id==='other';
+        const amount=isOther?(current.other?.amount??null):(current[id]??null);
+        const customName=isOther?(current.other?.name?.trim()||''):'';
+        const label=customName||defaultLabel;
+        const isEditing=editing===id;
+        if(isEditing){
+          return <form key={id} className="report-kpi report-bill-card is-editing" onSubmit={submitEdit} onKeyDown={onKeyDown}>
+            <Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/>
+            <p className="report-kpi-label">{defaultLabel}</p>
+            {isOther&&<input type="text" className="report-bill-input" maxLength={80} placeholder="Bill name" value={draftName} onChange={e=>setDraftName(e.target.value)} disabled={saving} autoFocus/>}
+            <input type="text" inputMode="decimal" className="report-bill-input" placeholder="Amount" value={draftAmount} onChange={e=>setDraftAmount(e.target.value)} disabled={saving} autoFocus={!isOther}/>
+            {billError&&<p role="alert" className="report-bill-error">{billError}</p>}
+            <div className="report-bill-actions">
+              <button type="submit" className="report-bill-save" disabled={saving}>{saving?"Saving…":"Save"}</button>
+              <button type="button" className="report-bill-cancel" disabled={saving} onClick={cancelEdit}>{"Cancel"}</button>
+            </div>
+          </form>;
+        }
+        return <button key={id} type="button" className="report-kpi report-bill-card" onClick={()=>startEdit(id)}>
+          <Pencil size={13} strokeWidth={1.8} className="report-bill-edit-icon" aria-hidden="true"/>
           <Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/>
-          <p className="report-kpi-label">{defaultLabel}</p>
-          {isOther&&<input type="text" className="report-bill-input" maxLength={80} placeholder="Bill name" value={draftName} onChange={e=>setDraftName(e.target.value)} disabled={saving} autoFocus/>}
-          <input type="text" inputMode="decimal" className="report-bill-input" placeholder="Amount" value={draftAmount} onChange={e=>setDraftAmount(e.target.value)} disabled={saving} autoFocus={!isOther}/>
-          {billError&&<p role="alert" className="report-bill-error">{billError}</p>}
-          <div className="report-bill-actions">
-            <button type="submit" className="report-bill-save" disabled={saving}>{saving?"Saving…":"Save"}</button>
-            <button type="button" className="report-bill-cancel" disabled={saving} onClick={cancelEdit}>{"Cancel"}</button>
-          </div>
-        </form>;
-      }
-      return <button key={id} type="button" className="report-kpi report-bill-card" onClick={()=>startEdit(id)}>
-        <Pencil size={13} strokeWidth={1.8} className="report-bill-edit-icon" aria-hidden="true"/>
-        <Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/>
-        <p className="report-kpi-label">{label}</p>
-        <p className={amount!==null?'report-kpi-value':'report-kpi-value is-empty'}>{amount!==null?money(amount):'—'}</p>
-        <p className="report-kpi-note">{amount!==null||customName?"Click to edit":"Click to enter"}</p>
-      </button>;
-    })}
+          <p className="report-kpi-label">{label}</p>
+          <p className={amount!==null?'report-kpi-value':'report-kpi-value is-empty'}>{amount!==null?money(amount):'—'}</p>
+          <p className="report-kpi-note">{amount!==null||customName?"Click to edit":"Click to enter"}</p>
+        </button>;
+      })}
+    </div>
   </div>;
 }
 export default function ReportView({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){return <ReportCurrency.Provider value={r.currency===undefined?'PLN':r.currency||''}><ReportContents report={r} bills={bills} onSaveBills={onSaveBills}/></ReportCurrency.Provider>;}
 function ReportContents({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){const money=useReportMoney(),reduced=useReducedMotion();
   const [page,setPage]=useState(0);
+  const [includeBills,setIncludeBills]=useState(Boolean(bills?.include_in_revenue));
+  const [togglingBills,setTogglingBills]=useState(false);
+  useEffect(()=>{setIncludeBills(Boolean(bills?.include_in_revenue));},[bills?.include_in_revenue,r.period]);
+  const billsTotal=onSaveBills?sumBills(bills):0;
+  const applyBills=Boolean(onSaveBills&&includeBills&&billsTotal>0);
+  const effectiveGross=applyBills?r.totals.gross-billsTotal:r.totals.gross;
+  const effectiveNet=r.totals.net===null?null:(applyBills?r.totals.net-billsTotal:r.totals.net);
+  async function toggleIncludeBills(){
+    if(!onSaveBills||togglingBills)return;
+    const nextValue=!includeBills;
+    setIncludeBills(nextValue);
+    setTogglingBills(true);
+    try{
+      await onSaveBills({...(bills||{}),include_in_revenue:nextValue});
+    }catch{
+      setIncludeBills(!nextValue);
+    }finally{
+      setTogglingBills(false);
+    }
+  }
   const receiptOnly=r.granularity==='receipts';
   const categories=new Map<string,{gross:number;net:number|null;vat:number|null;qty:number;items:number}>();
   const vats=new Map<number,number>();
@@ -139,10 +174,10 @@ function ReportContents({report:r,bills,onSaveBills}:{report:Report;bills?:Panel
   const hasTax=!!(r.taxBreakdown?.length||vats.size);
   const unavailable=[!r.posData.length?"Products and bestsellers":null,!categories.size?"Categories":null,!hasTax?"Tax settlement":null,!r.dailyTrend.length?"Daily revenue trend":null,!r.sourceStats.length?"Sales channels (sources)":null,!r.hourlyTrend.length?"Hourly analysis":null,!r.dayOfWeekTrend.length?"Revenue by day of the week":null,!r.employeeStats.length?"Staff performance and tips":null,!hasBasket?"Basket analysis":null,!r.paymentStats.length?"Payment methods":null].filter(Boolean);
   const kpiIcons=[Banknote,Receipt,Package,Calculator,UtensilsCrossed];
-  const kpis=[['💰',"Total revenue (gross)",money(r.totals.gross),"Net: "+money(r.totals.net)],['🧾',"Total tax collected",money(r.totals.vat),"Based on net amounts or rates in the files"],['📦',receiptOnly?"Receipt count":"Units sold",number(receiptOnly?r.totals.receipts:r.totals.quantity),receiptOnly?"One row per receipt":r.posData.length+" products / rates"],['🧮',receiptOnly?"Average order value (AOV)":"Average item price",receiptOnly?(r.totals.receipts?money(r.totals.gross/r.totals.receipts):"No data"):(r.totals.quantity?money(r.totals.gross/r.totals.quantity):"No data"),receiptOnly?"Per receipt":"Per unit sold"],['🍽️',"Breakdown: food vs drinks",recognized&&r.totals.gross?percent(food/r.totals.gross*100)+' / '+percent(drinks/r.totals.gross*100):"No data",receiptOnly?"Requires sold product line items":"Other categories: "+money(r.totals.gross-recognized)]];
+  const kpis=[['💰',applyBills?"Revenue after bills (gross)":"Total revenue (gross)",money(effectiveGross),applyBills?"Bills: −"+money(billsTotal)+" · Net: "+money(effectiveNet):"Net: "+money(r.totals.net)],['🧾',"Total tax collected",money(r.totals.vat),"Based on net amounts or rates in the files"],['📦',receiptOnly?"Receipt count":"Units sold",number(receiptOnly?r.totals.receipts:r.totals.quantity),receiptOnly?"One row per receipt":r.posData.length+" products / rates"],['🧮',receiptOnly?"Average order value (AOV)":"Average item price",receiptOnly?(r.totals.receipts?money(r.totals.gross/r.totals.receipts):"No data"):(r.totals.quantity?money(r.totals.gross/r.totals.quantity):"No data"),receiptOnly?"Per receipt":"Per unit sold"],['🍽️',"Breakdown: food vs drinks",recognized&&r.totals.gross?percent(food/r.totals.gross*100)+' / '+percent(drinks/r.totals.gross*100):"No data",receiptOnly?"Requires sold product line items":"Other categories: "+money(r.totals.gross-recognized)]];
   return <div className="workspace-report"><EstimateNotice report={r}/>
-    <div className="report-kpis">{kpis.map(([,label,value,sub],i)=>{const Icon=kpiIcons[i];return <div key={label} className="report-kpi"><Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/><p className="report-kpi-label">{label}</p><p className="report-kpi-value">{value}</p><p className="report-kpi-note">{sub}</p></div>;})}</div>
-    {onSaveBills&&<BillsSection bills={bills} onSaveBills={onSaveBills}/>}
+    <div className="report-kpis">{kpis.map(([,label,value,sub],i)=>{const Icon=kpiIcons[i];return <div key={i} className="report-kpi"><Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/><p className="report-kpi-label">{label}</p><p className={'report-kpi-value'+(i===0&&effectiveGross<0?' text-red-800':'')}>{value}</p><p className="report-kpi-note">{sub}</p></div>;})}</div>
+    {onSaveBills&&<BillsSection bills={bills} includeBills={includeBills} togglingBills={togglingBills} onToggleInclude={()=>{void toggleIncludeBills();}} onSaveBills={onSaveBills}/>}
     <div className="report-grid">{[byRevenue,byQty].map((data,index)=><Card key={index} available={data.length>0} title={index?"📈 Bestsellers by quantity":"🏆 Bestsellers by revenue"}><div className="space-y-3">{!data.length&&<Empty/>}{data.slice(0,5).map((p,i)=><div key={p.id} className="flex items-center gap-3"><span className="w-7 h-7 rounded-full bg-[#b87333] text-white flex items-center justify-center text-xs">{i+1}</span><div className="flex-1 min-w-0"><p className="text-sm font-medium truncate">{p.nazwa}</p><p className="text-[11px] text-[#9a877c]">{number(p.iloscSprzedana)} {" pcs · "}{money(p.cenaBrutto)}{"/unit"}</p></div><strong className="text-sm">{index?number(p.iloscSprzedana)+" unit":money(p.wartoscBrutto)}</strong></div>)}</div></Card>)}</div>
     <div className="report-grid"><Card available={r.posData.length>0} title="Revenue by product"><Bars net data={byRevenue.slice(0,20).map(p=>({name:p.nazwa,value:p.wartoscBrutto,net:p.wartoscNetto}))}/>{byRevenue.length>20&&<p className="demo-muted">{"Chart: top 20 products. Full list below."}</p>}</Card><Card available={categories.size>0} title="Category share of revenue"><PieData data={[...categories].map(([name,c])=>({name,value:c.gross}))}/></Card></div>
     <div className="report-grid"><Card available={r.dailyTrend.length>0} title="📅 Daily revenue trend">{r.dailyTrend.length?<div className="h-[280px]"><ResponsiveContainer width="100%" height="100%"><AreaChart data={r.dailyTrend}><CartesianGrid strokeDasharray="3 3" stroke="#d4c8bb"/><XAxis dataKey="date" tick={{fontSize:10}} tickFormatter={v=>v.slice(8)}/><YAxis tick={{fontSize:11}}/><Tooltip formatter={value=>money(Number(value))}/><Area isAnimationActive={!reduced} animationDuration={600} type="monotone" dataKey="revenue" name="Gross" stroke="#b87333" fill="#b8733333"/></AreaChart></ResponsiveContainer></div>:<Empty/>}</Card><Card available={hasTax} title="🧾 Tax settlement">{!(r.taxBreakdown?.length||vats.size)?<Empty/>:<PieData data={r.taxBreakdown?r.taxBreakdown.map(t=>({name:t.rate===null?"Rate not specified":"Tax "+t.rate+'%',value:t.tax})):[...vats].map(([rate,value])=>({name:"Tax "+rate+'%',value}))}/>}</Card></div>
