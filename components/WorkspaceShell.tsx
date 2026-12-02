@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
+import Image from 'next/image';
 import Link, { useLocale, usePathname } from '@/i18n/navigation';
 import { localizedPath } from '@/i18n/routing';
 import { createClient } from '@/utils/supabase/client';
@@ -251,9 +252,7 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
       </a>
       <aside id="workspace-sidebar" className="workspace-sidebar">
         <Link href={base} className="workspace-brand" aria-label="Restaurant Dom">
-          <span className="workspace-brand-mark">
-            R<span>.</span>
-          </span>
+          <Image src="/logo.png" alt="" width={36} height={36} className="workspace-brand-logo" priority />
           <span>
             Restaurant Dom<small>{isDemo ? w.demoSubtitle : w.workspace}</small>
           </span>

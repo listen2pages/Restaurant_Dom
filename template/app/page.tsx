@@ -34,7 +34,7 @@ export default function Page() {
                 "@id": "https://www.jedzeniewarszawa.pl/#organization",
                 name: "Jedzenie Warszawa",
                 url: "https://www.jedzeniewarszawa.pl",
-                logo: "https://www.jedzeniewarszawa.pl/logo.png",
+                logo: "https://www.jedzeniewarszawa.pl/android-chrome-512x512.png",
               },
               {
                 "@type": "SoftwareApplication",

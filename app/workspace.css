@@ -8,8 +8,7 @@ body:has(.workspace-app) { background:#f7f6f1; padding-bottom:0; }
 .workspace-sidebar { position:sticky; top:0; height:100dvh; padding:28px 16px 20px; display:flex; flex-direction:column; background:#f0efe7; border-right:1px solid var(--ws-line); }
 .workspace-brand { display:flex; align-items:center; gap:10px; padding:0 6px 32px; font-weight:800; font-size:16px; line-height:1.15; letter-spacing:-0.4px; }
 .workspace-brand small { display:block; margin-top:3px; font-weight:500; color:var(--ws-muted); font-size:10px; letter-spacing:0; }
-.workspace-brand-mark { width:36px; height:38px; flex-shrink:0; background:#205d40; color:#fffdf6; border-radius:12px 12px 5px 12px; display:grid; place-content:center; position:relative; font:italic 28px var(--font-serif),serif; }
-.workspace-brand-mark > span { position:absolute; color:#dfb376; bottom:1px; right:5px; font-size:24px; }
+.workspace-brand-logo { width:36px; height:36px; flex-shrink:0; object-fit:contain; }
 .workspace-nav-label { padding:0 12px 12px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:#7b7b6c; font-weight:700; }
 .workspace-nav { display:grid; gap:5px; }
 .workspace-nav a { display:flex; align-items:center; gap:11px; padding:12px; min-height:44px; border-radius:9px; font-size:12px; font-weight:600; color:#666b5d; transition:background .18s,color .18s; }

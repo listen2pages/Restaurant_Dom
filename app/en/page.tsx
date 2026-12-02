@@ -35,7 +35,7 @@ export default function Page() {
                 "@id": "https://restaurantdom.com/#organization",
                 name: "Restaurant Dom",
                 url: "https://restaurantdom.com/",
-                logo: "https://restaurantdom.com/logo.png",
+                logo: "https://restaurantdom.com/android-chrome-512x512.png",
               },
               {
                 "@type": "SoftwareApplication",
