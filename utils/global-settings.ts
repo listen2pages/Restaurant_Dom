@@ -9,7 +9,7 @@ export function regionalSettings(input: Partial<RegionalSettings> = {}): Regiona
 }
 export function getSettings(): RegionalSettings {
   if(typeof window==='undefined')return regionalSettings();
-  try { return regionalSettings({timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,...JSON.parse(localStorage.getItem('alxorithm-region')||'{}'),language:document.documentElement.lang}); } catch { return regionalSettings(); }
+  try { return regionalSettings({timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,...JSON.parse(localStorage.getItem('restaurantdom-region')||'{}'),language:document.documentElement.lang}); } catch { return regionalSettings(); }
 }
 let displayCurrency='';
 const listeners=new Set<()=>void>();
@@ -18,7 +18,7 @@ export function currencySnapshot(){return displayCurrency;}
 export function subscribeCurrency(listener:()=>void){listeners.add(listener);return ()=>{listeners.delete(listener);};}
 export function setDisplayCurrency(value:string){if(displayCurrency!==value){displayCurrency=value;listeners.forEach(listener=>listener());}}
 export function requestSettings(request:{headers:{get:(name:string)=>string|null}}){
-  try{return regionalSettings(JSON.parse(request.headers.get('x-alxorithm-region')||'{}'));}catch{return regionalSettings();}
+  try{return regionalSettings(JSON.parse(request.headers.get('x-restaurantdom-region')||'{}'));}catch{return regionalSettings();}
 }
 export function formatMoney(value:number,currency=getCurrency(),locale?:string){
   const language=locale||(typeof document==='undefined'?'en':document.documentElement.lang);

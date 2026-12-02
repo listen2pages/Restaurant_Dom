@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 export const alt =
-  "alxorithm — sales, kitchen, inventory and staff in one place";
+  "Restaurant Dom — sales, kitchen, inventory and staff in one place";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
@@ -19,7 +19,7 @@ export default function Image() {
     >
       <div style={{ display: "flex", flexDirection: "column", width: "72%" }}>
         <div style={{ fontSize: 25, color: "#19613e", fontWeight: 700 }}>
-          {" alxorithm "}</div>
+          {" Restaurant Dom "}</div>
         <div
           style={{
             display: "flex",

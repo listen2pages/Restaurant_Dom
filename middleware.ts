@@ -46,7 +46,7 @@ function applySecurityHeaders(response: NextResponse, request: NextRequest): Nex
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const resource = /^\/(api|auth)(\/|$)/.test(pathname);
-  const cookieLocale = request.cookies.get('alxorithm-locale')?.value as Locale | undefined;
+  const cookieLocale = request.cookies.get('restaurantdom-locale')?.value as Locale | undefined;
   const locale: Locale = resource
     ? cookieLocale && locales.includes(cookieLocale)
       ? cookieLocale
@@ -64,7 +64,7 @@ export async function middleware(request: NextRequest) {
   }
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-alxorithm-locale', locale);
+  requestHeaders.set('x-restaurantdom-locale', locale);
 
   const target = request.nextUrl.clone();
   if (!resource && locale === 'en') {
@@ -162,7 +162,7 @@ export async function middleware(request: NextRequest) {
   const noindexPage = privatePage || path === '/login';
 
   if (!resource) {
-    response.cookies.set('alxorithm-locale', locale, {
+    response.cookies.set('restaurantdom-locale', locale, {
       path: '/',
       maxAge: 31536000,
       sameSite: 'lax',

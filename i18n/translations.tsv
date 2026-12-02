@@ -167,7 +167,7 @@
 166|Terms|Условия
 196|Plan — PLN 400 / month|Тариф — 400 PLN / месяц
 197|Full access to restaurant management tools for PLN 400 monthly. Start with a 7-day free trial.|Полный доступ к инструментам управления рестораном за 400 PLN в месяц. Начните с 7 дней бесплатно.
-198|Plan — PLN 400 / month — alxorithm|Тариф — 400 PLN / месяц — alxorithm
+198|Plan — PLN 400 / month — Restaurant Dom|Тариф — 400 PLN / месяц — Restaurant Dom
 199|Upload POS CSV files|Загрузка CSV из POS
 200|Revenue charts and sales trends|Графики выручки и тенденций продаж
 201|Monthly reports and comparisons|Месячные отчёты и сравнения
@@ -339,7 +339,7 @@
 368|Start by checking product batches and recipe portions. Lower stock needs investigation; it does not explain a shortage on its own.|Начните с проверки партий товаров и порций в рецептурах. Снижение остатка требует проверки и само по себе не объясняет недостачу.
 369|Try the restaurant inventory demo. Compare actual and expected stock and calculate waste and shortage value.|Попробуйте демо склада ресторана. Сравните фактические и ожидаемые остатки и рассчитайте стоимость отходов и недостач.
 370|Try our restaurant management dashboard demo. Sales, kitchen, staff and inventory in one place.|Попробуйте демо панели управления рестораном. Продажи, кухня, персонал и склад в одном месте.
-371|Restaurant management demo — alxorithm|Демо управления рестораном — alxorithm
+371|Restaurant management demo — Restaurant Dom|Демо управления рестораном — Restaurant Dom
 372|Revenue:|Выручка:
 373|Orders:|Заказы:
 374|Avg. value:|Средний чек:
@@ -680,13 +680,13 @@
 843|How it works|Как это работает
 844|Sign in|Войти
 845|Manage your restaurant, café and bar in one place. POS analysis, recipe costs, inventory, staff schedules and pay.|Управляйте рестораном, кафе и баром в одном месте. Анализ POS, себестоимость рецептур, склад, график и зарплаты персонала.
-846|Sign in to alxorithm to manage your restaurant.|Войдите в alxorithm для управления рестораном.
+846|Sign in to Restaurant Dom to manage your restaurant.|Войдите в Restaurant Dom для управления рестораном.
 847|Could not start sign-in. Try again.|Не удалось начать вход. Попробуйте снова.
 848|Welcome back|С возвращением
 849|Sign in to your account or create a new one.|Войдите в аккаунт или создайте новый.
 850|By signing in, you accept our|Входя, вы принимаете наши
 851|Privacy Policy|Политику конфиденциальности
-852|alxorithm — sales, kitchen, inventory and staff in one place|alxorithm — продажи, кухня, склад и персонал в одном месте
+852|Restaurant Dom — sales, kitchen, inventory and staff in one place|Restaurant Dom — продажи, кухня, склад и персонал в одном месте
 853|More control.|Больше контроля.
 854|Sales · Kitchen · Inventory · Staff|Продажи · Кухня · Склад · Персонал
 855|Restaurant, café and bar management software|Программа управления рестораном, кафе и баром
@@ -786,7 +786,7 @@
 985|Sample data|Пример данных
 986|Now it is time for your business.|Теперь очередь вашего бизнеса.
 987|Explore plans and start working with your own data.|Посмотрите тарифы и начните работать со своими данными.
-988|alxorithm — home|alxorithm — главная
+988|Restaurant Dom — home|Restaurant Dom — главная
 989|YOUR BUSINESS. YOUR DATA.|ВАШЕ ЗАВЕДЕНИЕ. ВАШИ ДАННЫЕ.
 990|Main navigation|Главная навигация
 991|Plans|Тарифы
@@ -904,7 +904,7 @@
 1114|The 50 MB limit has been exceeded. Delete unnecessary files.|Превышен лимит 50 МБ. Удалите ненужные файлы.
 1115|Invalid date range.|Некорректный диапазон дат.
 1116|Choose a range of up to three months.|Выберите диапазон до трёх месяцев.
-1152|alxorithm|alxorithm
+1152|Restaurant Dom|Restaurant Dom
 1153|Fewer spreadsheets.|Меньше таблиц.
 1154|control.|контроля.
 1155|Demo without login|Демо без входа
@@ -920,7 +920,7 @@
 1165|Planned pay|Плановая зарплата
 1166|Give it a clear view.|Сделайте их понятными.
 1167|at one desk.|за одним столом.
-1168|alxorithm / inventory|alxorithm / склад
+1168|Restaurant Dom / inventory|Restaurant Dom / склад
 1169|The same data in your account.|Те же данные в вашем аккаунте.
 1170|Saved|Сохранено
 1171|BEFORE YOU START|ПЕРЕД НАЧАЛОМ
@@ -1076,7 +1076,7 @@
 1364|https://restaurantdom.com/|https://restaurantdom.com/
 1365|(the “Service”).|(далее «Сервис»).
 1367|3. Technical requirements and registration|3. Технические требования и регистрация
-1386|alxorithm|alxorithm
+1386|Restaurant Dom|Restaurant Dom
 1403|Guide|Путеводитель
 1404|Unlock:|Откройте:
 1405|Dashboard, kitchen, staff and inventory|Панель, кухня, персонал и склад
@@ -1084,5 +1084,5 @@
 1407|See plans and subscribe|Посмотреть тарифы и подписаться
 1408|Demo centre|Центр демо
 1409|From demo to your restaurant|От демо к вашему ресторану
-1410|alxorithm logo|Логотип alxorithm
+1410|Restaurant Dom logo|Логотип Restaurant Dom
 1411|Restaurant dashboard|Панель ресторана

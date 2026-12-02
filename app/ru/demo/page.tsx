@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: "/ru/demo", languages: languageAlternates("/ru/demo"),
   },
   openGraph: {
-    title: "Демо управления рестораном — alxorithm",
+    title: "Демо управления рестораном — Restaurant Dom",
     description: "Попробуйте демо панели управления рестораном. Продажи, кухня, персонал и склад в одном месте.",
     url: "https://restaurantdom.com/ru/demo",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Демо управления рестораном — alxorithm",
+    title: "Демо управления рестораном — Restaurant Dom",
     description: "Попробуйте демо панели управления рестораном. Продажи, кухня, персонал и склад в одном месте.",
     images: ['/pages/demo01.png'],
   },

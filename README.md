@@ -1,4 +1,4 @@
-# alxorithm
+# Restaurant Dom
 
 Multilingual copy of the local `warszawski-przewodnik-kulinarny` app, with its styles, assets, account data model, API handlers, calculations and existing Stripe Payment Links preserved.
 
@@ -48,11 +48,11 @@ The original implementation uses hosted Stripe Payment Links, rather than a loca
 
 The management link, plan prices (PLN), trial copy and subscription checks are preserved. The original shared integration must continue updating Supabase `subscriptions` for the same authenticated `user_id`; this app reads those records exactly as the Polish app does. Stripe secret fields are included empty for parity with the original environment, but the copied frontend/API routes do not consume them or create a new webhook.
 
-Review the management link's existing post-payment redirect in Stripe. If it points to jedzeniewarszawa.pl, a purchase originating on alxorithm will still return there. Shared Payment Link redirect configuration applies to both sites; do not replace the Polish site's redirect without deciding the shared return behavior. Existing subscribers can sign in to alxorithm without purchasing again. Stripe Dashboard settings and live purchase/login verification were not changed or tested with live credentials.
+Review the management link's existing post-payment redirect in Stripe. If it points to jedzeniewarszawa.pl, a purchase originating on Restaurant Dom will still return there. Shared Payment Link redirect configuration applies to both sites; do not replace the Polish site's redirect without deciding the shared return behavior. Existing subscribers can sign in to Restaurant Dom without purchasing again. Stripe Dashboard settings and live purchase/login verification were not changed or tested with live credentials.
 
 ## Search indexing and deployment
 
-The new site uses `https://restaurantdom.com` for metadata and structured data. Pages have localized titles/descriptions, canonical URLs, `hreflang` for en/pl/ru and x-default, correct HTML language and Open Graph locale. `/sitemap.xml` includes the marketing, pricing, legal and demo routes in every language. `/robots.txt` excludes private workspace, login, auth and API paths. The web app manifest and social sharing image use alxorithm branding.
+The new site uses `https://restaurantdom.com` for metadata and structured data. Pages have localized titles/descriptions, canonical URLs, `hreflang` for en/pl/ru and x-default, correct HTML language and Open Graph locale. `/sitemap.xml` includes the marketing, pricing, legal and demo routes in every language. `/robots.txt` excludes private workspace, login, auth and API paths. The web app manifest and social sharing image use Restaurant Dom branding.
 
 1. Deploy this folder as a separate Next.js application, fill its environment variables and point restaurantdom.com DNS to the deployment.
 2. Add the Supabase allowed redirects above.

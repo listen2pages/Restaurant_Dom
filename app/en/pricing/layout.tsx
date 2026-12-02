@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Full access to restaurant management tools for $99 monthly or $990 yearly (2 months free).",
   alternates: { canonical: '/pricing', languages: languageAlternates('/pricing') },
   openGraph: {
-    title: "Plan — $99 / month — alxorithm",
+    title: "Plan — $99 / month — Restaurant Dom",
     description: "Full access to restaurant management tools for $99 monthly or $990 yearly (2 months free).",
     url: '/pricing',
   },

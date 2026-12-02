@@ -107,7 +107,7 @@ export function DemoTour({ module }: { module?: DemoModule }) {
       <CircleHelp size={15} /><span>{"Przewodnik"}</span>
     </button>
     <dialog ref={dialog} className={`demo-dialog demo-tour ${activeModule === 'demo' && step >= 2 ? 'demo-tour-left' : ''}`} aria-labelledby={`tour-title-${activeModule}`} aria-describedby={`tour-text-${activeModule}`} onCancel={finish} onClose={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) finish(); }}>
-      <div className="demo-dialog-top"><Image src="/logo.png" alt="alxorithm" width={46} height={46} /><span className="demo-eyebrow">{"Twój przewodnik · "}{step + 1}/{steps.length}</span><button type="button" autoFocus className="demo-icon-button" aria-label="Zamknij przewodnik" onClick={finish}><X size={20} /></button></div>
+      <div className="demo-dialog-top"><Image src="/logo.png" alt="Restaurant Dom" width={46} height={46} /><span className="demo-eyebrow">{"Twój przewodnik · "}{step + 1}/{steps.length}</span><button type="button" autoFocus className="demo-icon-button" aria-label="Zamknij przewodnik" onClick={finish}><X size={20} /></button></div>
       <div aria-live="polite" aria-atomic="true"><h2 id={`tour-title-${activeModule}`}>{current.title}</h2><p id={`tour-text-${activeModule}`}>{current.text}</p></div>
       <div className="demo-step-dots" aria-hidden="true">{steps.map((s, i) => <span key={s.title} className={i <= step ? 'filled' : ''} />)}</div>
       {current.href && <Link className="demo-tour-link" href={current.href} onClick={finish}>{"Otwórz ten moduł "}<ArrowRight size={16} /></Link>}

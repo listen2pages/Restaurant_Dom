@@ -88,7 +88,7 @@ export default function PricingPage() {
               <span className="landing-dot" />
               {" ONE PLAN. THE COMPLETE TOOL. "}</span>
             <h1 id="pricing-h1" style={{ fontSize: 20, marginTop: 26, marginBottom: 13 }}>
-              {" alxorithm "}</h1>
+              {" Restaurant Dom "}</h1>
             <h2 style={{ fontSize: 'clamp(38px,4vw,58px)', lineHeight: 1.1 }}>
               {" $99 / month. "}<br />
               <span>{"2 months free yearly."}</span>
@@ -351,7 +351,7 @@ export default function PricingPage() {
 
       <footer className="landing-footer landing-wrap">
         <div>
-          <strong>{"alxorithm"}</strong>
+          <strong>{"Restaurant Dom"}</strong>
           <p>{"Restaurant management software."}</p>
         </div>
         <nav aria-label="Footer">

@@ -63,3 +63,17 @@ test('dynamic service messages, units, chart series names and key UI regressions
   }
   assert.ok(!fs.readFileSync('app/pl/home/panel/ReportView.tsx','utf8').includes('podatku podatek'));
 });
+
+test('rebrand to Restaurant Dom leaves no old brand references in app, components, or localized output',()=>{
+  const targets=['app/layout.tsx','app/manifest.ts','app/opengraph-image.tsx','components/WorkspaceShell.tsx','components/LanguageSelector.tsx','components/RegionalSettings.tsx','middleware.ts','app/auth/callback/route.ts','app/api/stripe/checkout/route.ts','app/api/stripe/portal/route.ts','i18n/en.json','i18n/pl.json','i18n/ru.json','i18n/service-messages.json'];
+  for(const locale of ['en','pl','ru']){
+    targets.push(`app/${locale}/page.tsx`,`app/${locale}/B2BLandingClient.tsx`,`app/${locale}/pricing/page.tsx`,`app/${locale}/pricing/layout.tsx`,`app/${locale}/demo/page.tsx`,`app/${locale}/login/layout.tsx`,`localized/${locale}/components/LandingNav.tsx`,`localized/${locale}/components/demo/DemoExperience.tsx`);
+  }
+  for(const file of targets){
+    const content=fs.readFileSync(file,'utf8');
+    assert.ok(!/alxorithm/i.test(content),`old brand found in ${file}`);
+  }
+  assert.ok(fs.readFileSync('app/layout.tsx','utf8').includes('Restaurant Dom'));
+  assert.ok(fs.readFileSync('components/WorkspaceShell.tsx','utf8').includes('Restaurant Dom'));
+  assert.ok(fs.readFileSync('app/opengraph-image.tsx','utf8').includes('Restaurant Dom'));
+});

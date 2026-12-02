@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Полный доступ к инструментам управления рестораном за $99 в месяц или $990 в год (2 месяца бесплатно).",
   alternates: { canonical: "/ru/pricing", languages: languageAlternates("/ru/pricing") },
   openGraph: {
-    title: "Тариф — $99 / месяц — alxorithm",
+    title: "Тариф — $99 / месяц — Restaurant Dom",
     description: "Полный доступ к инструментам управления рестораном за $99 в месяц или $990 в год (2 месяца бесплатно).",
     url: "/ru/pricing",
   },

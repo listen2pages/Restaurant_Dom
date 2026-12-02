@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
   title: "Вход в панель ресторана",
-  description: "Войдите в alxorithm для управления рестораном.",
+  description: "Войдите в Restaurant Dom для управления рестораном.",
   alternates: { canonical: "/ru/login", languages: languageAlternates("/ru/login") },
-  openGraph: { title: "Вход в панель ресторана", description: "Войдите в alxorithm для управления рестораном.", url: "/ru/login" },
+  openGraph: { title: "Вход в панель ресторана", description: "Войдите в Restaurant Dom для управления рестораном.", url: "/ru/login" },
   robots: { index: false, follow: false },
 };
 

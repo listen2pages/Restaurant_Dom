@@ -120,7 +120,7 @@ const words = {
 const subscribePlatform = () => () => {};
 const readShortcut = () => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl');
 const serverShortcut = () => 'Ctrl';
-const sidebarKey = 'alxorithm-sidebar-hidden';
+const sidebarKey = 'restaurantdom-sidebar-hidden';
 
 const subscribeSidebar = (listener: () => void) => {
   window.addEventListener('storage', listener);
@@ -157,7 +157,7 @@ export default function WorkspaceShell({ children, mode = 'workspace', topbarExt
     <Suspense fallback={null}>
       <WorkspacePeriodProvider
         defaultMonth={isDemo ? '2026-10' : undefined}
-        storageKey={isDemo ? 'alxorithm-demo-month' : undefined}
+        storageKey={isDemo ? 'restaurantdom-demo-month' : undefined}
       >
         <WorkspaceFrame mode={mode} topbarExtra={topbarExtra}>
           {children}
@@ -250,12 +250,12 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
         {w.skip}
       </a>
       <aside id="workspace-sidebar" className="workspace-sidebar">
-        <Link href={base} className="workspace-brand" aria-label="alxorithm">
+        <Link href={base} className="workspace-brand" aria-label="Restaurant Dom">
           <span className="workspace-brand-mark">
-            a<span>.</span>
+            R<span>.</span>
           </span>
           <span>
-            alxorithm<small>{isDemo ? w.demoSubtitle : w.workspace}</small>
+            Restaurant Dom<small>{isDemo ? w.demoSubtitle : w.workspace}</small>
           </span>
         </Link>
         <WorkspaceMonthSelector />
@@ -325,7 +325,7 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
               {sidebarHidden ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
             </button>
             <div className="workspace-breadcrumb">
-              <span>alxorithm</span>
+              <span>Restaurant Dom</span>
               <span aria-hidden="true">/</span>
               <strong>{active.label}</strong>
             </div>

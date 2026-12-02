@@ -122,17 +122,17 @@ export default function LandingNav() {
       <Link
         href="/"
         className="landing-brand"
-        aria-label="alxorithm — главная"
+        aria-label="Restaurant Dom — главная"
       >
         <Image
           src="/logo.png"
-          alt="Логотип alxorithm"
+          alt="Логотип Restaurant Dom"
           width={40}
           height={40}
           priority
         />
         <span>
-          {" alxorithm "}<span className="landing-brand-sub">{"ВАШЕ ЗАВЕДЕНИЕ. ВАШИ ДАННЫЕ."}</span>
+          {" Restaurant Dom "}<span className="landing-brand-sub">{"ВАШЕ ЗАВЕДЕНИЕ. ВАШИ ДАННЫЕ."}</span>
         </span>
       </Link>
 

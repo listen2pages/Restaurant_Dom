@@ -5,9 +5,9 @@ import { isSubscriber, safeReturnPath } from '@/utils/supabase/subscription';
 import { locales, localizedPath, stripLocale, type Locale } from '@/i18n/routing';
 export async function GET(request: Request) {
   const {searchParams,origin}=new URL(request.url);
-  const selected=searchParams.get('locale')||(await cookies()).get('alxorithm-locale')?.value;
+  const selected=searchParams.get('locale')||(await cookies()).get('restaurantdom-locale')?.value;
   const locale:Locale=locales.includes(selected as Locale)?selected as Locale:'en';
-  const finish=(destination:string)=>{const response=NextResponse.redirect(new URL(localizedPath(destination,locale),origin));response.cookies.set('alxorithm-locale',locale,{path:'/',maxAge:31536000,sameSite:'lax',secure:origin.startsWith('https:')});response.headers.set('Cache-Control','private, no-store');return response;};
+  const finish=(destination:string)=>{const response=NextResponse.redirect(new URL(localizedPath(destination,locale),origin));response.cookies.set('restaurantdom-locale',locale,{path:'/',maxAge:31536000,sameSite:'lax',secure:origin.startsWith('https:')});response.headers.set('Cache-Control','private, no-store');return response;};
   if(searchParams.get('code')&&process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
     const supabase=await createClient();
     const {error}=await supabase.auth.exchangeCodeForSession(searchParams.get('code')!);

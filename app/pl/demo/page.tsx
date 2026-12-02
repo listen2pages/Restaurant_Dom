@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: "/pl/demo", languages: languageAlternates("/pl/demo"),
   },
   openGraph: {
-    title: "Demo zarządzania restauracją | alxorithm",
+    title: "Demo zarządzania restauracją | Restaurant Dom",
     description: 'Wypróbuj wersję demonstracyjną naszego zaawansowanego panelu do zarządzania restauracją. Panel sprzedaży, kuchnia, personel i magazyn w jednym miejscu.',
     url: "https://restaurantdom.com/pl/demo",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Demo zarządzania restauracją | alxorithm",
+    title: "Demo zarządzania restauracją | Restaurant Dom",
     description: 'Wypróbuj wersję demonstracyjną naszego zaawansowanego panelu do zarządzania restauracją. Panel sprzedaży, kuchnia, personel i magazyn w jednym miejscu.',
     images: ['/pages/demo01.png'],
   },

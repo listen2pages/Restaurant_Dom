@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: "/",
     locale: "en_GB",
     type: "website",
-    siteName: "alxorithm",
+    siteName: "Restaurant Dom",
   },
   twitter: { card: "summary_large_image", title, description },
 };
@@ -33,13 +33,13 @@ export default function Page() {
               {
                 "@type": "Organization",
                 "@id": "https://restaurantdom.com/#organization",
-                name: "alxorithm",
+                name: "Restaurant Dom",
                 url: "https://restaurantdom.com/",
                 logo: "https://restaurantdom.com/logo.png",
               },
               {
                 "@type": "SoftwareApplication",
-                name: "alxorithm",
+                name: "Restaurant Dom",
                 applicationCategory: "BusinessApplication",
                 operatingSystem: "Web",
                 inLanguage: "en",

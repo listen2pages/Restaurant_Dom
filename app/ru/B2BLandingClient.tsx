@@ -55,7 +55,7 @@ const modules = [
 ];
 export const landingFaqs = [
   {
-    q: "Для кого alxorithm?",
+    q: "Для кого Restaurant Dom?",
     a: "Для владельцев и управляющих ресторанов, кафе и баров. Управляйте продажами, кухней, складом и персоналом в браузере на английском, польском или русском.",
   },
   {
@@ -112,7 +112,7 @@ export default function B2BLandingClient() {
           <div className="landing-hero-copy">
             <span className="landing-eyebrow">
               <span className="landing-dot" /> {" ДЛЯ РЕСТОРАНОВ, КАФЕ И БАРОВ "}</span>
-            <h1 id="landing-h1">{"alxorithm"}</h1>
+            <h1 id="landing-h1">{"Restaurant Dom"}</h1>
             <h2>
               {" Меньше таблиц. "}<br />
               {" Больше "}<span>{"контроля."}</span>
@@ -427,7 +427,7 @@ export default function B2BLandingClient() {
               <span />
               <span />
               <span />
-              <small>{"alxorithm / склад"}</small>
+              <small>{"Restaurant Dom / склад"}</small>
             </div>
             <div className="landing-device-content">
               <Package size={28} />
@@ -490,7 +490,7 @@ export default function B2BLandingClient() {
       </main>
       <footer className="landing-footer landing-wrap">
         <div>
-          <strong>{"alxorithm"}</strong>
+          <strong>{"Restaurant Dom"}</strong>
           <p>{"Программа для управления рестораном."}</p>
         </div>
         <nav aria-label="Подвал сайта">

@@ -32,7 +32,7 @@ export async function fetch(input: RequestInfo | URL, init?: RequestInit): Promi
   const local = new URL(url, window.location.origin).origin === window.location.origin;
   if (local) {
     const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
-    headers.set('x-alxorithm-region', JSON.stringify(getSettings()));
+    headers.set('x-restaurantdom-region', JSON.stringify(getSettings()));
     init = { ...init, headers };
   }
   const response = await globalThis.fetch(input, init);

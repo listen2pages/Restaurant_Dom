@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 function requestLocale(request: NextRequest): Locale {
-  const value = request.headers.get('x-alxorithm-locale') || request.cookies.get('alxorithm-locale')?.value;
+  const value = request.headers.get('x-restaurantdom-locale') || request.cookies.get('restaurantdom-locale')?.value;
   return locales.includes(value as Locale) ? (value as Locale) : 'en';
 }
 

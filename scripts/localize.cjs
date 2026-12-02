@@ -25,7 +25,7 @@ const fragments = require('../i18n/fragments.json');
 function brand(s) {
   return s
     .replace(/(?:www\.)?jedzeniewarszawa\.pl/g, 'restaurantdom.com')
-    .replace(/JedzenieWarszawa|Jedzenie Warszawa|jedzenie warszawa/g, 'alxorithm');
+    .replace(/JedzenieWarszawa|Jedzenie Warszawa|jedzenie warszawa/g, 'Restaurant Dom');
 }
 
 for (const locale of locales) {

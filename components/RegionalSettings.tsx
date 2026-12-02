@@ -67,7 +67,7 @@ export default function RegionalSettings() {
         <form
           onSubmit={e => {
             e.preventDefault();
-            localStorage.setItem('alxorithm-region', JSON.stringify(regionalSettings(value)));
+            localStorage.setItem('restaurantdom-region', JSON.stringify(regionalSettings(value)));
             window.location.reload();
           }}
           style={{

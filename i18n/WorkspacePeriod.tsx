@@ -6,7 +6,7 @@ import {validWorkspaceMonth} from '@/utils/workspace/period';
 type PeriodState={period:string;setPeriod:(period:string)=>void;ready:boolean};
 export const WorkspacePeriodContext=createContext<PeriodState|null>(null);
 export function useWorkspacePeriod(){const value=useContext(WorkspacePeriodContext);if(!value)throw new Error('Workspace month provider is missing.');return value;}
-const defaultKey='alxorithm-workspace-month';
+const defaultKey='restaurantdom-workspace-month';
 const subscribe=(listener:()=>void)=>{window.addEventListener('storage',listener);return()=>window.removeEventListener('storage',listener);};
 const serverMonth=()=>null;
 function readRememberedMonth(storageKey:string,fallbackMonth?:string){

@@ -7,7 +7,8 @@ async function check({locale,path}){
  assert.match(html,new RegExp(`<html[^>]*lang="${locale}"`),path+' language');
  assert.ok(html.includes('https://restaurantdom.com'+(path==='/'?'':path)),path+' metadata');
  assert.ok(!html.includes('https://www.jedzeniewarszawa.pl'),path+' old domain');
- assert.ok(!html.includes('https://alxorithm.com'),path+' previous domain');
+ assert.ok(!/alxorithm/i.test(html),path+' previous brand');
+ assert.ok(html.includes('Restaurant Dom'),path+' Restaurant Dom brand');
  assert.equal(r.headers.get('Content-Language'),locale,path+' header');
 }
 (async()=>{for(let i=0;i<tasks.length;i+=4)await Promise.all(tasks.slice(i,i+4).map(check));

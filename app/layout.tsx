@@ -16,12 +16,12 @@ const jakarta=Plus_Jakarta_Sans({subsets:['latin','latin-ext'],weight:['400','50
 const spline=Spline_Sans({subsets:['latin','latin-ext'],weight:['700'],variable:'--font-spline'});
 const descriptions={en:'Manage your restaurant, café and bar in one place. POS analysis, recipe costs, inventory, staff schedules and pay.',pl:'Zarządzaj restauracją, kawiarnią i barem w jednym miejscu. Analiza POS, koszty receptur, magazyn oraz grafik i wynagrodzenia personelu.',ru:'Управляйте рестораном, кафе и баром в одном месте. Анализ POS, себестоимость рецептур, склад, график и зарплаты персонала.'};
 export async function generateMetadata(): Promise<Metadata> {
-  const locale=((await headers()).get('x-alxorithm-locale')||'en') as Locale;
+  const locale=((await headers()).get('x-restaurantdom-locale')||'en') as Locale;
   const title={en:'Restaurant management software',pl:'Oprogramowanie dla Gastronomii',ru:'Программа для управления рестораном'}[locale];
-  return {metadataBase:new URL(BASE_URL),title:{default:`alxorithm — ${title}`,template:'%s — alxorithm'},description:descriptions[locale],icons:{icon:[{url:'/favicon-16x16.png',sizes:'16x16',type:'image/png'},{url:'/favicon-32x32.png',sizes:'32x32',type:'image/png'}]},openGraph:{siteName:'alxorithm',type:'website',locale:{en:'en_GB',pl:'pl_PL',ru:'ru_RU'}[locale],alternateLocale:['en_GB','pl_PL','ru_RU'].filter(l=>l!=={en:'en_GB',pl:'pl_PL',ru:'ru_RU'}[locale])},appleWebApp:{title:'alxorithm',statusBarStyle:'default'}};
+  return {metadataBase:new URL(BASE_URL),title:{default:`Restaurant Dom — ${title}`,template:'%s — Restaurant Dom'},description:descriptions[locale],icons:{icon:[{url:'/favicon-16x16.png',sizes:'16x16',type:'image/png'},{url:'/favicon-32x32.png',sizes:'32x32',type:'image/png'}]},openGraph:{siteName:'Restaurant Dom',type:'website',locale:{en:'en_GB',pl:'pl_PL',ru:'ru_RU'}[locale],alternateLocale:['en_GB','pl_PL','ru_RU'].filter(l=>l!=={en:'en_GB',pl:'pl_PL',ru:'ru_RU'}[locale])},appleWebApp:{title:'Restaurant Dom',statusBarStyle:'default'}};
 }
 export default async function RootLayout({children}:{children:React.ReactNode}) {
-  const locale=((await headers()).get('x-alxorithm-locale')||'en') as Locale;
+  const locale=((await headers()).get('x-restaurantdom-locale')||'en') as Locale;
   const Nav={en:EnglishNav,pl:PolishNav,ru:RussianNav}[locale];
   return <html lang={locale} className={`${inter.variable} ${cormorant.variable} ${fredoka.variable} ${jakarta.variable} ${spline.variable}`}><body className="font-sans bg-brand-beige text-brand-brown antialiased pb-24 lg:pb-0" suppressHydrationWarning><Nav/>{children}</body></html>;
 }
