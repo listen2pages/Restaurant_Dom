@@ -3,6 +3,7 @@ create table public.panel_months (
   period text not null check (period ~ '^202[567]-(0[1-9]|1[0-2])$'),
   revision uuid not null default gen_random_uuid(),
   files jsonb not null default '{}'::jsonb check (jsonb_typeof(files) = 'object'),
+  bills jsonb not null default '{}'::jsonb check (jsonb_typeof(bills) = 'object'),
   mapping jsonb,
   report jsonb,
   report_revision uuid,

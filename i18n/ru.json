@@ -1574,5 +1574,21 @@
   "Usuwanie pracowników": "Удаление сотрудников",
   "Stawka miesięczna": "Месячный оклад",
   "Stawka godzinowa": "Почасовая ставка",
-  "Stawka: ": "Ставка: "
+  "Stawka: ": "Ставка: ",
+  "Prąd": "Электричество",
+  "Woda i ścieki": "Вода и канализация",
+  "Gaz": "Газ",
+  "Wywóz śmieci": "Вывоз мусора",
+  "Nazwa rachunku": "Название расхода",
+  "Kwota": "Сумма",
+  "Kliknij, aby wpisać": "Нажмите, чтобы ввести",
+  "Kliknij, aby edytować": "Нажмите, чтобы изменить",
+  "Rachunki miesięczne": "Ежемесячные счета",
+  "Wpisz poprawną kwotę.": "Введите корректную сумму.",
+  "Nie udało się zapisać rachunków. Spróbuj ponownie.": "Не удалось сохранить счета. Попробуйте снова.",
+  "Najpierw prześlij pliki i oblicz raport.": "Сначала загрузите файлы и рассчитайте отчёт.",
+  "Nieprawidłowa kwota rachunku.": "Некорректная сумма счёта.",
+  "Nieprawidłowe dane rachunków.": "Некорректные данные счетов.",
+  "Nieprawidłowa nazwa rachunku.": "Некорректное название счёта.",
+  "Nazwa rachunku jest zbyt długa.": "Название счёта слишком длинное."
 }

@@ -2,12 +2,12 @@
 import {useRegionalSettings} from '@/i18n/useRegionalSettings';
 import {formatMoney,getCurrency} from '@/utils/global-settings';
 
-import { createContext,useContext,useState,type ReactNode } from 'react';
+import { createContext,useContext,useState,type FormEvent,type KeyboardEvent,type ReactNode } from 'react';
 import { ResponsiveContainer,BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,PieChart,Pie,Cell,Legend,AreaChart,Area } from 'recharts';
-import type { Report } from "@/localized/ru/utils/panel/types";
+import type { Report,PanelBills } from "@/localized/ru/utils/panel/types";
 import {categoryKind} from "@/localized/ru/utils/panel/categories";
 import EstimateNotice from '@/i18n/EstimateNotice';
-import {Banknote,Receipt,Package,Calculator,UtensilsCrossed} from 'lucide-react';
+import {Banknote,Receipt,Package,Calculator,UtensilsCrossed,Zap,Droplets,Flame,Trash2,FileText,Pencil} from 'lucide-react';
 import {useReducedMotion} from 'motion/react';
 const ReportCurrency=createContext<string>('');
 const colors=['#b87333','#6b8e6b','#4a7c7c','#8b5e3c','#a0917f','#a0522d'];
@@ -23,8 +23,107 @@ function PieData({data}:{data:ChartRow[]}){const money=useReportMoney(),reduced=
   if(data.some(d=>d.value<0)||data.every(d=>d.value===0))return <div>{data.map(d=><p key={d.name} className="flex justify-between py-2"><span>{d.name}</span><span>{money(d.value)}</span></p>)}<p className="demo-muted">{"Нулевые значения и возвраты показаны численно."}</p></div>;
   return <div className="h-[280px]"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie isAnimationActive={!reduced} animationDuration={500} data={data} dataKey="value" nameKey="name" innerRadius={60} outerRadius={95} paddingAngle={3} stroke="#f7f4ef">{data.map((d,i)=><Cell key={d.name} fill={colors[i%colors.length]}/>)}</Pie><Tooltip formatter={value=>money(Number(value))}/><Legend iconType="circle" iconSize={10}/></PieChart></ResponsiveContainer></div>;
 }
-export default function ReportView({report:r}:{report:Report}){return <ReportCurrency.Provider value={r.currency===undefined?'PLN':r.currency||''}><ReportContents report={r}/></ReportCurrency.Provider>;}
-function ReportContents({report:r}:{report:Report}){const money=useReportMoney(),reduced=useReducedMotion();
+type BillCardId='electricity'|'water_sewer'|'gas'|'trash_recycling'|'other';
+function BillsSection({bills,onSaveBills}:{bills?:PanelBills|null;onSaveBills:(next:PanelBills)=>Promise<void>}){
+  const money=useReportMoney();
+  const [editing,setEditing]=useState<BillCardId|null>(null);
+  const [draftAmount,setDraftAmount]=useState('');
+  const [draftName,setDraftName]=useState('');
+  const [saving,setSaving]=useState(false);
+  const [billError,setBillError]=useState('');
+  const current=bills||{};
+  const items:[BillCardId,string,typeof Zap][]=[
+    ['electricity',"Электричество",Zap],
+    ['water_sewer',"Вода и канализация",Droplets],
+    ['gas',"Газ",Flame],
+    ['trash_recycling',"Вывоз мусора",Trash2],
+    ['other',"Прочее",FileText],
+  ];
+  function startEdit(id:BillCardId){
+    if(saving)return;
+    setBillError('');
+    setEditing(id);
+    if(id==='other'){
+      setDraftName(current.other?.name||'');
+      setDraftAmount(current.other?.amount!=null?String(current.other.amount):'');
+    }else{
+      setDraftName('');
+      setDraftAmount(current[id]!=null?String(current[id]):'');
+    }
+  }
+  function cancelEdit(){
+    if(saving)return;
+    setEditing(null);
+    setBillError('');
+  }
+  async function submitEdit(event:FormEvent){
+    event.preventDefault();
+    if(!editing||saving)return;
+    const raw=draftAmount.trim().replace(/\s+/g,'').replace(',','.');
+    let parsed:number|null=null;
+    if(raw!==''){
+      const n=Number(raw);
+      if(!Number.isFinite(n)||n<0||n>100000000){
+        setBillError("Введите корректную сумму.");
+        return;
+      }
+      parsed=Math.round(n*1000)/1000;
+    }
+    const next:PanelBills={...current};
+    if(editing==='other'){
+      const name=draftName.trim();
+      if(!name&&parsed===null)delete next.other;
+      else next.other={name,amount:parsed};
+    }else{
+      if(parsed===null)delete next[editing];
+      else next[editing]=parsed;
+    }
+    setSaving(true);
+    setBillError('');
+    try{
+      await onSaveBills(next);
+      setEditing(null);
+    }catch(e){
+      setBillError(e instanceof Error?e.message:"Не удалось сохранить счета. Попробуйте снова.");
+    }finally{
+      setSaving(false);
+    }
+  }
+  function onKeyDown(event:KeyboardEvent){
+    if(event.key==='Escape')cancelEdit();
+  }
+  return <div className="report-kpis report-bills" aria-label="Ежемесячные счета">
+    {items.map(([id,defaultLabel,Icon])=>{
+      const isOther=id==='other';
+      const amount=isOther?(current.other?.amount??null):(current[id]??null);
+      const customName=isOther?(current.other?.name?.trim()||''):'';
+      const label=customName||defaultLabel;
+      const isEditing=editing===id;
+      if(isEditing){
+        return <form key={id} className="report-kpi report-bill-card is-editing" onSubmit={submitEdit} onKeyDown={onKeyDown}>
+          <Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/>
+          <p className="report-kpi-label">{defaultLabel}</p>
+          {isOther&&<input type="text" className="report-bill-input" maxLength={80} placeholder="Название расхода" value={draftName} onChange={e=>setDraftName(e.target.value)} disabled={saving} autoFocus/>}
+          <input type="text" inputMode="decimal" className="report-bill-input" placeholder="Сумма" value={draftAmount} onChange={e=>setDraftAmount(e.target.value)} disabled={saving} autoFocus={!isOther}/>
+          {billError&&<p role="alert" className="report-bill-error">{billError}</p>}
+          <div className="report-bill-actions">
+            <button type="submit" className="report-bill-save" disabled={saving}>{saving?"Сохранение…":"Сохранить"}</button>
+            <button type="button" className="report-bill-cancel" disabled={saving} onClick={cancelEdit}>{"Отмена"}</button>
+          </div>
+        </form>;
+      }
+      return <button key={id} type="button" className="report-kpi report-bill-card" onClick={()=>startEdit(id)}>
+        <Pencil size={13} strokeWidth={1.8} className="report-bill-edit-icon" aria-hidden="true"/>
+        <Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/>
+        <p className="report-kpi-label">{label}</p>
+        <p className={amount!==null?'report-kpi-value':'report-kpi-value is-empty'}>{amount!==null?money(amount):'—'}</p>
+        <p className="report-kpi-note">{amount!==null||customName?"Нажмите, чтобы изменить":"Нажмите, чтобы ввести"}</p>
+      </button>;
+    })}
+  </div>;
+}
+export default function ReportView({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){return <ReportCurrency.Provider value={r.currency===undefined?'PLN':r.currency||''}><ReportContents report={r} bills={bills} onSaveBills={onSaveBills}/></ReportCurrency.Provider>;}
+function ReportContents({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){const money=useReportMoney(),reduced=useReducedMotion();
   const [page,setPage]=useState(0);
   const receiptOnly=r.granularity==='receipts';
   const categories=new Map<string,{gross:number;net:number|null;vat:number|null;qty:number;items:number}>();
@@ -43,6 +142,7 @@ function ReportContents({report:r}:{report:Report}){const money=useReportMoney()
   const kpis=[['💰',"Общая выручка (с НДС)",money(r.totals.gross),"Без НДС: "+money(r.totals.net)],['🧾',"Сумма собранного НДС",money(r.totals.vat),"По суммам без НДС или ставкам из файлов"],['📦',receiptOnly?"Количество чеков":"Проданное количество",number(receiptOnly?r.totals.receipts:r.totals.quantity),receiptOnly?"Одна строка на чек":r.posData.length+" товаров / ставок"],['🧮',receiptOnly?"Средняя сумма чека (AOV)":"Средняя цена позиции",receiptOnly?(r.totals.receipts?money(r.totals.gross/r.totals.receipts):"Нет данных"):(r.totals.quantity?money(r.totals.gross/r.totals.quantity):"Нет данных"),receiptOnly?"На чек":"На проданную единицу"],['🍽️',"Структура: еда и напитки",recognized&&r.totals.gross?percent(food/r.totals.gross*100)+' / '+percent(drinks/r.totals.gross*100):"Нет данных",receiptOnly?"Нужны позиции проданных товаров":"Другие категории: "+money(r.totals.gross-recognized)]];
   return <div className="workspace-report"><EstimateNotice report={r}/>
     <div className="report-kpis">{kpis.map(([,label,value,sub],i)=>{const Icon=kpiIcons[i];return <div key={label} className="report-kpi"><Icon size={19} strokeWidth={1.7} className="report-kpi-icon"/><p className="report-kpi-label">{label}</p><p className="report-kpi-value">{value}</p><p className="report-kpi-note">{sub}</p></div>;})}</div>
+    {onSaveBills&&<BillsSection bills={bills} onSaveBills={onSaveBills}/>}
     <div className="report-grid">{[byRevenue,byQty].map((data,index)=><Card key={index} available={data.length>0} title={index?"📈 Лидеры по количеству":"🏆 Лидеры по выручке"}><div className="space-y-3">{!data.length&&<Empty/>}{data.slice(0,5).map((p,i)=><div key={p.id} className="flex items-center gap-3"><span className="w-7 h-7 rounded-full bg-[#b87333] text-white flex items-center justify-center text-xs">{i+1}</span><div className="flex-1 min-w-0"><p className="text-sm font-medium truncate">{p.nazwa}</p><p className="text-[11px] text-[#9a877c]">{number(p.iloscSprzedana)} {" шт. · "}{money(p.cenaBrutto)}{"/шт."}</p></div><strong className="text-sm">{index?number(p.iloscSprzedana)+" шт.":money(p.wartoscBrutto)}</strong></div>)}</div></Card>)}</div>
     <div className="report-grid"><Card available={r.posData.length>0} title="Выручка по товарам"><Bars net data={byRevenue.slice(0,20).map(p=>({name:p.nazwa,value:p.wartoscBrutto,net:p.wartoscNetto}))}/>{byRevenue.length>20&&<p className="demo-muted">{"График: 20 крупнейших товаров. Полный список ниже."}</p>}</Card><Card available={categories.size>0} title="Доли категорий в выручке"><PieData data={[...categories].map(([name,c])=>({name,value:c.gross}))}/></Card></div>
     <div className="report-grid"><Card available={r.dailyTrend.length>0} title="📅 Динамика дневной выручки">{r.dailyTrend.length?<div className="h-[280px]"><ResponsiveContainer width="100%" height="100%"><AreaChart data={r.dailyTrend}><CartesianGrid strokeDasharray="3 3" stroke="#d4c8bb"/><XAxis dataKey="date" tick={{fontSize:10}} tickFormatter={v=>v.slice(8)}/><YAxis tick={{fontSize:11}}/><Tooltip formatter={value=>money(Number(value))}/><Area isAnimationActive={!reduced} animationDuration={600} type="monotone" dataKey="revenue" name="С налогом" stroke="#b87333" fill="#b8733333"/></AreaChart></ResponsiveContainer></div>:<Empty/>}</Card><Card available={hasTax} title="🧾 Расчёт НДС">{!(r.taxBreakdown?.length||vats.size)?<Empty/>:<PieData data={r.taxBreakdown?r.taxBreakdown.map(t=>({name:t.rate===null?"Ставка не указана":"Налог "+t.rate+'%',value:t.tax})):[...vats].map(([rate,value])=>({name:"Налог "+rate+'%',value}))}/>}</Card></div>

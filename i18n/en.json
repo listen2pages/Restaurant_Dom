@@ -1574,5 +1574,21 @@
   "Usuwanie pracowników": "Removing employees",
   "Stawka miesięczna": "Monthly salary",
   "Stawka godzinowa": "Hourly rate",
-  "Stawka: ": "Pay rate: "
+  "Stawka: ": "Pay rate: ",
+  "Prąd": "Electricity",
+  "Woda i ścieki": "Water & Sewer",
+  "Gaz": "Gas",
+  "Wywóz śmieci": "Trash & Recycling",
+  "Nazwa rachunku": "Bill name",
+  "Kwota": "Amount",
+  "Kliknij, aby wpisać": "Click to enter",
+  "Kliknij, aby edytować": "Click to edit",
+  "Rachunki miesięczne": "Monthly bills",
+  "Wpisz poprawną kwotę.": "Enter a valid amount.",
+  "Nie udało się zapisać rachunków. Spróbuj ponownie.": "Could not save bills. Try again.",
+  "Najpierw prześlij pliki i oblicz raport.": "Upload files and calculate the report first.",
+  "Nieprawidłowa kwota rachunku.": "Invalid bill amount.",
+  "Nieprawidłowe dane rachunków.": "Invalid bill data.",
+  "Nieprawidłowa nazwa rachunku.": "Invalid bill name.",
+  "Nazwa rachunku jest zbyt długa.": "Bill name is too long."
 }

@@ -2,7 +2,7 @@
 import {useWorkspacePeriod} from '@/i18n/WorkspacePeriod';
 import { useEffect,useState } from 'react';
 import { FolderOpen,Loader2 } from 'lucide-react';
-import { validPeriod,monthLabel,type Month,type Mapping,type FileRole } from '@/utils/panel/types';
+import { validPeriod,monthLabel,type Month,type Mapping,type FileRole,type PanelBills } from '@/utils/panel/types';
 import type { UploadedFile } from '@/utils/uploads';
 import ImportFiles from '@/i18n/ImportFiles';
 import MappingEditor from './MappingEditor';
@@ -32,6 +32,12 @@ export default function PanelClient(){
     setBusy(true);setError('');setAvailablePeriods([]);
     try{const response=await fetch('/api/panel/'+period,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,revision:month?.revision,mapping})});const data=await response.json();if(!response.ok){if(data.code==='NO_SALES_IN_PERIOD'&&Array.isArray(data.availablePeriods))setAvailablePeriods(data.availablePeriods);throw new Error(data.error);}setRefresh(n=>n+1);
     }catch(e){setError(e instanceof Error?e.message:'Analiza nie powiodła się.');}finally{setBusy(false);}
+  }
+  async function saveBills(nextBills:PanelBills){
+    const response=await fetch('/api/panel/'+period,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({bills:nextBills})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Nie udało się zapisać rachunków. Spróbuj ponownie.');
+    setMonth(prev=>prev?{...prev,bills:data.bills??nextBills}:prev);
   }
   const report=month?.report_revision===month?.revision?month?.report:null;
   const locked=busy||loading;
@@ -113,7 +119,7 @@ export default function PanelClient(){
                 <FolderOpen size={14}/><span>{showFiles?'Ukryj pliki':'Zarządzaj plikami'}</span>
               </button>
               {showFiles ? filesSection : null}
-              <ReportView report={report}/>
+              <ReportView report={report} bills={month?.bills} onSaveBills={saveBills}/>
             </div>
           ) : (
             <div key="files-mode">

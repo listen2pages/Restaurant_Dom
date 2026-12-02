@@ -1574,5 +1574,21 @@
   "Usuwanie pracowników": "Usuwanie pracowników",
   "Stawka miesięczna": "Stawka miesięczna",
   "Stawka godzinowa": "Stawka godzinowa",
-  "Stawka: ": "Stawka: "
+  "Stawka: ": "Stawka: ",
+  "Prąd": "Prąd",
+  "Woda i ścieki": "Woda i ścieki",
+  "Gaz": "Gaz",
+  "Wywóz śmieci": "Wywóz śmieci",
+  "Nazwa rachunku": "Nazwa rachunku",
+  "Kwota": "Kwota",
+  "Kliknij, aby wpisać": "Kliknij, aby wpisać",
+  "Kliknij, aby edytować": "Kliknij, aby edytować",
+  "Rachunki miesięczne": "Rachunki miesięczne",
+  "Wpisz poprawną kwotę.": "Wpisz poprawną kwotę.",
+  "Nie udało się zapisać rachunków. Spróbuj ponownie.": "Nie udało się zapisać rachunków. Spróbuj ponownie.",
+  "Najpierw prześlij pliki i oblicz raport.": "Najpierw prześlij pliki i oblicz raport.",
+  "Nieprawidłowa kwota rachunku.": "Nieprawidłowa kwota rachunku.",
+  "Nieprawidłowe dane rachunków.": "Nieprawidłowe dane rachunków.",
+  "Nieprawidłowa nazwa rachunku.": "Nieprawidłowa nazwa rachunku.",
+  "Nazwa rachunku jest zbyt długa.": "Nazwa rachunku jest zbyt długa."
 }

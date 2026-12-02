@@ -10,6 +10,7 @@ import { parseCsv } from '@/utils/panel/csv';
 import { calculate, validateMapping, NoSalesInPeriodError } from '@/utils/panel/calculate';
 import { mapWithGemini } from '@/utils/panel/gemini';
 import { consumeAiQuota } from '@/utils/ai-quota';
+import { validateBills } from '@/utils/panel/bills';
 import { validPeriod, type Month, type FileRole, type Csv } from '@/utils/panel/types';
 
 export const runtime='nodejs';
@@ -126,4 +127,15 @@ export async function POST(request:NextRequest,route:RouteContext){
     if(ctx&&lease)await ctx.supabase.from('panel_months').update({status:'error',error:error instanceof Error?error.message:'Błąd analizy',lease_id:null,lease_until:null}).eq('user_id',ctx.userId).eq('period',ctx.period).eq('lease_id',lease);
     return fail(error);
   }
+}
+export async function PATCH(request:NextRequest,route:RouteContext){
+  try{
+    const ctx=await context(route),body=await request.json(),month=await read(ctx);
+    if(!month)throw new HttpError('Najpierw prześlij pliki i oblicz raport.',404);
+    let bills;
+    try{bills=validateBills(body?.bills);}catch(e){throw new HttpError(e instanceof Error?e.message:'Nieprawidłowe dane rachunków.',400);}
+    const {data:saved,error}=await ctx.supabase.from('panel_months').update({bills,updated_at:new Date().toISOString()}).eq('user_id',ctx.userId).eq('period',ctx.period).select('bills').maybeSingle();
+    if(error||!saved)throw new HttpError('Nie udało się zapisać rachunków. Spróbuj ponownie.',503);
+    return json({success:true,bills:saved.bills??bills});
+  }catch(error){return fail(error);}
 }

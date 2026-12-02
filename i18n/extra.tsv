@@ -503,3 +503,19 @@ Usuwanie pracowników|Removing employees|Удаление сотрудников
 Stawka miesięczna|Monthly salary|Месячный оклад
 Stawka godzinowa|Hourly rate|Почасовая ставка
 Stawka: |Pay rate: |Ставка: 
+Prąd|Electricity|Электричество
+Woda i ścieki|Water & Sewer|Вода и канализация
+Gaz|Gas|Газ
+Wywóz śmieci|Trash & Recycling|Вывоз мусора
+Nazwa rachunku|Bill name|Название расхода
+Kwota|Amount|Сумма
+Kliknij, aby wpisać|Click to enter|Нажмите, чтобы ввести
+Kliknij, aby edytować|Click to edit|Нажмите, чтобы изменить
+Rachunki miesięczne|Monthly bills|Ежемесячные счета
+Wpisz poprawną kwotę.|Enter a valid amount.|Введите корректную сумму.
+Nie udało się zapisać rachunków. Spróbuj ponownie.|Could not save bills. Try again.|Не удалось сохранить счета. Попробуйте снова.
+Najpierw prześlij pliki i oblicz raport.|Upload files and calculate the report first.|Сначала загрузите файлы и рассчитайте отчёт.
+Nieprawidłowa kwota rachunku.|Invalid bill amount.|Некорректная сумма счёта.
+Nieprawidłowe dane rachunków.|Invalid bill data.|Некорректные данные счетов.
+Nieprawidłowa nazwa rachunku.|Invalid bill name.|Некорректное название счёта.
+Nazwa rachunku jest zbyt długa.|Bill name is too long.|Название счёта слишком длинное.

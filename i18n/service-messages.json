@@ -679,7 +679,23 @@
     "Usuwanie pracowników": "Removing employees",
     "Stawka miesięczna": "Monthly salary",
     "Stawka godzinowa": "Hourly rate",
-    "Stawka: ": "Pay rate: "
+    "Stawka: ": "Pay rate: ",
+    "Prąd": "Electricity",
+    "Woda i ścieki": "Water & Sewer",
+    "Gaz": "Gas",
+    "Wywóz śmieci": "Trash & Recycling",
+    "Nazwa rachunku": "Bill name",
+    "Kwota": "Amount",
+    "Kliknij, aby wpisać": "Click to enter",
+    "Kliknij, aby edytować": "Click to edit",
+    "Rachunki miesięczne": "Monthly bills",
+    "Wpisz poprawną kwotę.": "Enter a valid amount.",
+    "Nie udało się zapisać rachunków. Spróbuj ponownie.": "Could not save bills. Try again.",
+    "Najpierw prześlij pliki i oblicz raport.": "Upload files and calculate the report first.",
+    "Nieprawidłowa kwota rachunku.": "Invalid bill amount.",
+    "Nieprawidłowe dane rachunków.": "Invalid bill data.",
+    "Nieprawidłowa nazwa rachunku.": "Invalid bill name.",
+    "Nazwa rachunku jest zbyt długa.": "Bill name is too long."
   },
   "ru": {
     "Wybierz datę z lat 2025–2027, nie późniejszą niż dziś.": "Выберите дату в 2025–2027 годах, не позднее сегодняшней.",
@@ -1361,6 +1377,22 @@
     "Usuwanie pracowników": "Удаление сотрудников",
     "Stawka miesięczna": "Месячный оклад",
     "Stawka godzinowa": "Почасовая ставка",
-    "Stawka: ": "Ставка: "
+    "Stawka: ": "Ставка: ",
+    "Prąd": "Электричество",
+    "Woda i ścieki": "Вода и канализация",
+    "Gaz": "Газ",
+    "Wywóz śmieci": "Вывоз мусора",
+    "Nazwa rachunku": "Название расхода",
+    "Kwota": "Сумма",
+    "Kliknij, aby wpisać": "Нажмите, чтобы ввести",
+    "Kliknij, aby edytować": "Нажмите, чтобы изменить",
+    "Rachunki miesięczne": "Ежемесячные счета",
+    "Wpisz poprawną kwotę.": "Введите корректную сумму.",
+    "Nie udało się zapisać rachunków. Spróbuj ponownie.": "Не удалось сохранить счета. Попробуйте снова.",
+    "Najpierw prześlij pliki i oblicz raport.": "Сначала загрузите файлы и рассчитайте отчёт.",
+    "Nieprawidłowa kwota rachunku.": "Некорректная сумма счёта.",
+    "Nieprawidłowe dane rachunków.": "Некорректные данные счетов.",
+    "Nieprawidłowa nazwa rachunku.": "Некорректное название счёта.",
+    "Nazwa rachunku jest zbyt długa.": "Название счёта слишком длинное."
   }
 }

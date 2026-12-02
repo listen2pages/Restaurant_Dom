@@ -49,6 +49,13 @@ export type Report = {
   totals: { gross: number; net: number | null; vat: number | null; quantity: number | null; receipts: number | null };
   audit: { lineRows: number; lookupRows: number; includedRows: number; outsideMonthRows: number; unusedLookupRows: number; warnings: string[] };
 };
-export type Month = { period: string; revision: string; files: MonthFiles; mapping: Mapping | null; report: Report | null; report_revision: string | null; status: string; error: string | null; lease_until: string | null; updated_at: string };
+export type PanelBills = {
+  electricity?: number | null;
+  water_sewer?: number | null;
+  gas?: number | null;
+  trash_recycling?: number | null;
+  other?: { name: string; amount: number | null } | null;
+};
+export type Month = { period: string; revision: string; files: MonthFiles; bills?: PanelBills | null; mapping: Mapping | null; report: Report | null; report_revision: string | null; status: string; error: string | null; lease_until: string | null; updated_at: string };
 export function validPeriod(period: unknown): period is string { return typeof period === 'string' && /^202[567]-(0[1-9]|1[0-2])$/.test(period); }
 export function monthLabel(period: string) { return new Intl.DateTimeFormat("en-GB", { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(period + '-01T00:00:00Z')); }
