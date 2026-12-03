@@ -93,7 +93,13 @@ export default function LandingNav() {
     setDropdownOpen(false);
   }, [pathname]);
 
-  if (pathname?.startsWith('/home') || pathname?.startsWith('/demo')) return null;
+  if (
+    pathname?.startsWith('/home') ||
+    pathname?.startsWith('/demo') ||
+    pathname?.startsWith('/live') ||
+    pathname?.startsWith('/t/')
+  )
+    return null;
 
   const publicRoutes = ['/', '/login', '/pricing', '/privacy-policy', '/terms'];
   const isPublicRoute = publicRoutes.includes(pathname ?? '');

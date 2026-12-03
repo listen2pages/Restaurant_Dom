@@ -170,6 +170,7 @@ function convert(source, file, locale) {
           value = '@/i18n/navigation';
         } else if (
           s.startsWith('@/components/') &&
+          !s.startsWith('@/components/live/') &&
           ![
             '@/components/LanguageSelector',
             '@/components/RegionalSettings',
@@ -386,8 +387,10 @@ for (const f of baseFiles) {
   }
 }
 
+// Static icons live in public/ and are declared in app/layout.tsx metadata.
+// Remove any leftover App Router icon files in app/ so they don't collide with public/favicon.ico.
 for (const f of ['favicon.ico', 'icon.png', 'apple-icon.png']) {
-  write('app/' + f, fs.readFileSync('template/app/' + f));
+  fs.rmSync('app/' + f, { force: true });
 }
 
 write(

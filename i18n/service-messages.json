@@ -709,7 +709,9 @@
     "Rachunki: −": "Bills: −",
     " · Netto: ": " · Net: ",
     "Grafik": "Schedule",
-    "Płace": "Pay"
+    "Płace": "Pay",
+    "Live — Obsługa sali": "Live — Floor & Ordering",
+    "Demo Live — Zamówienia ze stolika": "Live Demo — Table Ordering"
   },
   "ru": {
     "Wybierz datę z lat 2025–2027, nie późniejszą niż dziś.": "Выберите дату в 2025–2027 годах, не позднее сегодняшней.",
@@ -1421,6 +1423,8 @@
     "Rachunki: −": "Счета: −",
     " · Netto: ": " · Без налога: ",
     "Grafik": "График",
-    "Płace": "Оплата"
+    "Płace": "Оплата",
+    "Live — Obsługa sali": "Live — Зал и заказы",
+    "Demo Live — Zamówienia ze stolika": "Демо Live — Заказы за столиком"
   }
 }

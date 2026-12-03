@@ -1,10 +1,8 @@
 node_modules/
 .next/
-.next-validation/
-.next-preview/
-.next-demo-check/
-.next-landing-preview/
+.next-*/
 outputs/
+Claude outputs/
 research_endtimes/
 preview/
 artifacts/

@@ -46,15 +46,27 @@ function applySecurityHeaders(response: NextResponse, request: NextRequest): Nex
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const resource = /^\/(api|auth)(\/|$)/.test(pathname);
+  const publicTableRoute = /^\/t(\/|$)/.test(pathname);
   const cookieLocale = request.cookies.get('restaurantdom-locale')?.value as Locale | undefined;
-  const locale: Locale = resource
-    ? cookieLocale && locales.includes(cookieLocale)
-      ? cookieLocale
-      : 'en'
-    : localeFromPath(pathname);
+  const locale: Locale =
+    resource || publicTableRoute
+      ? cookieLocale && locales.includes(cookieLocale)
+        ? cookieLocale
+        : 'en'
+      : localeFromPath(pathname);
+
+  if (publicTableRoute) {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-restaurantdom-locale', locale);
+    const tableResponse = NextResponse.next({ request: { headers: requestHeaders } });
+    tableResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    tableResponse.headers.set('Cache-Control', 'private, no-store');
+    return applySecurityHeaders(tableResponse, request);
+  }
 
   const path = stripLocale(pathname);
-  const privatePage = path === '/home' || path.startsWith('/home/');
+  const privatePage =
+    path === '/home' || path.startsWith('/home/') || path === '/live' || path.startsWith('/live/');
 
   if (pathname === '/en' || pathname.startsWith('/en/')) {
     return applySecurityHeaders(

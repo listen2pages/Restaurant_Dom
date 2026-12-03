@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRight, Download, FileSpreadsheet, MessageCircle, Plus, Trash2 } from 'lucide-react';
 import { DemoFooter, SubscribeDialog, modules } from '@/components/demo/DemoExperience';
+import LiveLaunchCard from '@/components/live/LiveLaunchCard';
 import type { UploadedFile } from '@/utils/uploads';
 
 export default function DemoClient({ files }: { files: UploadedFile[] }) {
@@ -39,6 +40,7 @@ export default function DemoClient({ files }: { files: UploadedFile[] }) {
               </Link>
             ))}
           </div>
+          <LiveLaunchCard mode="demo" />
         </section>
 
         <section className="demo-workspace" aria-label="Przykładowa przestrzeń robocza">

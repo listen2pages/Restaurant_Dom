@@ -25,6 +25,7 @@ import {
   Package,
   PanelLeftClose,
   PanelLeftOpen,
+  Radio,
   Search,
   Users,
   X,
@@ -42,6 +43,8 @@ const words = {
     kitchen: 'Kitchen & recipes',
     inventory: 'Inventory',
     staff: 'Team & schedule',
+    live: 'Live',
+    liveHint: 'Opens in new tab',
     search: 'Jump to a module…',
     quick: 'Quick switcher',
     empty: 'No matching modules.',
@@ -69,6 +72,8 @@ const words = {
     kitchen: 'Kuchnia i receptury',
     inventory: 'Magazyn',
     staff: 'Zespół i grafik',
+    live: 'Live',
+    liveHint: 'Otwiera się w nowej karcie',
     search: 'Przejdź do modułu…',
     quick: 'Szybkie przejście',
     empty: 'Brak pasujących modułów.',
@@ -96,6 +101,8 @@ const words = {
     kitchen: 'Кухня и рецептуры',
     inventory: 'Склад',
     staff: 'Команда и график',
+    live: 'Live',
+    liveHint: 'Откроется в новой вкладке',
     search: 'Перейти к модулю…',
     quick: 'Быстрый переход',
     empty: 'Подходящих модулей нет.',
@@ -206,16 +213,19 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
+  const liveHref = localizedPath(isDemo ? '/demo-live' : '/live', locale);
+
   const links = [
-    { href: base, label: w.overview, icon: LayoutDashboard },
-    { href: `${base}/panel`, label: w.panel, icon: BarChart3 },
-    { href: `${base}/kitchen`, label: w.kitchen, icon: ChefHat },
-    { href: `${base}/inventory`, label: w.inventory, icon: Package },
-    { href: `${base}/staff`, label: w.staff, icon: Users },
+    { href: base, label: w.overview, icon: LayoutDashboard, newTab: false },
+    { href: `${base}/panel`, label: w.panel, icon: BarChart3, newTab: false },
+    { href: `${base}/kitchen`, label: w.kitchen, icon: ChefHat, newTab: false },
+    { href: `${base}/inventory`, label: w.inventory, icon: Package, newTab: false },
+    { href: `${base}/staff`, label: w.staff, icon: Users, newTab: false },
+    { href: liveHref, label: w.live, icon: Radio, newTab: true },
   ];
 
   const active =
-    links.slice(1).find(l => l.href === pathname || pathname.startsWith(l.href + '/')) || links[0];
+    links.slice(1, 5).find(l => l.href === pathname || pathname.startsWith(l.href + '/')) || links[0];
   const filtered = links.filter(l =>
     l.label.toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)),
   );
@@ -260,17 +270,35 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
         <WorkspaceMonthSelector />
         <div className="workspace-nav-label">{isDemo ? w.demoNav : w.workspace}</div>
         <nav className="workspace-nav" aria-label={isDemo ? w.demoNav : w.workspace}>
-          {links.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={active.href === href ? 'page' : undefined}
-            >
-              <Icon size={18} strokeWidth={1.8} />
-              <span>{label}</span>
-              {active.href === href && <span className="workspace-active-dot" />}
-            </Link>
-          ))}
+          {links.map(({ href, label, icon: Icon, newTab }) =>
+            newTab ? (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="workspace-live-nav-link"
+                title={w.liveHint}
+              >
+                <Icon size={18} strokeWidth={1.9} />
+                <span>{label}</span>
+                <span className="workspace-live-pill-meta">
+                  <span className="workspace-live-dot" />
+                  <ArrowUpRight size={13} />
+                </span>
+              </a>
+            ) : (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active.href === href ? 'page' : undefined}
+              >
+                <Icon size={18} strokeWidth={1.8} />
+                <span>{label}</span>
+                {active.href === href && <span className="workspace-active-dot" />}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="workspace-sidebar-footer">
           <span className="workspace-status-dot" />
@@ -330,6 +358,17 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
             </div>
           </div>
           <div className="workspace-topbar-actions">
+            <a
+              href={liveHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="workspace-topbar-live-btn"
+              title={w.liveHint}
+            >
+              <span className="workspace-live-dot" />
+              <span>{w.live}</span>
+              <ArrowUpRight size={13} />
+            </a>
             <button
               ref={trigger}
               className="workspace-search-trigger"
@@ -414,13 +453,27 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
           </button>
         </div>
         <nav aria-label={w.quick}>
-          {filtered.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} onClick={() => dialog.current?.close()}>
-              <Icon size={20} />
-              <span>{label}</span>
-              <ArrowUpRight size={16} />
-            </Link>
-          ))}
+          {filtered.map(({ href, label, icon: Icon, newTab }) =>
+            newTab ? (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => dialog.current?.close()}
+              >
+                <Icon size={20} />
+                <span>{label}</span>
+                <ArrowUpRight size={16} />
+              </a>
+            ) : (
+              <Link key={href} href={href} onClick={() => dialog.current?.close()}>
+                <Icon size={20} />
+                <span>{label}</span>
+                <ArrowUpRight size={16} />
+              </Link>
+            ),
+          )}
           {!filtered.length && <p>{w.empty}</p>}
         </nav>
         <footer>{w.hint}</footer>

@@ -7,6 +7,7 @@ import Link from "@/i18n/navigation";
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ArrowRight, FileSpreadsheet, Plus, Trash2, Download } from 'lucide-react';
 import { modules } from "@/localized/ru/components/demo/DemoExperience";
+import LiveLaunchCard from '@/components/live/LiveLaunchCard';
 import { validateUpload, type UploadedFile } from '@/utils/uploads';
 
 export default function HomeClient() {
@@ -71,6 +72,7 @@ export function HomeWorkspace({files,loading,busy,error,notice,input,upload,remo
         <div className="demo-module-top"><span className={'demo-feature-icon ' + module.color}><module.icon size={25} /></span><span className="demo-module-number">0{index + 1} / 04</span></div>
         <h3>{module.name}</h3><p>{module.description}</p><span className="demo-module-open">{"Открыть "}{module.name.toLowerCase()} <ArrowRight size={16} /></span>
       </Link>)}</div>
+      <LiveLaunchCard mode="workspace" />
     </section>
     <section className="demo-workspace" aria-label="Ваше рабочее пространство">
       <div className="demo-card"><div className="workspace-file-head"><div><p className="demo-eyebrow">{"Ваши данные"}</p><h2 style={{ margin: '6px 0' }}>{"Мои файлы"}</h2></div><span className="workspace-file-count">{loading?'…':files.length} / 100</span></div><p className="demo-muted">{"Загрузите отчёты POS и создайте анализ ресторана. CSV, XLSX, XLS или PDF · до 100 файлов / 50 МБ."}</p>
