@@ -22,6 +22,22 @@ export default function PublicGuestTableClient({
 
   const apiBase = `/api/live/public/${encodeURIComponent(venueSlug)}/${encodeURIComponent(tableToken)}`;
 
+  const trackEvent = useCallback(
+    (eventType: 'hub_open' | 'menu_view' | 'wifi_copy' | 'review_click') => {
+      void fetch(apiBase, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'track_event', event_type: eventType }),
+      }).catch(() => {});
+    },
+    [apiBase],
+  );
+
+  // Record one NFC/QR hub scan per browser tab visit
+  useEffect(() => {
+    trackEvent('hub_open');
+  }, [trackEvent]);
+
   const refresh = useCallback(async () => {
     try {
       const res = await fetch(apiBase, { cache: 'no-store' });
@@ -72,6 +88,7 @@ export default function PublicGuestTableClient({
         onPlaceOrder={input => postAction({ action: 'place_order', ...input })}
         onCallWaiter={() => postAction({ action: 'call_waiter' })}
         onRequestBill={() => postAction({ action: 'request_bill' })}
+        onTrackEvent={trackEvent}
       />
     </main>
   );

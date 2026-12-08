@@ -1,22 +1,56 @@
 'use client';
+import { useLocale } from '@/i18n/navigation';
 import {useWorkspacePeriod} from '@/i18n/WorkspacePeriod';
 import { useEffect,useState } from 'react';
 import { FolderOpen,Loader2 } from 'lucide-react';
-import { validPeriod,monthLabel,type Month,type Mapping,type FileRole,type PanelBills } from '@/utils/panel/types';
+import { validPeriod,monthLabel,type Month,type Mapping,type PanelBills } from '@/utils/panel/types';
+import type { LiveAnalyticsPayload } from '@/utils/live/types';
 import type { UploadedFile } from '@/utils/uploads';
 import ImportFiles from '@/i18n/ImportFiles';
+import LivePanelTabSwitch from '@/components/live/LivePanelTabSwitch';
+import LiveOpsInsightsView, {
+  LiveAnalyticsEmptyState,
+  LiveAnalyticsLoading,
+} from '@/components/live/LiveOpsInsightsView';
 import MappingEditor from './MappingEditor';
 import ReportView from './ReportView';
+
+type LiveAnalyticsResponse = LiveAnalyticsPayload & { bills?: PanelBills | null };
+
 export default function PanelClient(){
+  const locale=useLocale();
   const {period,setPeriod}=useWorkspacePeriod();
+  const [sourceTab,setSourceTab]=useState<'pos'|'live'>('pos');
   const [month,setMonth]=useState<Month|null>(null),[existing,setExisting]=useState<UploadedFile[]>([]);
   const [availablePeriods,setAvailablePeriods]=useState<{period:string;rows:number}[]>([]);
   const [mapping,setMapping]=useState<Mapping|null>(null),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState(''),[refresh,setRefresh]=useState(0),[showFiles,setShowFiles]=useState(false);
+
+  // Live cloud analytics state
+  const [liveData,setLiveData]=useState<LiveAnalyticsResponse|null>(null);
+  const [liveLoading,setLiveLoading]=useState(false);
+  const [liveError,setLiveError]=useState('');
+  const [liveRefresh,setLiveRefresh]=useState(0);
+
   useEffect(()=>{
     const controller=new AbortController();setLoading(true);setError('');setAvailablePeriods([]);setMonth(null);setMapping(null);setShowFiles(false);
     fetch('/api/panel/'+period,{signal:controller.signal}).then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error);setMonth(data.month);setMapping(data.month?.mapping||null);}).catch(e=>{if(e.name!=='AbortError')setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return()=>controller.abort();
   },[period,refresh]);
+
+  useEffect(()=>{
+    if(sourceTab!=='live')return;
+    const controller=new AbortController();
+    setLiveLoading(true);
+    setLiveError('');
+    const params=new URLSearchParams({locale});
+    if(liveRefresh>0)params.set('refresh','1');
+    fetch('/api/panel/'+period+'/live?'+params.toString(),{signal:controller.signal})
+      .then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error);if(!controller.signal.aborted)setLiveData(data);})
+      .catch(e=>{if(e.name!=='AbortError')setLiveError(e.message);})
+      .finally(()=>{if(!controller.signal.aborted)setLiveLoading(false);});
+    return()=>controller.abort();
+  },[sourceTab,period,liveRefresh,locale]);
+
   useEffect(()=>{const controller=new AbortController();fetch('/api/uploads',{signal:controller.signal}).then(async r=>{if(r.ok){const data=await r.json();setExisting(data.files.filter((file:UploadedFile)=>file.name.toLowerCase().endsWith('.csv')));}}).catch(()=>{});return()=>controller.abort();},[]);
   const navigate=(next:string)=>{if(validPeriod(next)&&!busy)setPeriod(next);};
   async function upload(selected:File[]|string,id?:string){
@@ -38,6 +72,7 @@ export default function PanelClient(){
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Nie udało się zapisać rachunków. Spróbuj ponownie.');
     setMonth(prev=>prev?{...prev,bills:data.bills??nextBills}:prev);
+    setLiveData(prev=>prev?{...prev,bills:data.bills??nextBills}:prev);
   }
   const report=month?.report_revision===month?.revision?month?.report:null;
   const locked=busy||loading;
@@ -93,41 +128,76 @@ export default function PanelClient(){
   );
 
   return <main className="demo-shell"><section className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-6">
-    
     <h1 className="sr-only">Panel: {monthLabel(period)}</h1>
-    {error ? (
-      <div role="alert" className="demo-card mt-4 text-red-800 flex items-center justify-between">
-        <div><span>{error}</span>{availablePeriods.length>0&&<div className="mt-3"><p className="text-sm">W odpowiednim miesiącu wybierz te same CSV z listy zapisanych plików. Jeśli daty są niezgodne z eksportem, popraw mapowanie poniżej.</p><div className="flex flex-wrap gap-2 mt-3">{availablePeriods.filter(p=>validPeriod(p.period)).map(p=><button key={p.period} type="button" disabled={locked} className="demo-button demo-button-secondary" onClick={()=>navigate(p.period)}>Otwórz {monthLabel(p.period)} · {p.rows} wierszy</button>)}</div></div>}</div>
-        <button type="button" className="demo-button demo-button-secondary ml-3" disabled={busy} onClick={()=>setRefresh(n=>n+1)}>
-          <span>Odśwież</span>
-        </button>
+    <LivePanelTabSwitch activeTab={sourceTab} onChange={setSourceTab} mode="workspace" />
+
+    {sourceTab === 'live' ? (
+      <div key="live-analytics-tab">
+        {liveError ? (
+          <div role="alert" className="demo-card mt-4 text-red-800 flex items-center justify-between">
+            <span>{liveError}</span>
+            <button type="button" className="demo-button demo-button-secondary ml-3" disabled={liveLoading} onClick={()=>setLiveRefresh(n=>n+1)}>
+              <span>Odśwież</span>
+            </button>
+          </div>
+        ) : null}
+        {liveLoading && !liveData ? (
+          <LiveAnalyticsLoading />
+        ) : liveData && liveData.hasData && liveData.report ? (
+          <>
+            <LiveOpsInsightsView
+              payload={liveData}
+              mode="workspace"
+              refreshing={liveLoading}
+              onRefresh={()=>setLiveRefresh(n=>n+1)}
+            />
+            <ReportView
+              report={liveData.report}
+              bills={liveData.bills ?? month?.bills}
+              onSaveBills={month ? saveBills : undefined}
+            />
+          </>
+        ) : (
+          <LiveAnalyticsEmptyState mode="workspace" />
+        )}
       </div>
-    ) : null}
-    <div>
-      {loading && !month ? (
-        <p role="status" className="py-8">Ładowanie miesiąca…</p>
-      ) : (
+    ) : (
+      <div key="pos-analytics-tab">
+        {error ? (
+          <div role="alert" className="demo-card mt-4 text-red-800 flex items-center justify-between">
+            <div><span>{error}</span>{availablePeriods.length>0&&<div className="mt-3"><p className="text-sm">W odpowiednim miesiącu wybierz te same CSV z listy zapisanych plików. Jeśli daty są niezgodne z eksportem, popraw mapowanie poniżej.</p><div className="flex flex-wrap gap-2 mt-3">{availablePeriods.filter(p=>validPeriod(p.period)).map(p=><button key={p.period} type="button" disabled={locked} className="demo-button demo-button-secondary" onClick={()=>navigate(p.period)}>Otwórz {monthLabel(p.period)} · {p.rows} wierszy</button>)}</div></div>}</div>
+            <button type="button" className="demo-button demo-button-secondary ml-3" disabled={busy} onClick={()=>setRefresh(n=>n+1)}>
+              <span>Odśwież</span>
+            </button>
+          </div>
+        ) : null}
         <div>
-          {report ? (
-            <div key="report-mode">
-              <button
-                type="button"
-                className="report-files-toggle"
-                disabled={busy}
-                onClick={()=>setShowFiles(v=>!v)}
-              >
-                <FolderOpen size={14}/><span>{showFiles?'Ukryj pliki':'Zarządzaj plikami'}</span>
-              </button>
-              {showFiles ? filesSection : null}
-              <ReportView report={report} bills={month?.bills} onSaveBills={saveBills}/>
-            </div>
+          {loading && !month ? (
+            <p role="status" className="py-8">Ładowanie miesiąca…</p>
           ) : (
-            <div key="files-mode">
-              {filesSection}
+            <div>
+              {report ? (
+                <div key="report-mode">
+                  <button
+                    type="button"
+                    className="report-files-toggle"
+                    disabled={busy}
+                    onClick={()=>setShowFiles(v=>!v)}
+                  >
+                    <FolderOpen size={14}/><span>{showFiles?'Ukryj pliki':'Zarządzaj plikami'}</span>
+                  </button>
+                  {showFiles ? filesSection : null}
+                  <ReportView report={report} bills={month?.bills} onSaveBills={saveBills}/>
+                </div>
+              ) : (
+                <div key="files-mode">
+                  {filesSection}
+                </div>
+              )}
             </div>
           )}
         </div>
-      )}
-    </div>
+      </div>
+    )}
   </section></main>;
 }

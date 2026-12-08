@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { loadPublicGuestPayload, resolvePublicTableContext } from '@/utils/live/server';
-import { roundMoney, validateGuestOrderInput } from '@/utils/live/validate';
+import {
+  invalidateLiveAnalyticsPeriod,
+  loadPublicGuestPayload,
+  recordLiveEvent,
+  resolvePublicTableContext,
+} from '@/utils/live/server';
+import { computeLineTaxBreakdown, roundMoney, validateGuestOrderInput } from '@/utils/live/validate';
 
 const guestBurst = new Map<string, number[]>();
+const ALLOWED_GUEST_TELEMETRY = new Set(['hub_open', 'menu_view', 'wifi_copy', 'review_click']);
 
-function allowGuestRequest(key: string, maxPerMinute = 35): boolean {
+function allowGuestRequest(key: string, maxPerMinute = 45): boolean {
   const now = Date.now();
   const windowStart = now - 60_000;
   const stamps = (guestBurst.get(key) || []).filter(t => t > windowStart);
@@ -60,18 +66,47 @@ export async function POST(
     }
 
     const { admin, venueRow, tableRow, ownerId } = ctx;
+    const venueId = String(venueRow.id);
+    const tableId = String(tableRow.id);
+    const body = await request.json();
+    const action = body?.action;
+
+    // Lightweight customer behavior telemetry (NFC/QR hub open, menu view, Wi-Fi copy, review click)
+    if (action === 'track_event') {
+      const eventType = typeof body?.event_type === 'string' ? body.event_type : '';
+      if (!ALLOWED_GUEST_TELEMETRY.has(eventType)) {
+        return publicJson({ ok: false }, 400);
+      }
+      const { data: activeSess } = await admin
+        .from('live_sessions')
+        .select('id')
+        .eq('table_id', tableId)
+        .eq('venue_id', venueId)
+        .eq('user_id', ownerId)
+        .in('status', ['open', 'bill_requested', 'paid'])
+        .maybeSingle();
+
+      await recordLiveEvent(admin, {
+        userId: ownerId,
+        venueId,
+        tableId,
+        sessionId: activeSess ? String(activeSess.id) : null,
+        eventType: eventType as 'hub_open' | 'menu_view' | 'wifi_copy' | 'review_click',
+      });
+      return publicJson({ ok: true });
+    }
+
     if (tableRow.status === 'blocked') {
       return publicJson({ error: 'This table is currently unavailable. Please speak to staff.' }, 409);
     }
-
-    const body = await request.json();
-    const action = body?.action;
 
     const getOrCreateActiveSession = async (guestCount = 2) => {
       const { data: existing } = await admin
         .from('live_sessions')
         .select('*')
-        .eq('table_id', tableRow.id)
+        .eq('table_id', tableId)
+        .eq('venue_id', venueId)
+        .eq('user_id', ownerId)
         .in('status', ['open', 'bill_requested', 'paid'])
         .maybeSingle();
 
@@ -81,8 +116,10 @@ export async function POST(
         .from('live_sessions')
         .insert({
           user_id: ownerId,
-          venue_id: venueRow.id,
-          table_id: tableRow.id,
+          venue_id: venueId,
+          table_id: tableId,
+          table_number: String(tableRow.table_number),
+          floor_name: String(tableRow.floor_name || 'Main Floor'),
           guest_count: guestCount,
           status: 'open',
         })
@@ -90,11 +127,12 @@ export async function POST(
         .single();
 
       if (error && error.code === '23505') {
-        // Another guest at the same table opened the tab simultaneously.
         const { data: winner } = await admin
           .from('live_sessions')
           .select('*')
-          .eq('table_id', tableRow.id)
+          .eq('table_id', tableId)
+          .eq('venue_id', venueId)
+          .eq('user_id', ownerId)
           .in('status', ['open', 'bill_requested', 'paid'])
           .single();
         return winner;
@@ -111,8 +149,16 @@ export async function POST(
       const dishIds = [...new Set(input.items.map(i => i.dish_id))];
 
       const [dishesRes, controlsRes] = await Promise.all([
-        admin.from('kitchen_items').select('id, name, sale_price').eq('user_id', ownerId).in('id', dishIds),
-        admin.from('live_menu_controls').select('dish_id, is_sold_out, is_visible').eq('user_id', ownerId).in('dish_id', dishIds),
+        admin
+          .from('kitchen_items')
+          .select('id, name, category, sale_price, vat, prep_minutes')
+          .eq('user_id', ownerId)
+          .in('id', dishIds),
+        admin
+          .from('live_menu_controls')
+          .select('dish_id, is_sold_out, is_visible')
+          .eq('user_id', ownerId)
+          .in('dish_id', dishIds),
       ]);
 
       const dishMap = new Map((dishesRes.data || []).map(d => [String(d.id), d]));
@@ -126,12 +172,22 @@ export async function POST(
           throw new Error(`${String(dish.name)} is currently sold out.`);
         }
         const unitPrice = roundMoney(Number(dish.sale_price ?? 0));
+        const lineTotal = roundMoney(unitPrice * i.quantity);
+        const tax = computeLineTaxBreakdown(lineTotal, dish.vat as number | null);
         return {
           dish_id: String(dish.id),
           dish_name: String(dish.name),
+          category: String(dish.category || 'Other'),
           unit_price: unitPrice,
           quantity: i.quantity,
-          line_total: roundMoney(unitPrice * i.quantity),
+          line_total: lineTotal,
+          vat_rate: tax.vat_rate,
+          net_total: tax.net_total,
+          vat_amount: tax.vat_amount,
+          prep_target_minutes:
+            dish.prep_minutes === null || dish.prep_minutes === undefined
+              ? null
+              : Number(dish.prep_minutes),
           notes: i.notes,
         };
       });
@@ -155,16 +211,17 @@ export async function POST(
         .from('live_orders')
         .insert({
           user_id: ownerId,
-          venue_id: venueRow.id,
-          table_id: tableRow.id,
+          venue_id: venueId,
+          table_id: tableId,
           session_id: session.id,
           round_number: nextRound,
           guest_name: input.guest_name,
           customer_notes: input.customer_notes,
+          order_source: 'guest_qr_nfc',
           status: 'pending',
           subtotal,
         })
-        .select('id, order_number, round_number')
+        .select('id, order_number, round_number, created_at')
         .single();
 
       if (orderErr || !order) {
@@ -174,6 +231,9 @@ export async function POST(
       const { error: itemsErr } = await admin.from('live_order_items').insert(
         resolvedItems.map(item => ({
           user_id: ownerId,
+          venue_id: venueId,
+          session_id: session.id,
+          table_id: tableId,
           order_id: order.id,
           ...item,
         })),
@@ -183,15 +243,24 @@ export async function POST(
         return publicJson({ error: 'Could not save order items.' }, 500);
       }
 
-      // Ensure table is marked occupied and reopen bill status if guest adds another round
       await Promise.all([
         admin
           .from('live_tables')
           .update({ status: 'occupied', reserved_name: '', reserved_time: '' })
-          .eq('id', tableRow.id),
+          .eq('id', tableId)
+          .eq('venue_id', venueId),
         session.status === 'bill_requested'
           ? admin.from('live_sessions').update({ status: 'open' }).eq('id', session.id)
           : Promise.resolve(),
+        recordLiveEvent(admin, {
+          userId: ownerId,
+          venueId,
+          tableId,
+          sessionId: String(session.id),
+          eventType: 'order_placed',
+          meta: { source: 'guest_qr_nfc', round: nextRound, subtotal, items: resolvedItems.length },
+        }),
+        invalidateLiveAnalyticsPeriod(admin, ownerId, order.created_at as string | null),
       ]);
 
       const updated = await loadPublicGuestPayload(venue, table);
@@ -200,6 +269,7 @@ export async function POST(
 
     if (action === 'call_waiter') {
       const session = await getOrCreateActiveSession(2);
+      const nextCallCount = Number(session.waiter_call_count || 0) + 1;
       await Promise.all([
         admin
           .from('live_sessions')
@@ -207,14 +277,23 @@ export async function POST(
             waiter_called_at: new Date().toISOString(),
             waiter_ack_at: null,
             waiter_ack_note: '',
+            waiter_call_count: nextCallCount,
           })
           .eq('id', session.id),
         tableRow.status !== 'occupied'
           ? admin
               .from('live_tables')
               .update({ status: 'occupied', reserved_name: '', reserved_time: '' })
-              .eq('id', tableRow.id)
+              .eq('id', tableId)
+              .eq('venue_id', venueId)
           : Promise.resolve(),
+        recordLiveEvent(admin, {
+          userId: ownerId,
+          venueId,
+          tableId,
+          sessionId: String(session.id),
+          eventType: 'waiter_called',
+        }),
       ]);
 
       const updated = await loadPublicGuestPayload(venue, table);
@@ -227,13 +306,22 @@ export async function POST(
         const updated = await loadPublicGuestPayload(venue, table);
         return publicJson(updated);
       }
-      await admin
-        .from('live_sessions')
-        .update({
-          status: 'bill_requested',
-          bill_requested_at: new Date().toISOString(),
-        })
-        .eq('id', session.id);
+      await Promise.all([
+        admin
+          .from('live_sessions')
+          .update({
+            status: 'bill_requested',
+            bill_requested_at: new Date().toISOString(),
+          })
+          .eq('id', session.id),
+        recordLiveEvent(admin, {
+          userId: ownerId,
+          venueId,
+          tableId,
+          sessionId: String(session.id),
+          eventType: 'bill_requested',
+        }),
+      ]);
 
       const updated = await loadPublicGuestPayload(venue, table);
       return publicJson(updated);

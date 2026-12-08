@@ -5,6 +5,7 @@ import { signWorkspaceImages } from '@/utils/workspace/server';
 import type {
   GuestTablePayload,
   LiveDashboardState,
+  LiveEventType,
   LiveKitRequest,
   LiveMenuItem,
   LiveOrder,
@@ -22,28 +23,15 @@ import {
   validateFloorElements,
 } from './validate';
 
-export function resolveSiteOrigin(requestUrl?: string): string {
+export function resolveSiteOrigin(_requestUrl?: string): string {
+  void _requestUrl;
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured && /^https?:\/\//i.test(configured)) {
-    // Prefer request host in local dev so QR / Preview links open locally while testing.
-    if (requestUrl) {
-      try {
-        const reqOrigin = new URL(requestUrl).origin;
-        if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(reqOrigin)) {
-          return reqOrigin;
-        }
-      } catch {
-        // fall through
-      }
-    }
+  if (
+    configured &&
+    /^https?:\/\//i.test(configured) &&
+    !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(configured)
+  ) {
     return configured.replace(/\/+$/, '');
-  }
-  if (requestUrl) {
-    try {
-      return new URL(requestUrl).origin;
-    } catch {
-      // fall through
-    }
   }
   return 'https://restaurantdom.com';
 }
@@ -182,12 +170,17 @@ function mapSessionRow(row: Record<string, unknown>): LiveSession {
   return {
     id: String(row.id),
     table_id: String(row.table_id),
+    table_number: String(row.table_number || ''),
+    floor_name: String(row.floor_name || 'Main Floor'),
     session_code: String(row.session_code || ''),
     guest_count: Number(row.guest_count || 2),
     status: (row.status as LiveSession['status']) || 'open',
     waiter_called_at: (row.waiter_called_at as string | null) || null,
     waiter_ack_at: (row.waiter_ack_at as string | null) || null,
     waiter_ack_note: String(row.waiter_ack_note || ''),
+    waiter_call_count: Number(row.waiter_call_count || 0),
+    waiter_ack_count: Number(row.waiter_ack_count || 0),
+    total_waiter_response_sec: Number(row.total_waiter_response_sec || 0),
     bill_requested_at: (row.bill_requested_at as string | null) || null,
     paid_at: (row.paid_at as string | null) || null,
     payment_method: (row.payment_method as LiveSession['payment_method']) || 'counter',
@@ -211,9 +204,17 @@ function mapOrderRows(
       order_id: orderId,
       dish_id: (item.dish_id as string | null) || null,
       dish_name: String(item.dish_name),
+      category: String(item.category || 'Other'),
       unit_price: Number(item.unit_price || 0),
       quantity: Number(item.quantity || 1),
       line_total: Number(item.line_total || 0),
+      vat_rate: item.vat_rate === null || item.vat_rate === undefined ? null : Number(item.vat_rate),
+      net_total: item.net_total === null || item.net_total === undefined ? null : Number(item.net_total),
+      vat_amount: item.vat_amount === null || item.vat_amount === undefined ? null : Number(item.vat_amount),
+      prep_target_minutes:
+        item.prep_target_minutes === null || item.prep_target_minutes === undefined
+          ? null
+          : Number(item.prep_target_minutes),
       notes: String(item.notes || ''),
     });
     byOrder.set(orderId, list);
@@ -228,13 +229,64 @@ function mapOrderRows(
     round_number: Number(o.round_number || 1),
     guest_name: String(o.guest_name || ''),
     customer_notes: String(o.customer_notes || ''),
+    order_source: (o.order_source as LiveOrder['order_source']) || 'guest_qr_nfc',
+    handled_by_name: String(o.handled_by_name || ''),
     status: (o.status as LiveOrder['status']) || 'pending',
     decline_reason: String(o.decline_reason || ''),
     subtotal: Number(o.subtotal || 0),
+    accepted_at: (o.accepted_at as string | null) || null,
+    preparing_started_at: (o.preparing_started_at as string | null) || null,
+    ready_at: (o.ready_at as string | null) || null,
+    served_at: (o.served_at as string | null) || null,
+    declined_at: (o.declined_at as string | null) || null,
     created_at: String(o.created_at || ''),
     updated_at: String(o.updated_at || ''),
     items: byOrder.get(String(o.id)) || [],
   }));
+}
+
+export async function recordLiveEvent(
+  client: SupabaseClient,
+  input: {
+    userId: string;
+    venueId: string;
+    tableId?: string | null;
+    sessionId?: string | null;
+    eventType: LiveEventType;
+    meta?: Record<string, unknown>;
+  },
+): Promise<void> {
+  try {
+    await client.from('live_events').insert({
+      user_id: input.userId,
+      venue_id: input.venueId,
+      table_id: input.tableId || null,
+      session_id: input.sessionId || null,
+      event_type: input.eventType,
+      meta: input.meta || {},
+    });
+  } catch {
+    // Non-blocking telemetry: never interrupt live guest/staff workflows
+  }
+}
+
+export async function invalidateLiveAnalyticsPeriod(
+  client: SupabaseClient,
+  userId: string,
+  isoDate?: string | null,
+): Promise<void> {
+  try {
+    const d = isoDate ? new Date(isoDate) : new Date();
+    if (!Number.isFinite(d.getTime())) return;
+    const period = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    await client
+      .from('live_analytics_snapshots')
+      .delete()
+      .eq('user_id', userId)
+      .eq('period', period);
+  } catch {
+    // Best-effort cache invalidation
+  }
 }
 
 function mergeMenuItems(
@@ -372,12 +424,31 @@ export async function resolvePublicTableContext(venueSlug: string, tableToken: s
     return null;
   }
 
-  const { data: venueRow } = await admin
+  let { data: venueRow } = await admin
     .from('live_venues')
     .select('*')
     .eq('slug', cleanSlug)
     .eq('is_active', true)
     .maybeSingle();
+
+  // Fallback to permanent slug history so previously written NFC chips keep working even after a venue renames its slug
+  if (!venueRow) {
+    const { data: historyRow } = await admin
+      .from('live_venue_slug_history')
+      .select('venue_id')
+      .eq('slug_lower', cleanSlug)
+      .maybeSingle();
+
+    if (historyRow?.venue_id) {
+      const { data: historicalVenue } = await admin
+        .from('live_venues')
+        .select('*')
+        .eq('id', historyRow.venue_id)
+        .eq('is_active', true)
+        .maybeSingle();
+      venueRow = historicalVenue;
+    }
+  }
 
   if (!venueRow) return null;
 
@@ -385,10 +456,12 @@ export async function resolvePublicTableContext(venueSlug: string, tableToken: s
   const subscribed = await isSubscriber(admin, ownerId);
   if (!subscribed) return null;
 
+  // Strict multi-tenant isolation: table must belong to BOTH this venue_id AND ownerId
   const { data: tableRow } = await admin
     .from('live_tables')
     .select('*')
     .eq('venue_id', venueRow.id)
+    .eq('user_id', ownerId)
     .eq('token', cleanToken)
     .maybeSingle();
 

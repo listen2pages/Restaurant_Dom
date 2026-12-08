@@ -39,6 +39,7 @@ type GuestTableExperienceProps = {
   }) => Promise<void>;
   onCallWaiter: () => Promise<void>;
   onRequestBill: () => Promise<void>;
+  onTrackEvent?: (eventType: 'hub_open' | 'menu_view' | 'wifi_copy' | 'review_click') => void;
 };
 
 export default function GuestTableExperience({
@@ -50,6 +51,7 @@ export default function GuestTableExperience({
   onPlaceOrder,
   onCallWaiter,
   onRequestBill,
+  onTrackEvent,
 }: GuestTableExperienceProps) {
   const t = getLiveCopy(locale).guest;
   const orderLabels = getLiveCopy(locale).orderStatus;
@@ -116,6 +118,7 @@ export default function GuestTableExperience({
     try {
       await navigator.clipboard.writeText(venue.wifi_password);
       setWifiCopied(true);
+      onTrackEvent?.('wifi_copy');
       setTimeout(() => setWifiCopied(false), 2500);
     } catch {
       setWifiCopied(false);
@@ -267,7 +270,14 @@ export default function GuestTableExperience({
           </div>
 
           <div className="guest-hub-cards">
-            <button type="button" className="guest-hub-card" onClick={() => setScreen('menu')}>
+            <button
+              type="button"
+              className="guest-hub-card"
+              onClick={() => {
+                onTrackEvent?.('menu_view');
+                setScreen('menu');
+              }}
+            >
               <span className="guest-hub-icon" style={{ background: '#f8ebe4', color: '#c84228' }}>
                 <UtensilsCrossed size={20} />
               </span>
@@ -284,6 +294,7 @@ export default function GuestTableExperience({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="guest-hub-card"
+                onClick={() => onTrackEvent?.('review_click')}
               >
                 <span className="guest-hub-icon" style={{ background: '#fef6e0', color: '#d97706' }}>
                   <Star size={20} />

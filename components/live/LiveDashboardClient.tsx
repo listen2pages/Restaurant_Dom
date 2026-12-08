@@ -59,12 +59,7 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
   const c = getLiveCopy(locale);
 
   const [state, setState] = useState<LiveDashboardState | null>(() =>
-    mode === 'demo'
-      ? createDemoLiveState(
-          typeof window !== 'undefined' ? window.location.origin : 'https://restaurantdom.com',
-          locale,
-        )
-      : null,
+    mode === 'demo' ? createDemoLiveState('https://restaurantdom.com', locale) : null,
   );
   const [loading, setLoading] = useState(mode === 'live');
   const [error, setError] = useState('');
@@ -72,8 +67,8 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
   const [selectedTableId, setSelectedTableId] = useState<string | null>(mode === 'demo' ? 'demo-t5' : null);
   const [soundEnabled, setSoundEnabled] = useState(true);
 
-  // Demo Phone Simulator state
-  const [showPhoneSim, setShowPhoneSim] = useState(mode === 'demo');
+  // Demo Phone Simulator state (hidden by default; opened via topbar button or table action)
+  const [showPhoneSim, setShowPhoneSim] = useState(false);
   const [simTableId, setSimTableId] = useState<string>('demo-t5');
   const [simPhoneIdentity, setSimPhoneIdentity] = useState<'phone1' | 'phone2'>('phone1');
   const demoOrderSeq = useRef(1062);
@@ -139,8 +134,6 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
   useEffect(() => {
     if (mode === 'live') {
       void fetchLiveState();
-    } else if (typeof window !== 'undefined') {
-      setState(prev => (prev ? { ...prev, siteUrl: window.location.origin } : prev));
     }
   }, [mode, fetchLiveState]);
 
@@ -893,7 +886,7 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
           {mode === 'demo' && (
             <button
               type="button"
-              className={`live-btn live-btn-sm ${showPhoneSim ? 'live-btn-coral' : ''}`}
+              className={`live-btn live-btn-sm ${!showPhoneSim ? 'live-btn-coral' : ''}`}
               onClick={() => setShowPhoneSim(v => !v)}
             >
               <Smartphone size={14} />
@@ -1157,20 +1150,46 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
             <div
               style={{
                 background: '#ffffff',
-                border: '1px solid var(--live-line)',
+                border: '1.5px solid #b8d8bd',
                 borderRadius: 14,
-                padding: '10px 12px',
+                padding: '12px 13px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 8,
+                gap: 9,
+                boxShadow: '0 4px 14px rgba(25, 97, 62, 0.08)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontSize: 11, fontWeight: 800, color: '#19613e' }}>{c.guest.simBanner}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                  <span
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: 8,
+                      background: '#e9f6ec',
+                      color: '#19613e',
+                      display: 'grid',
+                      placeItems: 'center',
+                      flexShrink: 0,
+                      marginTop: 1,
+                    }}
+                  >
+                    <Smartphone size={14} />
+                  </span>
+                  <div>
+                    <strong style={{ display: 'block', fontSize: 12.5, fontWeight: 800, color: '#1b2230', lineHeight: 1.25 }}>
+                      {c.guest.simTitle}
+                    </strong>
+                    <span style={{ display: 'block', marginTop: 2, fontSize: 11, color: '#475569', lineHeight: 1.35 }}>
+                      {c.guest.simBanner}
+                    </span>
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={() => setShowPhoneSim(false)}
-                  style={{ background: 'none', border: 0, cursor: 'pointer', color: '#647084' }}
+                  aria-label={c.hidePhoneSim}
+                  style={{ background: 'none', border: 0, cursor: 'pointer', color: '#647084', padding: 2 }}
                 >
                   <X size={15} />
                 </button>

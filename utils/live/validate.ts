@@ -81,7 +81,20 @@ export function generateTableToken(tableNumber: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '')
     .slice(0, 8) || 'x';
-  return `t${numPart}-${randomTokenChars(6)}`;
+  return `t${numPart}-${randomTokenChars(10)}`;
+}
+
+export function computeLineTaxBreakdown(
+  lineGross: number,
+  vatRate: number | null | undefined,
+): { vat_rate: number | null; net_total: number | null; vat_amount: number | null } {
+  if (vatRate === null || vatRate === undefined || !Number.isFinite(Number(vatRate))) {
+    return { vat_rate: null, net_total: null, vat_amount: null };
+  }
+  const rate = Math.min(100, Math.max(0, Number(vatRate)));
+  const net = roundMoney(lineGross / (1 + rate / 100));
+  const vat = roundMoney(lineGross - net);
+  return { vat_rate: rate, net_total: net, vat_amount: vat };
 }
 
 export function buildTableUrl(origin: string, venueSlug: string, tableToken: string): string {

@@ -1,11 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FolderOpen } from 'lucide-react';
+import { useLocale } from '@/i18n/navigation';
 import { useWorkspacePeriod } from '@/i18n/WorkspacePeriod';
 import { monthLabel, validPeriod, type Month } from '@/utils/panel/types';
+import { generateDemoLiveAnalytics } from '@/utils/live/demo-analytics';
 import type { UploadedFile } from '@/utils/uploads';
 import ImportFiles from '@/i18n/ImportFiles';
+import LivePanelTabSwitch from '@/components/live/LivePanelTabSwitch';
+import LiveOpsInsightsView from '@/components/live/LiveOpsInsightsView';
 import MappingEditor from '@/app/home/panel/MappingEditor';
 import ReportView from '@/app/home/panel/ReportView';
 import { DemoFooter, SubscribeDialog } from '@/components/demo/DemoExperience';
@@ -19,13 +23,20 @@ export default function DemoPanelClient({
   existing: UploadedFile[];
   reportPeriods: string[];
 }) {
+  const locale = useLocale();
   const { period, setPeriod } = useWorkspacePeriod();
+  const [sourceTab, setSourceTab] = useState<'pos' | 'live'>('pos');
   const [showFiles, setShowFiles] = useState(false);
   const [feature, setFeature] = useState<string | null>(null);
 
   const month = months[period] || null;
   const mapping = month?.mapping || null;
   const report = month?.report_revision === month?.revision ? month?.report : null;
+
+  const demoLiveAnalytics = useMemo(
+    () => generateDemoLiveAnalytics(period, locale),
+    [period, locale],
+  );
 
   const navigate = (next: string) => {
     if (validPeriod(next)) {
@@ -86,7 +97,14 @@ export default function DemoPanelClient({
       <section className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-6">
         <h1 className="sr-only">Panel: {monthLabel(period)}</h1>
 
-        {report ? (
+        <LivePanelTabSwitch activeTab={sourceTab} onChange={setSourceTab} mode="demo" />
+
+        {sourceTab === 'live' && demoLiveAnalytics.report ? (
+          <div key="demo-live-analytics">
+            <LiveOpsInsightsView payload={demoLiveAnalytics} mode="demo" />
+            <ReportView report={demoLiveAnalytics.report} />
+          </div>
+        ) : report ? (
           <div key="report-mode">
             <button
               type="button"

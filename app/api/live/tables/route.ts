@@ -16,18 +16,30 @@ export async function POST(request: NextRequest) {
 
     if (body.action === 'create_table') {
       const table = validateTableInput(body.table);
-      const token = generateTableToken(table.table_number);
-      const { error } = await supabase.from('live_tables').insert({
-        user_id: userId,
-        venue_id: venue.id,
-        token,
-        ...table,
-      });
-      if (error) {
+      let created = false;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const token = generateTableToken(table.table_number);
+        const { error } = await supabase.from('live_tables').insert({
+          user_id: userId,
+          venue_id: venue.id,
+          token,
+          ...table,
+        });
+        if (!error) {
+          created = true;
+          break;
+        }
         if (error.code === '23505') {
-          throw new HttpError(`Table ${table.table_number} already exists.`, 409);
+          if (error.message?.includes('table_number')) {
+            throw new HttpError(`Table ${table.table_number} already exists.`, 409);
+          }
+          // Token collision — regenerate and retry
+          continue;
         }
         throw new HttpError('Could not create table.', 400);
+      }
+      if (!created) {
+        throw new HttpError(`Table ${table.table_number} already exists.`, 409);
       }
       return json(await loadStaffLiveState(supabase, userId, resolveSiteOrigin(request.url)), 201);
     }
@@ -44,6 +56,7 @@ export async function POST(request: NextRequest) {
         .from('live_tables')
         .update(patch)
         .eq('id', tableId)
+        .eq('venue_id', venue.id)
         .eq('user_id', userId);
       if (error) {
         if (error.code === '23505') {
@@ -67,6 +80,7 @@ export async function POST(request: NextRequest) {
           .from('live_tables')
           .update({ pos_x, pos_y, width, height })
           .eq('id', id)
+          .eq('venue_id', venue.id)
           .eq('user_id', userId);
       }
 
@@ -91,6 +105,7 @@ export async function POST(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   try {
     const { supabase, userId } = await context();
+    const venue = await ensureLiveVenue(supabase, userId);
     const body = await request.json();
     const tableId = cleanText(body.id, 64);
     if (!/^[0-9a-f-]{36}$/i.test(tableId)) throw new HttpError('Invalid table id.');
@@ -99,6 +114,7 @@ export async function DELETE(request: NextRequest) {
       .from('live_tables')
       .delete()
       .eq('id', tableId)
+      .eq('venue_id', venue.id)
       .eq('user_id', userId);
 
     if (error) throw new HttpError('Could not delete table.', 400);
