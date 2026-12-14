@@ -1,1 +1,892 @@
-{}
+{
+  "SYSTEM OPERACYJNY DLA NOWOCZESNEJ GASTRONOMII": {
+    "en": "THE OPERATING SYSTEM FOR MODERN RESTAURANTS",
+    "pl": "SYSTEM OPERACYJNY DLA NOWOCZESNEJ GASTRONOMII",
+    "ru": "ОПЕРАЦИОННАЯ СИСТЕМА ДЛЯ СОВРЕМЕННЫХ РЕСТОРАНОВ"
+  },
+  "Jeden tag NFC na stoliku.": {
+    "en": "One NFC tag on the table.",
+    "pl": "Jeden tag NFC na stoliku.",
+    "ru": "Одна NFC-метка на столике."
+  },
+  "Pełna kontrola": {
+    "en": "Complete control",
+    "pl": "Pełna kontrola",
+    "ru": "Полный контроль"
+  },
+  "nad całą restauracją.": {
+    "en": "over your entire restaurant.",
+    "pl": "nad całą restauracją.",
+    "ru": "над всем рестораном."
+  },
+  "Zamówienia ze stolika przez NFC, marketing SMS i WhatsApp, analityka CRM i POS, grafik oparty na danych, magazyn z botem AI w Telegramie oraz receptury połączone z marżą — wszystko w jednym miejscu.": {
+    "en": "NFC order-at-table, automated SMS & WhatsApp marketing, deep CRM & POS analytics, data-driven staff scheduling, Telegram AI inventory tracking, and margin-linked kitchen recipes — unified in one platform.",
+    "pl": "Zamówienia ze stolika przez NFC, marketing SMS i WhatsApp, analityka CRM i POS, grafik oparty na danych, magazyn z botem AI w Telegramie oraz receptury połączone z marżą — wszystko w jednym miejscu.",
+    "ru": "Заказы за столиком по NFC, SMS и WhatsApp маркетинг, глубокая CRM и POS аналитика, графики персонала на основе данных, AI-бот учёта склада в Telegram и рецептуры со связанной маржой — всё в одной системе."
+  },
+  "Wypróbuj Live Demo stolika": {
+    "en": "Try Live Table Demo",
+    "pl": "Wypróbuj Live Demo stolika",
+    "ru": "Открыть Live-демо столика"
+  },
+  "Bez aplikacji dla gości": {
+    "en": "No app for guests",
+    "pl": "Bez aplikacji dla gości",
+    "ru": "Без приложений для гостей"
+  },
+  "Działa z Twoim POS": {
+    "en": "Works with your POS",
+    "pl": "Działa z Twoim POS",
+    "ru": "Работает с вашей POS"
+  },
+  "Interaktywne demo bez logowania": {
+    "en": "Interactive demo, no login",
+    "pl": "Interaktywne demo bez logowania",
+    "ru": "Интерактивное демо без входа"
+  },
+  "Stolik 5 · Tag NFC aktywny": {
+    "en": "Table 5 · NFC Tag Active",
+    "pl": "Stolik 5 · Tag NFC aktywny",
+    "ru": "Столик 5 · NFC-метка активна"
+  },
+  "2 telefony · Ten sam rachunek": {
+    "en": "2 phones · Same bill",
+    "pl": "2 telefony · Ten sam rachunek",
+    "ru": "2 телефона · Общий счёт"
+  },
+  "Koszt pracy": {
+    "en": "Labor Cost",
+    "pl": "Koszt pracy",
+    "ru": "Расходы на ФОТ"
+  },
+  "34% → 28%": {
+    "en": "34% → 28%",
+    "pl": "34% → 28%",
+    "ru": "34% → 28%"
+  },
+  "Oszczędność $6 na każdych $100": {
+    "en": "Save $6 per $100 spent",
+    "pl": "Oszczędność $6 na każdych $100",
+    "ru": "Экономия $6 с каждых $100"
+  },
+  "Zwrot z SMS / WhatsApp": {
+    "en": "SMS / WhatsApp ROI",
+    "pl": "Zwrot z SMS / WhatsApp",
+    "ru": "ROI SMS / WhatsApp"
+  },
+  "25× ROI": {
+    "en": "25× ROI",
+    "pl": "25× ROI",
+    "ru": "25× ROI"
+  },
+  "$25 przychodu z każdego $1": {
+    "en": "$25 return per $1 spent",
+    "pl": "$25 przychodu z każdego $1",
+    "ru": "$25 возврата с каждого $1"
+  },
+  "Pięć filarów Restaurant Dom:": {
+    "en": "Five Restaurant Dom pillars:",
+    "pl": "Pięć filarów Restaurant Dom:",
+    "ru": "Пять модулей Restaurant Dom:"
+  },
+  "01 Zamówienia NFC": {
+    "en": "01 Live Table Order",
+    "pl": "01 Zamówienia NFC",
+    "ru": "01 Заказы NFC"
+  },
+  "02 Marketing SMS": {
+    "en": "02 SMS & WhatsApp",
+    "pl": "02 Marketing SMS",
+    "ru": "02 SMS и WhatsApp"
+  },
+  "03 CRM i POS": {
+    "en": "03 CRM & Dashboard",
+    "pl": "03 CRM i POS",
+    "ru": "03 CRM и POS"
+  },
+  "04 Personel": {
+    "en": "04 Staff & PIN",
+    "pl": "04 Personel",
+    "ru": "04 Персонал"
+  },
+  "05 Magazyn i Kuchnia": {
+    "en": "05 Inventory & Kitchen",
+    "pl": "05 Magazyn i Kuchnia",
+    "ru": "05 Склад и Кухня"
+  },
+  "01A / LIVE TABLE ORDER · TAG NFC": {
+    "en": "01A / LIVE TABLE ORDER · NFC TAG",
+    "pl": "01A / LIVE TABLE ORDER · TAG NFC",
+    "ru": "01A / LIVE TABLE ORDER · NFC-МЕТКА"
+  },
+  "Twój kelner nie może być przy każdym stoliku naraz. Ten mały tag NFC — może.": {
+    "en": "Your waiter can't be at every table at once. This little NFC tag can.",
+    "pl": "Twój kelner nie może być przy każdym stoliku naraz. Ten mały tag NFC — może.",
+    "ru": "Официант не может быть у каждого столика одновременно. Эта маленькая NFC-метка — может."
+  },
+  "Dwóch gości siada przy stoliku 5 i przykłada telefon do dyskretnego chipu NFC. Bez pobierania aplikacji, bez zakładania konta. Zamawiają prosto ze stolika, a jedno kliknięcie obsługi uruchamia kuchnię.": {
+    "en": "Two guests sit down at Table 5 and tap their phone on a tiny NFC chip. No app, no account. They order right from the table — one tap from your staff and the kitchen is cooking.",
+    "pl": "Dwóch gości siada przy stoliku 5 i przykłada telefon do dyskretnego chipu NFC. Bez pobierania aplikacji, bez zakładania konta. Zamawiają prosto ze stolika, a jedno kliknięcie obsługi uruchamia kuchnię.",
+    "ru": "Двое гостей садятся за столик 5 и прикладывают телефон к миниатюрной NFC-метке. Без приложения, без регистрации. Они делают заказ со столика — одно нажатие персонала, и кухня уже готовит."
+  },
+  "Przyłóż telefon i zamów": {
+    "en": "Tap & Order Instantly",
+    "pl": "Przyłóż telefon i zamów",
+    "ru": "Приложите телефон и закажите"
+  },
+  "Zero aplikacji i logowania. Goście otwierają menu jednym dotknięciem chipu NFC, a obsługa akceptuje zamówienie jednym kliknięciem.": {
+    "en": "No app, no account. Guests open the menu with a single NFC tap, and one tap from staff sends it straight to the kitchen.",
+    "pl": "Zero aplikacji i logowania. Goście otwierają menu jednym dotknięciem chipu NFC, a obsługa akceptuje zamówienie jednym kliknięciem.",
+    "ru": "Без приложений и аккаунтов. Меню открывается одним касанием NFC, а одно нажатие официанта отправляет заказ на кухню."
+  },
+  "Ten sam stolik, jeden rachunek": {
+    "en": "Same Table, Same Bill",
+    "pl": "Ten sam stolik, jeden rachunek",
+    "ru": "Один столик, общий счёт"
+  },
+  "Jeszcze jeden drink? Drugi gość dodaje go ze swojego telefonu — wszystko trafia automatycznie na ten sam rachunek stolika.": {
+    "en": "One more drink? Guest two adds it from a second phone — same table, same shared bill in real time.",
+    "pl": "Jeszcze jeden drink? Drugi gość dodaje go ze swojego telefonu — wszystko trafia automatycznie na ten sam rachunek stolika.",
+    "ru": "Ещё один напиток? Второй гость добавляет его со своего телефона — тот же столик, тот же общий счёт."
+  },
+  "Wi-Fi, gry i wezwanie kelnera": {
+    "en": "Wi-Fi, Table Games & Waiter Call",
+    "pl": "Wi-Fi, gry i wezwanie kelnera",
+    "ru": "Wi-Fi, игры и вызов официанта"
+  },
+  "Czekając na dania, goście dostają hasło do Wi-Fi i mogą grać solo, ze swoim stolikiem lub przeciwko całej sali. Potrzebują czegoś? Wzywają kelnera z telefonu.": {
+    "en": "While waiting, guests get the Wi-Fi password and play games solo, against their table, or against the whole restaurant. Need anything? Call the waiter from the phone — staff see the exact table.",
+    "pl": "Czekając na dania, goście dostają hasło do Wi-Fi i mogą grać solo, ze swoim stolikiem lub przeciwko całej sali. Potrzebują czegoś? Wzywają kelnera z telefonu.",
+    "ru": "Пока ждут блюда, гости получают пароль от Wi-Fi и играют в одиночку, за своим столиком или против всего зала. Что-то нужно? Вызов официанта с телефона — персонал сразу видит номер столика."
+  },
+  "Płatność przy stoliku": {
+    "en": "Pay Right at the Table",
+    "pl": "Płatność przy stoliku",
+    "ru": "Оплата прямо за столиком"
+  },
+  "Gdy skończą, proszą o rachunek i płacą kartą, Apple Pay lub Google Pay. Jeden tag na każdym stoliku — a zespół widzi całą salę na jednym ekranie.": {
+    "en": "When they're done, they request the bill and pay by card, Apple Pay, or Google Pay. One tag per table, and your staff see the entire room at a glance.",
+    "pl": "Gdy skończą, proszą o rachunek i płacą kartą, Apple Pay lub Google Pay. Jeden tag na każdym stoliku — a zespół widzi całą salę na jednym ekranie.",
+    "ru": "Закончив ужин, гости запрашивают счёт и оплачивают картой, Apple Pay или Google Pay. Одна метка на каждом столике — и команда видит весь зал на одном экране."
+  },
+  "Otwórz interaktywne demo Live Order": {
+    "en": "Open Interactive Live Order Demo",
+    "pl": "Otwórz interaktywne demo Live Order",
+    "ru": "Открыть интерактивное демо Live Order"
+  },
+  "Stolik 5": {
+    "en": "Table 5",
+    "pl": "Stolik 5",
+    "ru": "Столик 5"
+  },
+  "Połączono przez NFC · Bez aplikacji": {
+    "en": "Connected via NFC · No App",
+    "pl": "Połączono przez NFC · Bez aplikacji",
+    "ru": "Подключено по NFC · Без приложения"
+  },
+  "Wspólne zamówienie stolika": {
+    "en": "Shared Table Order",
+    "pl": "Wspólne zamówienie stolika",
+    "ru": "Общий заказ столика"
+  },
+  "Kuchnia gotuje": {
+    "en": "Kitchen cooking",
+    "pl": "Kuchnia gotuje",
+    "ru": "Кухня готовит"
+  },
+  "Telefon 1 · Ramen pistacjowy": {
+    "en": "Phone 1 · Pistachio Ramen",
+    "pl": "Telefon 1 · Ramen pistacjowy",
+    "ru": "Телефон 1 · Фисташковый рамен"
+  },
+  "Telefon 1 · Gyoza z wieprzowiną": {
+    "en": "Phone 1 · Pork Gyoza",
+    "pl": "Telefon 1 · Gyoza z wieprzowiną",
+    "ru": "Телефон 1 · Гёдза со свининой"
+  },
+  "Telefon 2 · +1 Martini Fiero Spritz": {
+    "en": "Phone 2 · +1 Martini Fiero Spritz",
+    "pl": "Telefon 2 · +1 Martini Fiero Spritz",
+    "ru": "Телефон 2 · +1 Martini Fiero Spritz"
+  },
+  "Dodano z 2. telefonu": {
+    "en": "Added from 2nd phone",
+    "pl": "Dodano z 2. telefonu",
+    "ru": "Добавлено со 2-го телефона"
+  },
+  "Wi-Fi: DomGuest24": {
+    "en": "Wi-Fi: DomGuest24",
+    "pl": "Wi-Fi: DomGuest24",
+    "ru": "Wi-Fi: DomGuest24"
+  },
+  "Gry stolikowe · #2 w lokalu": {
+    "en": "Table Games · #2 in Room",
+    "pl": "Gry stolikowe · #2 w lokalu",
+    "ru": "Игры · #2 в зале"
+  },
+  "Wezwij kelnera": {
+    "en": "Call Waiter",
+    "pl": "Wezwij kelnera",
+    "ru": "Позвать официанта"
+  },
+  "Zapłać przy stoliku": {
+    "en": "Pay at Table",
+    "pl": "Zapłać przy stoliku",
+    "ru": "Оплатить за столиком"
+  },
+  "Podgląd sali na żywo": {
+    "en": "Live Floor Overview",
+    "pl": "Podgląd sali na żywo",
+    "ru": "Зал в реальном времени"
+  },
+  "Cała sala w jednym widoku": {
+    "en": "Whole room at a glance",
+    "pl": "Cała sala w jednym widoku",
+    "ru": "Весь зал на одном экране"
+  },
+  "Stolik 1 · Zamówiono": {
+    "en": "T1 · Ordered",
+    "pl": "Stolik 1 · Zamówiono",
+    "ru": "Ст. 1 · Заказ"
+  },
+  "Stolik 3 · Prośba o rachunek": {
+    "en": "T3 · Bill Requested",
+    "pl": "Stolik 3 · Prośba o rachunek",
+    "ru": "Ст. 3 · Счёт"
+  },
+  "Stolik 5 · Wzywa kelnera": {
+    "en": "T5 · Waiter Called",
+    "pl": "Stolik 5 · Wzywa kelnera",
+    "ru": "Ст. 5 · Вызов"
+  },
+  "Stolik 7 · Wolny": {
+    "en": "T7 · Open",
+    "pl": "Stolik 7 · Wolny",
+    "ru": "Ст. 7 · Свободен"
+  },
+  "01B / MARKETING SMS I WHATSAPP": {
+    "en": "01B / SMS & WHATSAPP MARKETING",
+    "pl": "01B / MARKETING SMS I WHATSAPP",
+    "ru": "01B / SMS И WHATSAPP МАРКЕТИНГ"
+  },
+  "Zamień każde dotknięcie stolika w bazę gości, która zapełnia puste wieczory.": {
+    "en": "Turn every table tap into a texting list that fills empty tables.",
+    "pl": "Zamień każde dotknięcie stolika w bazę gości, która zapełnia puste wieczory.",
+    "ru": "Превратите каждое касание столика в базу контактов, которая заполняет пустые вечера."
+  },
+  "Na tym samym ekranie zamówienia wyświetl ofertę — np. „Darmowy deser przy kolejnej wizycie” albo „10% rabatu na dzisiejszy rachunek” — aby goście chętnie zostawili swój numer i datę urodzin. Zbierasz setki kontaktów, a gdy sala jest pusta, jednym kliknięciem wysyłasz kampanię lub automatyczne życzenia urodzinowe z zaproszeniem na kolację.": {
+    "en": "On the exact same order screen, display an offer like \"Free dessert on your next visit\" or \"10% off today's bill\" so guests happily share their phone number and birthday. Collect hundreds of numbers — and when tables are empty, send a 1-click blast to your list or automated birthday wishes inviting them to host their birthday night with you.",
+    "pl": "Na tym samym ekranie zamówienia wyświetl ofertę — np. „Darmowy deser przy kolejnej wizycie” albo „10% rabatu na dzisiejszy rachunek” — aby goście chętnie zostawili swój numer i datę urodzin. Zbierasz setki kontaktów, a gdy sala jest pusta, jednym kliknięciem wysyłasz kampanię lub automatyczne życzenia urodzinowe z zaproszeniem na kolację.",
+    "ru": "На том же экране заказа покажите акцию — например, «Бесплатный десерт в следующий визит» или «Скидка 10% на сегодняшний счёт» — чтобы гости оставляли номер телефона и день рождения. Собирайте сотни контактов, и когда зал пустует, отправляйте рассылку в один клик или автопоздравления с предложением отметить день рождения у вас."
+  },
+  "Ekran gościa · Stolik 5": {
+    "en": "Guest Screen · Table 5",
+    "pl": "Ekran gościa · Stolik 5",
+    "ru": "Экран гостя · Столик 5"
+  },
+  "Darmowy deser przy następnej wizycie": {
+    "en": "Free dessert on your next visit",
+    "pl": "Darmowy deser przy następnej wizycie",
+    "ru": "Бесплатный десерт в следующий визит"
+  },
+  "Lub 10% zniżki na dzisiejszy rachunek — podaj numer i datę urodzin.": {
+    "en": "Or 10% off today's bill — enter your phone number & birthday.",
+    "pl": "Lub 10% zniżki na dzisiejszy rachunek — podaj numer i datę urodzin.",
+    "ru": "Или скидка 10% на сегодняшний счёт — введите телефон и дату рождения."
+  },
+  "Numer telefonu": {
+    "en": "Phone number",
+    "pl": "Numer telefonu",
+    "ru": "Номер телефона"
+  },
+  "Data urodzin": {
+    "en": "Birthday",
+    "pl": "Data urodzin",
+    "ru": "День рождения"
+  },
+  "Odbierz ofertę": {
+    "en": "Claim Offer",
+    "pl": "Odbierz ofertę",
+    "ru": "Получить подарок"
+  },
+  "Kampania 1 kliknięciem": {
+    "en": "1-Click Campaign",
+    "pl": "Kampania 1 kliknięciem",
+    "ru": "Рассылка в 1 клик"
+  },
+  "482 zebrane numery": {
+    "en": "482 numbers collected",
+    "pl": "482 zebrane numery",
+    "ru": "482 контакта в базе"
+  },
+  "Cichy wtorek? Wyślij wiadomość do wszystkich": {
+    "en": "Quiet Tuesday? Blast your entire list",
+    "pl": "Cichy wtorek? Wyślij wiadomość do wszystkich",
+    "ru": "Тихий вторник? Рассылка по всей базе"
+  },
+  "„Hej Alex! Dzisiaj wieczorem 2 za 1 na koktajle przy stoliku. Zarezerwuj lub wpadnij przed 20:00!”": {
+    "en": "\"Hey Alex! Tonight only: 2-for-1 craft cocktails at your table. Tap to book or drop in before 8 PM!\"",
+    "pl": "„Hej Alex! Dzisiaj wieczorem 2 za 1 na koktajle przy stoliku. Zarezerwuj lub wpadnij przed 20:00!”",
+    "ru": "«Привет, Алекс! Только сегодня вечером 2 коктейля по цене 1. Ждём вас до 20:00!»"
+  },
+  "Automatyczne urodziny": {
+    "en": "Automated Birthday",
+    "pl": "Automatyczne urodziny",
+    "ru": "Автопоздравление"
+  },
+  "„Wszystkiego najlepszego! Zorganizuj u nas kolację urodzinową — deser dla całego stolika na nasz koszt.”": {
+    "en": "\"Happy Birthday! Host your birthday night with us — dessert for the whole table is on the house.\"",
+    "pl": "„Wszystkiego najlepszego! Zorganizuj u nas kolację urodzinową — deser dla całego stolika na nasz koszt.”",
+    "ru": "«С днём рождения! Отметьте праздник у нас — десерт для всего столика за наш счёт.»"
+  },
+  "Śledź wskaźnik otwarć i kliknięć na żywo": {
+    "en": "Track open rates & click-through rates live",
+    "pl": "Śledź wskaźnik otwarć i kliknięć na żywo",
+    "ru": "Отслеживайте открытия и клики в реальном времени"
+  },
+  "Dlaczego SMS i WhatsApp wygrywają z mediami społecznościowymi": {
+    "en": "Why SMS & WhatsApp crush social media for restaurants",
+    "pl": "Dlaczego SMS i WhatsApp wygrywają z mediami społecznościowymi",
+    "ru": "Почему SMS и WhatsApp превосходят соцсети для ресторанов"
+  },
+  "Tylko 15% restauracji": {
+    "en": "Only 15% of restaurants",
+    "pl": "Tylko 15% restauracji",
+    "ru": "Только 15% ресторанов"
+  },
+  "Prawie każdy promuje się w social mediach, ale tylko 15% korzysta z marketingu SMS/WhatsApp — zero tłumów, maksimum widoczności.": {
+    "en": "Almost every restaurant posts on social media, yet only 15% use SMS or WhatsApp marketing — massive untapped advantage.",
+    "pl": "Prawie każdy promuje się w social mediach, ale tylko 15% korzysta z marketingu SMS/WhatsApp — zero tłumów, maksimum widoczności.",
+    "ru": "Почти все ведут соцсети, но только 15% используют SMS и WhatsApp — минимум конкуренции и максимум внимания."
+  },
+  "Woli wiadomość tekstową": {
+    "en": "Prefer text messages",
+    "pl": "Woli wiadomość tekstową",
+    "ru": "Предпочитают сообщения"
+  },
+  "85% gości woli otrzymać krótki SMS niż telefon czy e-mail — osobisty kontakt z imieniem i ofertą dokładnie na czas.": {
+    "en": "85% of customers prefer receiving a text over a phone call or email — personal, instant, and welcome.",
+    "pl": "85% gości woli otrzymać krótki SMS niż telefon czy e-mail — osobisty kontakt z imieniem i ofertą dokładnie na czas.",
+    "ru": "85% клиентов предпочитают текстовые сообщения звонкам и письмам — лично, быстро и без навязчивости."
+  },
+  "Poleca takie marki": {
+    "en": "Recommend texting brands",
+    "pl": "Poleca takie marki",
+    "ru": "Рекомендуют такие бренды"
+  },
+  "64% konsumentów uważa, że firmy piszące SMS szanują ich czas i chętnie poleciłoby je znajomym.": {
+    "en": "64% of consumers believe businesses that text value their time and say they would recommend them to others.",
+    "pl": "64% konsumentów uważa, że firmy piszące SMS szanują ich czas i chętnie poleciłoby je znajomym.",
+    "ru": "64% потребителей считают, что компании, пишущие в мессенджеры, ценят их время, и готовы их рекомендовать."
+  },
+  "Wzrost zysku (Harvard)": {
+    "en": "Profit lift (Harvard)",
+    "pl": "Wzrost zysku (Harvard)",
+    "ru": "Рост прибыли (Гарвард)"
+  },
+  "Badania Harvardu pokazują, że zwiększenie powrotów gości o zaledwie 5% może podnieść zyski nawet o 125%.": {
+    "en": "Harvard research shows that increasing repeat guest visits by just 5% can boost profits by up to 125%.",
+    "pl": "Badania Harvardu pokazują, że zwiększenie powrotów gości o zaledwie 5% może podnieść zyski nawet o 125%.",
+    "ru": "Исследования Гарварда показывают: рост повторных визитов всего на 5% способен увеличить прибыль до 125%."
+  },
+  "$25 za każdego $1": {
+    "en": "$25 per $1 spent",
+    "pl": "$25 za każdego $1",
+    "ru": "$25 на каждый $1"
+  },
+  "Wysłanie wiadomości kosztuje grosze, a średni zwrot w gastronomii sięga 25× — szybciej i skuteczniej niż posty w social mediach.": {
+    "en": "Each text costs cents and averages $25 back for every $1 spent — outperforming social media in speed, visibility, and conversion.",
+    "pl": "Wysłanie wiadomości kosztuje grosze, a średni zwrot w gastronomii sięga 25× — szybciej i skuteczniej niż posty w social mediach.",
+    "ru": "Одно сообщение стоит копейки, а средняя отдача в общепите достигает 25× — быстрее и результативнее соцсетей."
+  },
+  "02 / CRM RESTAURACYJNY I DASHBOARD POS": {
+    "en": "02 / RESTAURANT CRM & POS DASHBOARD",
+    "pl": "02 / CRM RESTAURACYJNY I DASHBOARD POS",
+    "ru": "02 / CRM РЕСТОРАНА И POS-ДАШБОРД"
+  },
+  "Wszystkie dane z sali i POS. Analizy, których Twój system POS sam nie policzy.": {
+    "en": "Every table tap and POS receipt. Insights your POS system never gives you.",
+    "pl": "Wszystkie dane z sali i POS. Analizy, których Twój system POS sam nie policzy.",
+    "ru": "Все данные зала и POS. Аналитика, которую ваша POS-система сама не покажет."
+  },
+  "Każde zamówienie z Live Table Order zapisuje się automatycznie, a eksporty z Twojego systemu POS zamieniają się w kompletny obraz restauracji — od zachowań gości po szkolenie zespołu, inżynierię menu i cennik.": {
+    "en": "Every transaction and guest behavior from Live Table Order is stored automatically — and your existing POS data is analyzed into deep operational intelligence for staff training, menu engineering, pricing, and scheduling.",
+    "pl": "Każde zamówienie z Live Table Order zapisuje się automatycznie, a eksporty z Twojego systemu POS zamieniają się w kompletny obraz restauracji — od zachowań gości po szkolenie zespołu, inżynierię menu i cennik.",
+    "ru": "Каждая транзакция из Live Table Order сохраняется автоматически, а данные вашей POS-системы превращаются в глубокую аналитику для обучения команды, инженерии меню, ценообразования и планирования смен."
+  },
+  "Śr. czas przy stoliku": {
+    "en": "Avg. Table Time",
+    "pl": "Śr. czas przy stoliku",
+    "ru": "Ср. время за столиком"
+  },
+  "54 min": {
+    "en": "54 min",
+    "pl": "54 min",
+    "ru": "54 мин"
+  },
+  "Śr. czas przygotowania": {
+    "en": "Avg. Prep Time",
+    "pl": "Śr. czas przygotowania",
+    "ru": "Ср. время готовки"
+  },
+  "11 min": {
+    "en": "11 min",
+    "pl": "11 min",
+    "ru": "11 мин"
+  },
+  "Śr. czas realizacji (ticket)": {
+    "en": "Avg. Ticket Time",
+    "pl": "Śr. czas realizacji (ticket)",
+    "ru": "Ср. время чека"
+  },
+  "14 min": {
+    "en": "14 min",
+    "pl": "14 min",
+    "ru": "14 мин"
+  },
+  "Godziny i dni szczytu": {
+    "en": "Peak Hours & Days",
+    "pl": "Godziny i dni szczytu",
+    "ru": "Пиковые часы и дни"
+  },
+  "Sob · 19:00–21:30": {
+    "en": "Sat · 19:00–21:30",
+    "pl": "Sob · 19:00–21:30",
+    "ru": "Сб · 19:00–21:30"
+  },
+  "Wskaźnik dobierania": {
+    "en": "Attachment Rate",
+    "pl": "Wskaźnik dobierania",
+    "ru": "Доля допродаж"
+  },
+  "68%": {
+    "en": "68%",
+    "pl": "68%",
+    "ru": "68%"
+  },
+  "Średni napiwek": {
+    "en": "Tips Rate",
+    "pl": "Średni napiwek",
+    "ru": "Уровень чаевых"
+  },
+  "13,8%": {
+    "en": "13.8%",
+    "pl": "13,8%",
+    "ru": "13,8%"
+  },
+  "Przychód brutto i pobrany podatek": {
+    "en": "Gross revenue & total tax collected",
+    "pl": "Przychód brutto i pobrany podatek",
+    "ru": "Валовая выручка и собранный налог"
+  },
+  "Bestsellery wg przychodu i ilości": {
+    "en": "Bestsellers by revenue & quantity",
+    "pl": "Bestsellery wg przychodu i ilości",
+    "ru": "Бестселлеры по выручке и количеству"
+  },
+  "Analiza koszyka i zachowań gości": {
+    "en": "Basket analysis & guest behavior",
+    "pl": "Analiza koszyka i zachowań gości",
+    "ru": "Анализ корзины и поведения гостей"
+  },
+  "Sprawdź demo CRM i POS": {
+    "en": "Explore the CRM & POS Demo",
+    "pl": "Sprawdź demo CRM i POS",
+    "ru": "Открыть демо CRM и POS"
+  },
+  "03 / ZARZĄDZANIE PERSONELEM": {
+    "en": "03 / STAFF MANAGEMENT",
+    "pl": "03 / ZARZĄDZANIE PERSONELEM",
+    "ru": "03 / УПРАВЛЕНИЕ ПЕРСОНАЛОМ"
+  },
+  "Gastronomia to nauka, nie zgadywanka.": {
+    "en": "Gastronomy is a science, not a guessing game.",
+    "pl": "Gastronomia to nauka, nie zgadywanka.",
+    "ru": "Гастрономия — это наука, а не угадайка."
+  },
+  "Z każdych $100 wydanych przez gościa aż $34 trafia na wynagrodzenia godzinowe. Zamiast kopiować ten sam grafik co tydzień, Restaurant Dom dopasowuje każdą godzinę zmiany do realnego popytu z danych POS — redukując koszt pracy z 34% do 28% i oszczędzając $6 na każdych $100.": {
+    "en": "For every $100 a customer spends, $34 goes toward hourly wages. Instead of rolling over the same schedule every week, Restaurant Dom matches every shift hour to real historical POS demand — bringing labor from 34% down to 28% and saving $6 per $100.",
+    "pl": "Z każdych $100 wydanych przez gościa aż $34 trafia na wynagrodzenia godzinowe. Zamiast kopiować ten sam grafik co tydzień, Restaurant Dom dopasowuje każdą godzinę zmiany do realnego popytu z danych POS — redukując koszt pracy z 34% do 28% i oszczędzając $6 na każdych $100.",
+    "ru": "Из каждых $100, потраченных гостем, $34 уходит на почасовую оплату труда. Вместо копирования одного графика каждую неделю Restaurant Dom подстраивает каждый час смены под реальный спрос из POS — снижая ФОТ с 34% до 28% и экономя $6 с каждых $100."
+  },
+  "Grafik oparty na danych": {
+    "en": "Data-Driven Scheduling",
+    "pl": "Grafik oparty na danych",
+    "ru": "График на основе данных"
+  },
+  "Koniec ze zmianami 12:00–00:00 dla wszystkich 8 kelnerów i 3 kucharzy w sobotę. System tworzy szablon dopasowany do godzin szczytu i cross-trainingu na stanowiskach — przypisujesz pracowników ręcznie lub automatycznie.": {
+    "en": "Stop putting all 8 waiters and 3 cooks on 12:00–00:00 every Saturday. Restaurant Dom builds a demand-matched template across cross-trained stations — assign employees manually or automatically.",
+    "pl": "Koniec ze zmianami 12:00–00:00 dla wszystkich 8 kelnerów i 3 kucharzy w sobotę. System tworzy szablon dopasowany do godzin szczytu i cross-trainingu na stanowiskach — przypisujesz pracowników ręcznie lub automatycznie.",
+    "ru": "Хватит выводить всех 8 официантов и 3 поваров с 12:00 до 00:00 в субботу. Система строит шаблон по реальным пикам спроса и кросс-тренингу — назначайте сотрудников вручную или автоматически."
+  },
+  "Stary sposób (zgadywanie)": {
+    "en": "Old way (guessing)",
+    "pl": "Stary sposób (zgadywanie)",
+    "ru": "По-старому (наугад)"
+  },
+  "Sobota: 8 kelnerów + 3 kucharzy · 12:00–00:00": {
+    "en": "Sat: all 8 waiters + 3 cooks · 12:00–00:00",
+    "pl": "Sobota: 8 kelnerów + 3 kucharzy · 12:00–00:00",
+    "ru": "Сб: все 8 официантов + 3 повара · 12:00–00:00"
+  },
+  "34% koszt pracy": {
+    "en": "34% labor cost",
+    "pl": "34% koszt pracy",
+    "ru": "34% ФОТ"
+  },
+  "Restaurant Dom (wg popytu)": {
+    "en": "Restaurant Dom (demand-matched)",
+    "pl": "Restaurant Dom (wg popytu)",
+    "ru": "Restaurant Dom (по спросу)"
+  },
+  "Fale zmian: 12:00–16:00, 17:00–23:00 · Cross-trained": {
+    "en": "Staggered shifts: 12:00–16:00, 17:00–23:00 · Cross-trained",
+    "pl": "Fale zmian: 12:00–16:00, 17:00–23:00 · Cross-trained",
+    "ru": "Волны смен: 12:00–16:00, 17:00–23:00 · Кросс-тренинг"
+  },
+  "28% · Oszczędzasz $6 / $100": {
+    "en": "28% · Save $6 / $100",
+    "pl": "28% · Oszczędzasz $6 / $100",
+    "ru": "28% · Экономия $6 / $100"
+  },
+  "Kalkulator godzin · Kod PIN (4 cyfry)": {
+    "en": "4-Digit PIN Hours Calculator",
+    "pl": "Kalkulator godzin · Kod PIN (4 cyfry)",
+    "ru": "Учёт часов по 4-значному PIN"
+  },
+  "Pracownik przychodzi do pracy i wpisuje swój 4-cyfrowy kod — licznik startuje. Po zmianie wpisuje kod ponownie, a godziny liczą się automatycznie w panelu. Zero przepłaconych godzin i spóźnień.": {
+    "en": "Staff arrive and type their 4-digit PIN — the clock starts. Finish the shift, type it again — hours calculate automatically on your dashboard. Zero wasted hours, zero paid time for late arrivals.",
+    "pl": "Pracownik przychodzi do pracy i wpisuje swój 4-cyfrowy kod — licznik startuje. Po zmianie wpisuje kod ponownie, a godziny liczą się automatycznie w panelu. Zero przepłaconych godzin i spóźnień.",
+    "ru": "Сотрудник приходит на смену и вводит 4-значный PIN — отсчёт пошёл. В конце смены вводит код снова — часы автоматически попадают в дашборд. Никаких лишних часов и оплаты опозданий."
+  },
+  "Wpisz 4-cyfrowy kod pracownika": {
+    "en": "Enter 4-digit staff PIN",
+    "pl": "Wpisz 4-cyfrowy kod pracownika",
+    "ru": "Введите 4-значный PIN"
+  },
+  "Zmiana aktywna · 07h 42m": {
+    "en": "Shift active · 07h 42m",
+    "pl": "Zmiana aktywna · 07h 42m",
+    "ru": "Смена активна · 07ч 42м"
+  },
+  "Zapisano automatycznie na koncie": {
+    "en": "Synced automatically to payroll",
+    "pl": "Zapisano automatycznie na koncie",
+    "ru": "Автосинхронизация с расчётом"
+  },
+  "Czytelne karty zespołu (bez Excela)": {
+    "en": "Visual Staff Cards (No Spreadsheets)",
+    "pl": "Czytelne karty zespołu (bez Excela)",
+    "ru": "Карточки команды без Excel"
+  },
+  "Zamiast arkuszy kalkulacyjnych — przejrzyste karty ze stanowiskiem, stawką, przepracowanymi godzinami i łatwą edycją zmian.": {
+    "en": "Ditch clunky spreadsheets. Every team member's role, rate, cross-trained stations, and shifts live in clean, effortless visual cards.",
+    "pl": "Zamiast arkuszy kalkulacyjnych — przejrzyste karty ze stanowiskiem, stawką, przepracowanymi godzinami i łatwą edycją zmian.",
+    "ru": "Забудьте о таблицах Excel. Роль, ставка, станции и смены каждого сотрудника — в аккуратных интерактивных карточках."
+  },
+  "Sala + Bar · 38 h / tydz.": {
+    "en": "Floor + Bar · 38 h / wk",
+    "pl": "Sala + Bar · 38 h / tydz.",
+    "ru": "Зал + Бар · 38 ч / нед."
+  },
+  "Kuchnia · 40 h / tydz.": {
+    "en": "Kitchen · 40 h / wk",
+    "pl": "Kuchnia · 40 h / tydz.",
+    "ru": "Кухня · 40 ч / нед."
+  },
+  "Zobacz demo grafiku i płac": {
+    "en": "See Scheduling & Payroll Demo",
+    "pl": "Zobacz demo grafiku i płac",
+    "ru": "Открыть демо графика и зарплат"
+  },
+  "04 / ZARZĄDZANIE MAGAZYNEM I BOT AI": {
+    "en": "04 / AI INVENTORY MANAGEMENT",
+    "pl": "04 / ZARZĄDZANIE MAGAZYNEM I BOT AI",
+    "ru": "04 / СКЛАД И TELEGRAM AI-БОТ"
+  },
+  "Napisz na Telegramie. Agent AI zaktualizuje magazyn i wskaże każdą stratę.": {
+    "en": "Message Telegram. Our AI agent updates inventory and pinpoints every leak.",
+    "pl": "Napisz na Telegramie. Agent AI zaktualizuje magazyn i wskaże każdą stratę.",
+    "ru": "Напишите в Telegram. AI-агент обновит склад и покажет каждую потерю."
+  },
+  "Kucharz się pomylił lub coś się zepsuło? Wystarczy krótka wiadomość w bocie Telegram — np. „5 pomarańczy zepsutych” albo „zamówiłem 2 kg kapusty pekińskiej”. Agent AI sprawdzi produkt i zapisze stratę lub dostawę.": {
+    "en": "Cook made a mistake or an item spoiled? Just send a quick message in Telegram — like \"5 oranges spoiled\" or \"I ordered 2 kg Napa cabbage.\" The AI agent matches your inventory and logs waste or orders automatically.",
+    "pl": "Kucharz się pomylił lub coś się zepsuło? Wystarczy krótka wiadomość w bocie Telegram — np. „5 pomarańczy zepsutych” albo „zamówiłem 2 kg kapusty pekińskiej”. Agent AI sprawdzi produkt i zapisze stratę lub dostawę.",
+    "ru": "Повар ошибся или продукт испортился? Просто отправьте сообщение боту в Telegram — например, «испортились 5 апельсинов» или «заказал 2 кг пекинской капусты». AI-агент найдёт позицию и запишет списание или заказ."
+  },
+  "Bot AI · Telegram Magazyn": {
+    "en": "Telegram Inventory AI Bot",
+    "pl": "Bot AI · Telegram Magazyn",
+    "ru": "Telegram AI-бот склада"
+  },
+  "5 pomarańczy zepsutych": {
+    "en": "5 oranges spoiled",
+    "pl": "5 pomarańczy zepsutych",
+    "ru": "5 апельсинов испортились"
+  },
+  "Zapisano stratę: −5 szt. Pomarańcze. Stan zaktualizowany i dodany do raportu strat.": {
+    "en": "Logged waste: −5 pcs Oranges. Stock updated & added to monthly loss report.",
+    "pl": "Zapisano stratę: −5 szt. Pomarańcze. Stan zaktualizowany i dodany do raportu strat.",
+    "ru": "Записано списание: −5 шт. Апельсины. Остаток обновлён и добавлен в отчёт потерь."
+  },
+  "Zamówiłem 2 kg kapusty pekińskiej": {
+    "en": "I ordered 2 kg Napa cabbage",
+    "pl": "Zamówiłem 2 kg kapusty pekińskiej",
+    "ru": "Заказал 2 кг пекинской капусты"
+  },
+  "Zapisano dostawę: +2 kg Kapusta pekińska. Dodano do historii zakupów.": {
+    "en": "Logged order: +2 kg Napa Cabbage. Added to purchase history.",
+    "pl": "Zapisano dostawę: +2 kg Kapusta pekińska. Dodano do historii zakupów.",
+    "ru": "Записан заказ: +2 кг Пекинская капуста. Добавлено в историю закупок."
+  },
+  "Kontrola rozbieżności na koniec miesiąca": {
+    "en": "Month-End Variance & Shrinkage Control",
+    "pl": "Kontrola rozbieżności na koniec miesiąca",
+    "ru": "Сверка расхождений в конце месяца"
+  },
+  "Porównaj to, co według POS i Live Table Order zostało sprzedane, z tym, co fizycznie wyszło z magazynu. Wykryjesz dokładnie kradzieże, niezgłoszone straty lub zbyt duże porcje — w przejrzystych kartach zamiast Excela.": {
+    "en": "At month-end, compare what your POS and Live Table Order say you sold against what physical inventory says actually left the building. Pinpoint theft, unrecorded spoilage, or over-portioning — all in clean visual cards instead of spreadsheets.",
+    "pl": "Porównaj to, co według POS i Live Table Order zostało sprzedane, z tym, co fizycznie wyszło z magazynu. Wykryjesz dokładnie kradzieże, niezgłoszone straty lub zbyt duże porcje — w przejrzystych kartach zamiast Excela.",
+    "ru": "В конце месяца сравнивайте продажи по POS и Live Table Order с фактическим расходом со склада. Точно выявляйте кражи, неучтённую порчу или перерасход порций — в наглядных карточках вместо таблиц."
+  },
+  "Sprzedaż POS + Live (teoretycznie)": {
+    "en": "POS + Live Sales (Expected)",
+    "pl": "Sprzedaż POS + Live (teoretycznie)",
+    "ru": "Продажи POS + Live (расчёт)"
+  },
+  "Fizyczny rozchód z magazynu": {
+    "en": "Physical Inventory Used",
+    "pl": "Fizyczny rozchód z magazynu",
+    "ru": "Фактический расход склада"
+  },
+  "Wykryta rozbieżność: −1,4 kg (sprawdź porcjowanie / straty)": {
+    "en": "Variance detected: −1.4 kg (check over-portioning / unrecorded waste)",
+    "pl": "Wykryta rozbieżność: −1,4 kg (sprawdź porcjowanie / straty)",
+    "ru": "Выявлено расхождение: −1,4 кг (проверьте порции и списания)"
+  },
+  "Sprawdź demo magazynu": {
+    "en": "Explore Inventory Demo",
+    "pl": "Sprawdź demo magazynu",
+    "ru": "Открыть демо склада"
+  },
+  "05 / ZARZĄDZANIE KUCHNIĄ I MARŻĄ": {
+    "en": "05 / KITCHEN & RECIPE MANAGEMENT",
+    "pl": "05 / ZARZĄDZANIE KUCHNIĄ I MARŻĄ",
+    "ru": "05 / УПРАВЛЕНИЕ КУХНЕЙ И МАРЖОЙ"
+  },
+  "Koniec z chaosem w arkuszach receptur. Każde danie zna swoją marżę.": {
+    "en": "End recipe spreadsheet chaos. Every dish knows its exact margin.",
+    "pl": "Koniec z chaosem w arkuszach receptur. Każde danie zna swoją marżę.",
+    "ru": "Никакого хаоса в таблицах техкарт. Каждое блюдо знает свою точную маржу."
+  },
+  "Prowadzenie receptur, opisów i notatek w Excelu zamienia kuchnię w chaos, a każda zmiana ceny składnika rodzi błędy. W Restaurant Dom ustawiasz menu raz, łączysz każdą porcję z pozycjami z magazynu, a marża liczy się automatycznie. Sortuj menu według kategorii, bestsellerów lub najwyższej marży.": {
+    "en": "Managing kitchen recipes, descriptions, and ingredient notes in Excel turns your kitchen into chaos — and every menu tweak risks costly mistakes. In Restaurant Dom, set your menu once, link each portion recipe to your Inventory items, and watch every dish's margin calculate automatically. Sort by category, bestseller, or highest margin.",
+    "pl": "Prowadzenie receptur, opisów i notatek w Excelu zamienia kuchnię w chaos, a każda zmiana ceny składnika rodzi błędy. W Restaurant Dom ustawiasz menu raz, łączysz każdą porcję z pozycjami z magazynu, a marża liczy się automatycznie. Sortuj menu według kategorii, bestsellerów lub najwyższej marży.",
+    "ru": "Вести рецептуры, описания и заметки в Excel — это хаос, где любая правка занимает время и ведёт к ошибкам. В Restaurant Dom вы настраиваете меню один раз, связываете каждую порцию со складом, и маржа считается автоматически. Сортируйте меню по категориям, бестселлерам или самой высокой марже."
+  },
+  "Sortuj wg:": {
+    "en": "Sort by:",
+    "pl": "Sortuj wg:",
+    "ru": "Сортировка:"
+  },
+  "Najwyższa marża": {
+    "en": "Highest Margin",
+    "pl": "Najwyższa marża",
+    "ru": "Макс. маржа"
+  },
+  "Bestsellery": {
+    "en": "Bestsellers",
+    "pl": "Bestsellery",
+    "ru": "Бестселлеры"
+  },
+  "Połączone z magazynem · Auto-marża": {
+    "en": "Linked to Inventory · Auto-Margin",
+    "pl": "Połączone z magazynem · Auto-marża",
+    "ru": "Связано со складом · Авто-маржа"
+  },
+  "Marża": {
+    "en": "Margin",
+    "pl": "Marża",
+    "ru": "Маржа"
+  },
+  "$18.00": {
+    "en": "$18.00",
+    "pl": "$18.00",
+    "ru": "$18.00"
+  },
+  "$4.14": {
+    "en": "$4.14",
+    "pl": "$4.14",
+    "ru": "$4.14"
+  },
+  "77.0%": {
+    "en": "77.0%",
+    "pl": "77.0%",
+    "ru": "77.0%"
+  },
+  "Makaron ramen · 160 g (z magazynu)": {
+    "en": "Ramen noodles · 160 g (from inventory)",
+    "pl": "Makaron ramen · 160 g (z magazynu)",
+    "ru": "Лапша рамен · 160 г (со склада)"
+  },
+  "Pasta pistacjowa i bulion · 280 ml": {
+    "en": "Pistachio tare & broth · 280 ml",
+    "pl": "Pasta pistacjowa i bulion · 280 ml",
+    "ru": "Фисташковая паста и бульон · 280 мл"
+  },
+  "Dodatki i zioła · 65 g": {
+    "en": "Toppings & herbs · 65 g",
+    "pl": "Dodatki i zioła · 65 g",
+    "ru": "Топпинги и зелень · 65 г"
+  },
+  "Zmieniasz cenę w magazynie → marża każdej receptury aktualizuje się natychmiast": {
+    "en": "Update any inventory price → every linked dish margin recalculates instantly",
+    "pl": "Zmieniasz cenę w magazynie → marża każdej receptury aktualizuje się natychmiast",
+    "ru": "Обновите цену на складе → маржа каждого связанного блюда пересчитается мгновенно"
+  },
+  "Sprawdź demo kuchni i receptur": {
+    "en": "Explore Kitchen & Recipes Demo",
+    "pl": "Sprawdź demo kuchni i receptur",
+    "ru": "Открыть демо кухни и рецептур"
+  },
+  "JAK TO WSZYSTKO DZIAŁA RAZEM": {
+    "en": "HOW IT ALL CONNECTS",
+    "pl": "JAK TO WSZYSTKO DZIAŁA RAZEM",
+    "ru": "КАК ВСЁ РАБОТАЕТ ВМЕСТЕ"
+  },
+  "Od pierwszego tapnięcia przy stoliku": {
+    "en": "From the first table tap",
+    "pl": "Od pierwszego tapnięcia przy stoliku",
+    "ru": "От первого касания за столиком"
+  },
+  "do zysku na koniec miesiąca.": {
+    "en": "to your bottom line at month-end.",
+    "pl": "do zysku na koniec miesiąca.",
+    "ru": "до чистой прибыли в конце месяца."
+  },
+  "Połóż tagi NFC i połącz POS": {
+    "en": "Place NFC tags & connect POS",
+    "pl": "Połóż tagi NFC i połącz POS",
+    "ru": "Разместите NFC-метки и подключите POS"
+  },
+  "Umieść tag NFC na każdym stoliku lub wgraj eksporty z systemu POS. Menu, sala i panel startują w kilka minut.": {
+    "en": "Place one NFC tag on each table and connect your POS exports. Your digital menu, live floor plan, and analytics are ready in minutes.",
+    "pl": "Umieść tag NFC na każdym stoliku lub wgraj eksporty z systemu POS. Menu, sala i panel startują w kilka minut.",
+    "ru": "Положите NFC-метку на каждый столик и загрузите данные POS. Меню, карта зала и дашборд готовы за считанные минуты."
+  },
+  "Zbieraj zamówienia, kontakty i ruchy": {
+    "en": "Capture every order, guest & gram",
+    "pl": "Zbieraj zamówienia, kontakty i ruchy",
+    "ru": "Фиксируйте каждый заказ, контакт и грамм"
+  },
+  "Goście zamawiają i dołączają do listy SMS/WhatsApp, kucharze zgłaszają straty na Telegramie, a zespół odbija zmiany 4-cyfrowym PIN-em.": {
+    "en": "Guests order & join your SMS/WhatsApp list, kitchen staff log waste in Telegram, and employees clock in with their 4-digit PIN.",
+    "pl": "Goście zamawiają i dołączają do listy SMS/WhatsApp, kucharze zgłaszają straty na Telegramie, a zespół odbija zmiany 4-cyfrowym PIN-em.",
+    "ru": "Гости заказывают и оставляют контакты для SMS/WhatsApp, кухня отмечает списания в Telegram, а сотрудники отмечают смены по 4-значному PIN."
+  },
+  "Podejmuj decyzje oparte na liczbach": {
+    "en": "Run your restaurant on science",
+    "pl": "Podejmuj decyzje oparte na liczbach",
+    "ru": "Управляйте рестораном на основе цифр"
+  },
+  "Obniż koszt pracy z 34% do 28%, wykryj rozbieżności w magazynie, chroń marżę dań i zapełniaj ciche wieczory jednym kliknięciem.": {
+    "en": "Cut labor from 34% to 28%, catch inventory shrinkage, protect dish margins, and fill quiet nights with one click.",
+    "pl": "Obniż koszt pracy z 34% do 28%, wykryj rozbieżności w magazynie, chroń marżę dań i zapełniaj ciche wieczory jednym kliknięciem.",
+    "ru": "Снизьте ФОТ с 34% до 28%, находите расхождения склада, защищайте маржу блюд и заполняйте тихие вечера в один клик."
+  },
+  "Czy goście muszą pobierać aplikację, aby zamawiać przez NFC?": {
+    "en": "Do guests need to download an app to order at the table?",
+    "pl": "Czy goście muszą pobierać aplikację, aby zamawiać przez NFC?",
+    "ru": "Нужно ли гостям скачивать приложение для заказа по NFC?"
+  },
+  "Nie. Goście przykładają telefon do tagu NFC na stoliku i natychmiast widzą menu w przeglądarce — bez aplikacji i bez zakładania konta. Kilka osób przy tym samym stoliku może dodawać pozycje do wspólnego rachunku i zapłacić kartą, Apple Pay lub Google Pay.": {
+    "en": "No. Guests simply tap their phone on the table's NFC tag and the menu opens instantly in their browser — no app, no account. Multiple guests at the same table can add items to one shared bill and pay by card, Apple Pay, or Google Pay.",
+    "pl": "Nie. Goście przykładają telefon do tagu NFC na stoliku i natychmiast widzą menu w przeglądarce — bez aplikacji i bez zakładania konta. Kilka osób przy tym samym stoliku może dodawać pozycje do wspólnego rachunku i zapłacić kartą, Apple Pay lub Google Pay.",
+    "ru": "Нет. Гости просто прикладывают телефон к NFC-метке на столике, и меню мгновенно открывается в браузере — без приложения и регистрации. Несколько человек за одним столиком могут добавлять позиции в общий счёт и оплачивать картой, Apple Pay или Google Pay."
+  },
+  "Jak Restaurant Dom buduje moją listę SMS i WhatsApp?": {
+    "en": "How does Restaurant Dom build my SMS and WhatsApp list?",
+    "pl": "Jak Restaurant Dom buduje moją listę SMS i WhatsApp?",
+    "ru": "Как Restaurant Dom собирает базу для SMS и WhatsApp?"
+  },
+  "Na ekranie zamówienia przy stoliku pokazujesz zachętę — np. darmowy deser przy następnej wizycie lub 10% rabatu dziś. Goście wpisują numer telefonu i datę urodzin, a Ty w jednym miejscu wysyłasz kampanie w puste dni oraz automatyczne oferty urodzinowe.": {
+    "en": "Right on the table ordering screen, you show an incentive like a free dessert on the next visit or 10% off today's bill. Guests enter their phone number and birthday, letting you send 1-click promos on slow nights and automated birthday offers.",
+    "pl": "Na ekranie zamówienia przy stoliku pokazujesz zachętę — np. darmowy deser przy następnej wizycie lub 10% rabatu dziś. Goście wpisują numer telefonu i datę urodzin, a Ty w jednym miejscu wysyłasz kampanie w puste dni oraz automatyczne oferty urodzinowe.",
+    "ru": "Прямо на экране заказа за столиком показывается акция — например, бесплатный десерт в следующий визит или скидка 10% сегодня. Гости оставляют номер и дату рождения, а вы запускаете рассылки в пустые дни и автопоздравления."
+  },
+  "Czy mogę analizować dane ze swojego obecnego systemu POS?": {
+    "en": "Can it analyze data from my existing POS system?",
+    "pl": "Czy mogę analizować dane ze swojego obecnego systemu POS?",
+    "ru": "Можно ли анализировать данные из моей текущей POS-системы?"
+  },
+  "Tak. Restaurant Dom przechowuje wszystkie dane z Live Table Order oraz analizuje eksporty z Twojego systemu POS — pokazując godziny szczytu, bestsellery, analizę koszyka, wskaźnik dobierania, napiwki i wyniki zespołu, których sam POS nie dostarcza.": {
+    "en": "Yes. Restaurant Dom stores all Live Table Order data and analyzes exports from your existing POS — uncovering peak hours, bestsellers, basket analysis, attachment rates, tip rates, and staff performance that POS systems don't provide on their own.",
+    "pl": "Tak. Restaurant Dom przechowuje wszystkie dane z Live Table Order oraz analizuje eksporty z Twojego systemu POS — pokazując godziny szczytu, bestsellery, analizę koszyka, wskaźnik dobierania, napiwki i wyniki zespołu, których sam POS nie dostarcza.",
+    "ru": "Да. Restaurant Dom сохраняет все данные Live Table Order и анализирует выгрузки из вашей POS-системы — показывая пиковые часы, бестселлеры, анализ корзины, долю допродаж, чаевые и эффективность персонала."
+  },
+  "Jak działa grafik oparty na danych i 4-cyfrowy kalkulator godzin?": {
+    "en": "How do data-driven scheduling and the 4-digit PIN hours app work?",
+    "pl": "Jak działa grafik oparty na danych i 4-cyfrowy kalkulator godzin?",
+    "ru": "Как работают графики по данным и учёт часов по 4-значному PIN?"
+  },
+  "Na podstawie historycznego popytu system tworzy szablon zmian dopasowany do prawdziwych godzin szczytu, pomagając zejść z kosztu pracy z 34% do ok. 28%. Pracownicy rozpoczynają i kończą zmianę swoim 4-cyfrowym kodem PIN, a dokładne godziny trafiają prosto do panelu.": {
+    "en": "Using real historical demand, Restaurant Dom builds shift templates matched to actual rushes — helping restaurants lower labor from 34% toward 28%. Employees punch in and out with a 4-digit PIN so exact hours are logged automatically with no paid time for late arrivals.",
+    "pl": "Na podstawie historycznego popytu system tworzy szablon zmian dopasowany do prawdziwych godzin szczytu, pomagając zejść z kosztu pracy z 34% do ok. 28%. Pracownicy rozpoczynają i kończą zmianę swoim 4-cyfrowym kodem PIN, a dokładne godziny trafiają prosto do panelu.",
+    "ru": "На основе исторического спроса система формирует шаблон смен под реальные пики, помогая снизить ФОТ с 34% до 28%. Сотрудники отмечают начало и конец смены 4-значным PIN — точные часы автоматически попадают в дашборд."
+  },
+  "Jak bot AI w Telegramie pomaga w kontroli magazynu i marży?": {
+    "en": "How do the Telegram AI bot and kitchen margin links work together?",
+    "pl": "Jak bot AI w Telegramie pomaga w kontroli magazynu i marży?",
+    "ru": "Как Telegram AI-бот помогает контролировать склад и маржу?"
+  },
+  "Zespół wysyła krótką wiadomość w Telegramie o stracie lub zamówieniu, a agent AI aktualizuje stan magazynowy. Na koniec miesiąca porównujesz sprzedaż z fizycznym zużyciem, a każda receptura w kuchni automatycznie przelicza koszt porcji i marżę na podstawie cen z magazynu.": {
+    "en": "Staff send a quick Telegram message to log waste or deliveries, and the AI agent updates stock automatically. At month-end you compare POS + Live sales against physical usage to spot shrinkage, while every linked kitchen recipe recalculates portion cost and margin from live inventory prices.",
+    "pl": "Zespół wysyła krótką wiadomość w Telegramie o stracie lub zamówieniu, a agent AI aktualizuje stan magazynowy. Na koniec miesiąca porównujesz sprzedaż z fizycznym zużyciem, a każda receptura w kuchni automatycznie przelicza koszt porcji i marżę na podstawie cen z magazynu.",
+    "ru": "Команда отправляет короткое сообщение в Telegram о списании или заказе, и AI-агент обновляет остатки. В конце месяца вы сверяете продажи с фактическим расходом, а каждая рецептура на кухне автоматически пересчитывает себестоимость и маржу по складским ценам."
+  },
+  "Czy mogę przetestować Restaurant Dom przed wyborem planu?": {
+    "en": "Can I test Restaurant Dom before choosing a plan?",
+    "pl": "Czy mogę przetestować Restaurant Dom przed wyborem planu?",
+    "ru": "Можно ли протестировать Restaurant Dom перед подпиской?"
+  },
+  "Tak. Zarówno Live Table Order, jak i cały panel restauracji (analityka POS, personel, magazyn i kuchnia) możesz przetestować w bezpłatnym, interaktywnym demo bez logowania.": {
+    "en": "Yes. You can test both Live Table Order and the full restaurant workspace (CRM/POS analytics, staff, inventory, and kitchen) in our free interactive demo — no sign-up required.",
+    "pl": "Tak. Zarówno Live Table Order, jak i cały panel restauracji (analityka POS, personel, magazyn i kuchnia) możesz przetestować w bezpłatnym, interaktywnym demo bez logowania.",
+    "ru": "Да. Вы можете протестировать и Live Table Order, и всю рабочую панель (POS-аналитику, персонал, склад и кухню) в бесплатном интерактивном демо без регистрации."
+  },
+  "GOTOWY NA RESTAURACJĘ BEZ ZGADYWANIA?": {
+    "en": "READY TO RUN YOUR RESTAURANT ON DATA?",
+    "pl": "GOTOWY NA RESTAURACJĘ BEZ ZGADYWANIA?",
+    "ru": "ГОТОВЫ УПРАВЛЯТЬ РЕСТОРАНОМ ПО ЦИФРАМ?"
+  },
+  "Jeden system od stolika": {
+    "en": "One platform from the table",
+    "pl": "Jeden system od stolika",
+    "ru": "Единая система от столика"
+  },
+  "aż po zaplecze i kuchnię.": {
+    "en": "to the kitchen and back office.",
+    "pl": "aż po zaplecze i kuchnię.",
+    "ru": "до склада и кухни."
+  },
+  "Sprawdź interaktywne demo Live Order oraz pełny panel zarządzania. Gdy będziesz gotowy, uruchom Restaurant Dom w swoim lokalu.": {
+    "en": "Explore our interactive Live Table Demo and full management workspace with zero login. When you're ready, bring Restaurant Dom to every table.",
+    "pl": "Sprawdź interaktywne demo Live Order oraz pełny panel zarządzania. Gdy będziesz gotowy, uruchom Restaurant Dom w swoim lokalu.",
+    "ru": "Откройте интерактивное Live-демо и полную панель управления без регистрации. Когда будете готовы — подключите Restaurant Dom в вашем заведении."
+  },
+  "Kompleksowy system operacyjny dla restauracji, kawiarni i barów.": {
+    "en": "All-in-one operating system for modern restaurants, cafés and bars.",
+    "pl": "Kompleksowy system operacyjny dla restauracji, kawiarni i barów.",
+    "ru": "Комплексная операционная система для современных ресторанов, кафе и баров."
+  },
+  "Live Demo": {
+    "en": "Live Demo",
+    "pl": "Live Demo",
+    "ru": "Live Демо"
+  },
+  "Cennik": {
+    "en": "Pricing",
+    "pl": "Cennik",
+    "ru": "Тарифы"
+  }
+}

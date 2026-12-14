@@ -2,83 +2,114 @@ import Link from "@/i18n/navigation";
 import {
   ArrowRight,
   BarChart3,
-  ChefHat,
-  Package,
-  Users,
-  Check,
-  Upload,
-  Smartphone,
+  BellRing,
+  Bot,
+  Cake,
   CalendarDays,
+  Check,
+  ChefHat,
   ChevronDown,
+  Clock,
+  CreditCard,
+  Gamepad2,
+  Gift,
+  KeyRound,
+  Layers,
+  MessageSquareText,
+  Nfc,
+  Package,
+  Send,
+  ShieldAlert,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Wifi,
 } from "lucide-react";
 import LandingCharts from "./LandingCharts";
 
 import "./landing.css";
 
-const modules = [
+const pillarLinks = [
+  { id: "live-order", icon: Nfc, label: "01 Заказы NFC" },
+  { id: "marketing", icon: MessageSquareText, label: "02 SMS и WhatsApp" },
+  { id: "crm", icon: BarChart3, label: "03 CRM и POS" },
+  { id: "staff", icon: Users, label: "04 Персонал" },
+  { id: "inventory", icon: Package, label: "05 Склад и Кухня" },
+];
+
+const marketingStats = [
   {
-    id: "panel",
-    icon: BarChart3,
-    label: "01 / АНАЛИТИКА POS",
-    title: "Ваши результаты. Наконец понятно.",
-    text: "Загрузите CSV из POS и смотрите выручку, тенденции продаж и доступные данные о товарах. Переключайте месяцы вместо открытия новых таблиц.",
-    href: "/demo/panel",
-    cta: "Посмотреть панель продаж",
+    value: "15%",
+    title: "Только 15% ресторанов",
+    text: "Почти все ведут соцсети, но только 15% используют SMS и WhatsApp — минимум конкуренции и максимум внимания.",
   },
   {
-    id: "kitchen",
-    icon: ChefHat,
-    label: "02 / КУХНЯ",
-    title: "Хорошее блюдо должно приносить прибыль.",
-    text: "Свяжите рецептуры с ингредиентами на складе. Контролируйте себестоимость порции, цену продажи, НДС, маржу, аллергены и категории. При изменении цены ингредиента связанные затраты пересчитываются.",
-    href: "/demo/kitchen",
-    cta: "Посмотреть расходы кухни",
+    value: "85%",
+    title: "Предпочитают сообщения",
+    text: "85% клиентов предпочитают текстовые сообщения звонкам и письмам — лично, быстро и без навязчивости.",
   },
   {
-    id: "inventory",
-    icon: Package,
-    label: "03 / СКЛАД",
-    title: "Знайте, что покупаете. И что теряете.",
-    text: "От кофе и масла до чистящих средств. Добавляйте товары и цены за килограмм, литр, штуку или упаковку. Записывайте поставки, расход, списания и заметки о закупках. Сравнивайте месяцы.",
-    href: "/demo/inventory",
-    cta: "Посмотреть склад",
+    value: "64%",
+    title: "Рекомендуют такие бренды",
+    text: "64% потребителей считают, что компании, пишущие в мессенджеры, ценят их время, и готовы их рекомендовать.",
   },
   {
-    id: "staff",
-    icon: Users,
-    label: "04 / ПЕРСОНАЛ",
-    title: "Команда и график, которые сходятся.",
-    text: "Данные сотрудников, должности, почасовые или месячные ставки и план смен. Дни, часы и плановые расходы на персонал в одном месте. Планируйте до трёх месяцев вперёд.",
-    href: "/demo/staff",
-    cta: "Посмотреть график и зарплаты",
+    value: "+125%",
+    title: "Рост прибыли (Гарвард)",
+    text: "Исследования Гарварда показывают: рост повторных визитов всего на 5% способен увеличить прибыль до 125%.",
+  },
+  {
+    value: "25×",
+    title: "$25 на каждый $1",
+    text: "Одно сообщение стоит копейки, а средняя отдача в общепите достигает 25× — быстрее и результативнее соцсетей.",
   },
 ];
+
+const crmMetrics = [
+  { label: "Ср. время за столиком", value: "54 мин" },
+  { label: "Ср. время готовки", value: "11 мин" },
+  { label: "Ср. время чека", value: "14 мин" },
+  { label: "Пиковые часы и дни", value: "Сб · 19:00–21:30" },
+  { label: "Доля допродаж", value: "68%" },
+  { label: "Уровень чаевых", value: "13,8%" },
+];
+
+const crmChecklist = [
+  "Валовая выручка и собранный налог",
+  "Бестселлеры по выручке и количеству",
+  "Анализ корзины и поведения гостей",
+  "Результаты сотрудников и чаевые",
+];
+
 export const landingFaqs = [
   {
-    q: "Для кого Restaurant Dom?",
-    a: "Для владельцев и управляющих ресторанов, кафе и баров. Управляйте продажами, кухней, складом и персоналом в браузере на английском, польском или русском.",
+    q: "Нужно ли гостям скачивать приложение для заказа по NFC?",
+    a: "Нет. Гости просто прикладывают телефон к NFC-метке на столике, и меню мгновенно открывается в браузере — без приложения и регистрации. Несколько человек за одним столиком могут добавлять позиции в общий счёт и оплачивать картой, Apple Pay или Google Pay.",
   },
   {
-    q: "Как работает анализ данных POS?",
-    a: "Экспортируйте данные POS в CSV и загрузите файлы для выбранного месяца. Система распознаёт столбцы и рассчитывает результаты по загруженным строкам. Отчёт зависит от содержимого: сводка чеков позволяет анализировать выручку, а для деталей по товарам нужны позиции продаж.",
+    q: "Как Restaurant Dom собирает базу для SMS и WhatsApp?",
+    a: "Прямо на экране заказа за столиком показывается акция — например, бесплатный десерт в следующий визит или скидка 10% сегодня. Гости оставляют номер и дату рождения, а вы запускаете рассылки в пустые дни и автопоздравления.",
   },
   {
-    q: "Нужна ли готовая таблица рецептур?",
-    a: "Нет. Товары склада и блюда можно добавлять вручную. На кухне можно загрузить документы, включая CSV, и проверить черновик перед сохранением. Недостающие цены, оценённые по рыночным источникам, помечены и доступны для исправления.",
+    q: "Можно ли анализировать данные из моей текущей POS-системы?",
+    a: "Да. Restaurant Dom сохраняет все данные Live Table Order и анализирует выгрузки из вашей POS-системы — показывая пиковые часы, бестселлеры, анализ корзины, долю допродаж, чаевые и эффективность персонала.",
   },
   {
-    q: "Меняет ли цена ингредиента себестоимость блюда?",
-    a: "Да. Рецептуры используют цены товаров на складе. Обновление цены пересчитывает себестоимость порции, прибыль и маржу связанных блюд. Предыдущие закупки сохраняют историческую цену.",
+    q: "Как работают графики по данным и учёт часов по 4-значному PIN?",
+    a: "На основе исторического спроса система формирует шаблон смен под реальные пики, помогая снизить ФОТ с 34% до 28%. Сотрудники отмечают начало и конец смены 4-значным PIN — точные часы автоматически попадают в дашборд.",
   },
   {
-    q: "Можно пользоваться на телефоне и компьютере?",
-    a: "Да. Войдите в аккаунт через браузер, чтобы открыть сохранённые данные на телефоне, планшете или компьютере. Переносить файлы графика между устройствами не нужно.",
+    q: "Как Telegram AI-бот помогает контролировать склад и маржу?",
+    a: "Команда отправляет короткое сообщение в Telegram о списании или заказе, и AI-агент обновляет остатки. В конце месяца вы сверяете продажи с фактическим расходом, а каждая рецептура на кухне автоматически пересчитывает себестоимость и маржу по складским ценам.",
   },
   {
-    q: "Можно попробовать до подписки?",
-    a: "Да. Интерактивное демо работает без входа и содержит примеры данных. Изучите каждый из четырёх модулей, прежде чем выбрать тариф.",
+    q: "Можно ли протестировать Restaurant Dom перед подпиской?",
+    a: "Да. Вы можете протестировать и Live Table Order, и всю рабочую панель (POS-аналитику, персонал, склад и кухню) в бесплатном интерактивном демо без регистрации.",
   },
 ];
+
 function Actions({ light = false }: { light?: boolean }) {
   return (
     <div className="landing-actions">
@@ -103,354 +134,675 @@ function Actions({ light = false }: { light?: boolean }) {
 
 export default function B2BLandingClient() {
   return (
-    <div className="saas-landing">
+    <div className="saas-landing rd-landing">
       <main>
+        {/* ── 01. HERO ── */}
         <section
-          className="landing-hero landing-wrap"
+          className="rd-hero landing-wrap"
           aria-labelledby="landing-h1"
         >
-          <div className="landing-hero-copy">
+          <div className="rd-hero-copy">
             <span className="landing-eyebrow">
-              <span className="landing-dot" /> {" ДЛЯ РЕСТОРАНОВ, КАФЕ И БАРОВ "}</span>
-            <h1 id="landing-h1">{"Restaurant Dom"}</h1>
-            <h2>
-              {" Меньше таблиц. "}<br />
-              {" Больше "}<span>{"контроля."}</span>
-            </h2>
-            <p>
-              {" В вашем заведении много процессов. Объедините продажи, себестоимость блюд, склад и команду и верните время для управления бизнесом. "}</p>
+              <span className="landing-dot" /> {" ОПЕРАЦИОННАЯ СИСТЕМА ДЛЯ СОВРЕМЕННЫХ РЕСТОРАНОВ "}</span>
+            <h1 id="landing-h1" className="rd-brand-mark">
+              Restaurant Dom
+            </h1>
+            <h2 className="rd-hero-title">
+              {" Одна NFC-метка на столике. "}<br />
+              <span>{"Полный контроль"}</span> {" над всем рестораном. "}</h2>
+            <p className="rd-hero-lead">
+              {" Заказы за столиком по NFC, SMS и WhatsApp маркетинг, глубокая CRM и POS аналитика, графики персонала на основе данных, AI-бот учёта склада в Telegram и рецептуры со связанной маржой — всё в одной системе. "}</p>
             <Actions />
             <div className="landing-hero-notes">
               <span>
-                <Check size={15} /> {" Демо без входа "}</span>
+                <Check size={15} /> {" Без приложений для гостей "}</span>
               <span>
-                <Check size={15} /> {" На английском, польском и русском "}</span>
+                <Check size={15} /> {" Работает с вашей POS "}</span>
               <span>
-                <Check size={15} /> {" На любом устройстве "}</span>
+                <Check size={15} /> {" Интерактивное демо без входа "}</span>
             </div>
           </div>
-          <div className="landing-hero-visual">
-            <LandingCharts />
-            <div className="landing-insight">
-              <span className="landing-insight-icon">
-                <ChefHat size={21} />
+
+          <div className="rd-hero-stage">
+            <div className="rd-hero-nfc-pill">
+              <span className="rd-nfc-pulse">
+                <Nfc size={16} />
               </span>
               <div>
-                <strong>{"Изменилась цена ингредиента?"}</strong>
-                <span>{"Узнайте, как это влияет на маржу блюда."}</span>
+                <strong>{"Столик 5 · NFC-метка активна"}</strong>
+                <span>{"2 телефона · Общий счёт"}</span>
               </div>
-              <ArrowRight size={19} />
+            </div>
+
+            <div className="rd-hero-chart-frame">
+              <LandingCharts />
+            </div>
+
+            <div className="rd-hero-float-row">
+              <div className="rd-float-card rd-float-green">
+                <span className="rd-float-icon">
+                  <TrendingUp size={18} />
+                </span>
+                <div>
+                  <small>{"Расходы на ФОТ"}</small>
+                  <strong>{"34% → 28%"}</strong>
+                  <span>{"Экономия $6 с каждых $100"}</span>
+                </div>
+              </div>
+              <div className="rd-float-card rd-float-amber">
+                <span className="rd-float-icon">
+                  <MessageSquareText size={18} />
+                </span>
+                <div>
+                  <small>{"ROI SMS / WhatsApp"}</small>
+                  <strong>{"25× ROI"}</strong>
+                  <span>{"$25 возврата с каждого $1"}</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
-        <div className="landing-strip">
+
+        {/* ── PILLAR JUMP STRIP ── */}
+        <div className="landing-strip rd-strip">
           <div className="landing-wrap">
-            <span>{"Одно заведение. Полная картина."}</span>
-            {modules.map((m) => (
-              <Link key={m.id} href={"#" + m.id}>
-                <m.icon size={18} />
-                {m.id === "panel"
-                  ? "Продажи"
-                  : m.id === "kitchen"
-                    ? "Кухня"
-                    : m.id === "inventory"
-                      ? "Склад"
-                      : "Персонал"}
-              </Link>
-            ))}
+            <span>{"Пять модулей Restaurant Dom:"}</span>
+            <div className="rd-strip-links">
+              {pillarLinks.map((item) => (
+                <Link key={item.id} href={"#" + item.id}>
+                  <item.icon size={16} />
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-        <section
-          className="landing-section landing-wrap"
-          aria-labelledby="pain-title"
-        >
-          <div className="landing-section-heading">
-            <span className="landing-eyebrow">{"ЗНАКОМО?"}</span>
-            <h2 id="pain-title">
-              {" Полный зал не всегда "}<br />
-              {" означает полную кассу. "}</h2>
-            <p>
-              {" Цены поставщиков растут. Изменения графика не заканчиваются. А реальная себестоимость блюда теряется в таблицах. "}</p>
-          </div>
-          <div className="landing-pains">
-            {[
-              [
-                "01",
-                "Маржа исчезает незаметно.",
-                "Новая закупочная цена, прежняя цена в меню. Трудно заметить, когда блюдо перестаёт окупаться.",
-                "Считайте себестоимость рецептур по складским ценам.",
-              ],
-              [
-                "02",
-                "Для списаний недостаточно заметок.",
-                "Закупки, расход и выброшенные продукты. Без общей истории трудно понять, куда уходят деньги.",
-                "Записывайте движения и сравнивайте расходы по месяцам.",
-              ],
-              [
-                "03",
-                "График хранится в разных местах.",
-                "Листок в подсобке, сообщение в телефоне, отдельный файл со ставками. Каждое изменение требует новых расчётов.",
-                "Объедините смены, часы и плановые зарплаты.",
-              ],
-            ].map(([number, title, pain, answer]) => (
-              <article className="landing-pain" key={number}>
-                <span className="landing-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{pain}</p>
-                <div>
-                  <Check size={18} />
-                  <span>{answer}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+
+        {/* ── FEATURE 1A: LIVE TABLE ORDER (NFC) ── */}
         <section
           id="features"
-          className="landing-section landing-product-section"
-          aria-labelledby="features-title"
+          className="rd-section rd-section-surface"
+          aria-labelledby="live-order-title"
+        >
+          <div id="live-order" className="landing-wrap rd-split-feature">
+            <div className="rd-feature-copy">
+              <span className="landing-eyebrow">
+                <Nfc size={16} /> {" 01A / LIVE TABLE ORDER · NFC-МЕТКА "}</span>
+              <h2 id="live-order-title">
+                {" Официант не может быть у каждого столика одновременно. Эта маленькая NFC-метка — может. "}</h2>
+              <p className="rd-feature-lead">
+                {" Двое гостей садятся за столик 5 и прикладывают телефон к миниатюрной NFC-метке. Без приложения, без регистрации. Они делают заказ со столика — одно нажатие персонала, и кухня уже готовит. "}</p>
+
+              <div className="rd-timeline">
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <Smartphone size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Приложите телефон и закажите"}</h3>
+                    <p>
+                      {" Без приложений и аккаунтов. Меню открывается одним касанием NFC, а одно нажатие официанта отправляет заказ на кухню. "}</p>
+                  </div>
+                </div>
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <Users size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Один столик, общий счёт"}</h3>
+                    <p>
+                      {" Ещё один напиток? Второй гость добавляет его со своего телефона — тот же столик, тот же общий счёт. "}</p>
+                  </div>
+                </div>
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <Gamepad2 size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Wi-Fi, игры и вызов официанта"}</h3>
+                    <p>
+                      {" Пока ждут блюда, гости получают пароль от Wi-Fi и играют в одиночку, за своим столиком или против всего зала. Что-то нужно? Вызов официанта с телефона — персонал сразу видит номер столика. "}</p>
+                  </div>
+                </div>
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <CreditCard size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Оплата прямо за столиком"}</h3>
+                    <p>
+                      {" Закончив ужин, гости запрашивают счёт и оплачивают картой, Apple Pay или Google Pay. Одна метка на каждом столике — и команда видит весь зал на одном экране. "}</p>
+                  </div>
+                </div>
+              </div>
+
+              <Link href="/demo-live" className="landing-text-link rd-cta-link">
+                {" Открыть интерактивное демо Live Order "}<ArrowRight size={18} />
+              </Link>
+            </div>
+
+            <div className="rd-nfc-showcase">
+              <div className="rd-phone-mockup">
+                <div className="rd-phone-notch" />
+                <div className="rd-phone-head">
+                  <span className="rd-badge-live">
+                    <Nfc size={13} /> {" Столик 5 "}</span>
+                  <small>{"Подключено по NFC · Без приложения"}</small>
+                </div>
+
+                <div className="rd-phone-card">
+                  <div className="rd-phone-card-top">
+                    <strong>{"Общий заказ столика"}</strong>
+                    <span className="rd-status-cooking">{"Кухня готовит"}</span>
+                  </div>
+                  <div className="rd-order-line">
+                    <span>{"Телефон 1 · Фисташковый рамен"}</span>
+                    <strong>$18</strong>
+                  </div>
+                  <div className="rd-order-line">
+                    <span>{"Телефон 1 · Гёдза со свининой"}</span>
+                    <strong>$11</strong>
+                  </div>
+                  <div className="rd-order-line rd-order-line-new">
+                    <div>
+                      <span>{"Телефон 2 · +1 Martini Fiero Spritz"}</span>
+                      <small>{"Добавлено со 2-го телефона"}</small>
+                    </div>
+                    <strong>$12</strong>
+                  </div>
+                </div>
+
+                <div className="rd-phone-perks">
+                  <div className="rd-perk-chip">
+                    <Wifi size={14} /> {" Wi-Fi: DomGuest24 "}</div>
+                  <div className="rd-perk-chip rd-perk-gold">
+                    <Gamepad2 size={14} /> {" Игры · #2 в зале "}</div>
+                  <div className="rd-perk-chip rd-perk-alert">
+                    <BellRing size={14} /> {" Позвать официанта "}</div>
+                </div>
+
+                <div className="rd-phone-pay">
+                  <span>{"Оплатить за столиком"}</span>
+                  <div className="rd-pay-badges">
+                    <span>{"Карта"}</span>
+                    <span>Apple Pay</span>
+                    <span>Google Pay</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rd-floor-card">
+                <div className="rd-floor-head">
+                  <strong>{"Зал в реальном времени"}</strong>
+                  <span>{"Весь зал на одном экране"}</span>
+                </div>
+                <div className="rd-floor-grid">
+                  <div className="rd-table-tile rd-tile-active">
+                    <span className="rd-tile-dot" />
+                    <strong>{"Ст. 1 · Заказ"}</strong>
+                  </div>
+                  <div className="rd-table-tile rd-tile-bill">
+                    <span className="rd-tile-dot" />
+                    <strong>{"Ст. 3 · Счёт"}</strong>
+                  </div>
+                  <div className="rd-table-tile rd-tile-call">
+                    <span className="rd-tile-dot" />
+                    <strong>{"Ст. 5 · Вызов"}</strong>
+                  </div>
+                  <div className="rd-table-tile rd-tile-open">
+                    <span className="rd-tile-dot" />
+                    <strong>{"Ст. 7 · Свободен"}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE 1B: SMS / WHATSAPP MARKETING ── */}
+        <section
+          id="marketing"
+          className="rd-section rd-section-dark"
+          aria-labelledby="marketing-title"
         >
           <div className="landing-wrap">
-            <div className="landing-section-heading">
-              <span className="landing-eyebrow">
-                {" ЧЕТЫРЕ МОДУЛЯ. ОДИН АККАУНТ. "}</span>
-              <h2 id="features-title">
-                {" От первого чека "}<br />
-                {" до последней смены. "}</h2>
-              <p>
-                {" Откройте модуль и посмотрите, как может выглядеть ежедневная работа с данными вашего заведения. "}</p>
+            <div className="rd-marketing-top">
+              <div className="rd-marketing-copy">
+                <span className="landing-eyebrow rd-eyebrow-light">
+                  <MessageSquareText size={16} /> {" 01B / SMS И WHATSAPP МАРКЕТИНГ "}</span>
+                <h2 id="marketing-title">
+                  {" Превратите каждое касание столика в базу контактов, которая заполняет пустые вечера. "}</h2>
+                <p>
+                  {" На том же экране заказа покажите акцию — например, «Бесплатный десерт в следующий визит» или «Скидка 10% на сегодняшний счёт» — чтобы гости оставляли номер телефона и день рождения. Собирайте сотни контактов, и когда зал пустует, отправляйте рассылку в один клик или автопоздравления с предложением отметить день рождения у вас. "}</p>
+              </div>
+
+              <div className="rd-marketing-flow">
+                <div className="rd-optin-card">
+                  <div className="rd-optin-head">
+                    <Gift size={18} />
+                    <span>{"Экран гостя · Столик 5"}</span>
+                  </div>
+                  <h3>{"Бесплатный десерт в следующий визит"}</h3>
+                  <p>
+                    {" Или скидка 10% на сегодняшний счёт — введите телефон и дату рождения. "}</p>
+                  <div className="rd-fake-inputs">
+                    <div>
+                      <small>{"Номер телефона"}</small>
+                      <span>+1 (555) 234-8910</span>
+                    </div>
+                    <div>
+                      <small>{"День рождения"}</small>
+                      <span>14 Oct</span>
+                    </div>
+                  </div>
+                  <span className="rd-optin-btn">{"Получить подарок"}</span>
+                </div>
+
+                <div className="rd-campaign-card">
+                  <div className="rd-campaign-head">
+                    <span>
+                      <Send size={15} /> {" Рассылка в 1 клик "}</span>
+                    <span className="rd-campaign-pill">{"482 контакта в базе"}</span>
+                  </div>
+                  <div className="rd-sms-bubble">
+                    <strong>{"Тихий вторник? Рассылка по всей базе"}</strong>
+                    <p>
+                      {" «Привет, Алекс! Только сегодня вечером 2 коктейля по цене 1. Ждём вас до 20:00!» "}</p>
+                  </div>
+                  <div className="rd-sms-bubble rd-sms-birthday">
+                    <strong>
+                      <Cake size={14} /> {" Автопоздравление "}</strong>
+                    <p>
+                      {" «С днём рождения! Отметьте праздник у нас — десерт для всего столика за наш счёт.» "}</p>
+                  </div>
+                  <div className="rd-campaign-foot">
+                    <Check size={14} /> {" Отслеживайте открытия и клики в реальном времени "}</div>
+                </div>
+              </div>
             </div>
-            <div className="landing-modules">
-              {modules.map((m) => (
-                <article
-                  key={m.id}
-                  id={m.id}
-                  className={"landing-module landing-module-" + m.id}
-                >
-                  <div className="landing-module-copy">
-                    <span className="landing-eyebrow">
-                      <m.icon size={18} />
-                      {m.label}
-                    </span>
-                    <h3>{m.title}</h3>
-                    <p>{m.text}</p>
-                    <Link href={m.href} className="landing-text-link">
-                      {m.cta}
-                      <ArrowRight size={18} />
-                    </Link>
-                  </div>
-                  <div
-                    className="landing-module-preview"
-                    aria-label="Пример данных модуля"
-                  >
-                    {m.id === "panel" ? (
-                      <LandingCharts compact />
-                    ) : m.id === "kitchen" ? (
-                      <>
-                        <div className="landing-preview-top">
-                          <span>{"Рецептура · пример"}</span>
-                          <ChefHat size={19} />
-                        </div>
-                        <h4>{"Томатный крем-суп"}</h4>
-                        <span className="landing-pill">
-                          {" Супы · НДС 8% · аллерген: молоко "}</span>
-                        <div className="landing-recipe-numbers">
-                          <div>
-                            <small>{"Цена с НДС"}</small>
-                            <strong>{"24,00 PLN"}</strong>
-                          </div>
-                          <div>
-                            <small>{"Себестоимость порции"}</small>
-                            <strong>{"6,40 PLN"}</strong>
-                          </div>
-                          <div>
-                            <small>{"Валовая маржа"}</small>
-                            <strong>73,3%</strong>
-                          </div>
-                        </div>
-                        <div className="landing-cost-track">
-                          <span />
-                        </div>
-                        <p className="landing-caption">
-                          {" Себестоимость порции / цена продажи с НДС "}</p>
-                        <div className="landing-mini-row">
-                          <span>{"Помидоры · 250 г"}</span>
-                          <strong>{"3,00 PLN"}</strong>
-                        </div>
-                        <div className="landing-mini-row">
-                          <span>{"Другие ингредиенты"}</span>
-                          <strong>{"3,40 PLN"}</strong>
-                        </div>
-                      </>
-                    ) : m.id === "inventory" ? (
-                      <>
-                        <div className="landing-preview-top">
-                          <span>{"Склад · пример"}</span>
-                          <Package size={19} />
-                        </div>
-                        <h4>{"Каждая единица имеет значение."}</h4>
-                        {[
-                          [
-                            "Рапсовое масло",
-                            "12,00 PLN / 0,9 л",
-                            "13,33 PLN / л",
-                          ],
-                          ["Соль", "20,00 PLN / 900 г", "22,22 PLN / кг"],
-                          [
-                            "Туалетная бумага",
-                            "30,00 PLN / 12 шт.",
-                            "2,50 PLN / шт.",
-                          ],
-                        ].map(([name, pack, unit]) => (
-                          <div className="landing-stock-row" key={name}>
-                            <span className="landing-stock-icon">
-                              <Package size={19} />
-                            </span>
-                            <div>
-                              <strong>{name}</strong>
-                              <small>{pack}</small>
-                            </div>
-                            <span>{unit}</span>
-                          </div>
-                        ))}
-                        <div className="landing-note">
-                          <Check size={16} /> {" Поставка записана в истории закупок "}</div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="landing-preview-top">
-                          <span>{"График · пример"}</span>
-                          <CalendarDays size={19} />
-                        </div>
-                        <h4>{"Ваша неделя. Без догадок."}</h4>
-                        <div
-                          className="landing-week"
-                          aria-label="Пример графика Анны"
-                        >
-                          <span>
-                            {" Анна "}<br />
-                            <small>{"Кухня"}</small>
-                          </span>
-                          {["ПН", "ВТ", "СР", "ЧТ", "ПТ"].map((day, i) => (
-                            <div key={day}>
-                              <small>{day}</small>
-                              <span className={i === 2 ? "off" : ""}>
-                                {i === 2 ? "Выходной" : "9–17"}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="landing-recipe-numbers">
-                          <div>
-                            <small>{"Часы за вычетом перерывов"}</small>
-                            <strong>{"30 ч"}</strong>
-                          </div>
-                          <div>
-                            <small>{"Ставка до вычетов"}</small>
-                            <strong>{"30 PLN / ч"}</strong>
-                          </div>
-                        </div>
-                        <div className="landing-pay-total">
-                          <span>{"Плановая зарплата"}</span>
-                          <strong>{"900,00 PLN"}</strong>
-                        </div>
-                        <p className="landing-caption">
-                          {" 4 смены по 8 ч, по 30 мин перерыва. Пример данных. "}</p>
-                      </>
-                    )}
-                  </div>
+
+            <div className="rd-stats-header">
+              <h3>
+                {" Почему SMS и WhatsApp превосходят соцсети для ресторанов "}</h3>
+            </div>
+            <div className="rd-stats-grid">
+              {marketingStats.map((stat) => (
+                <article className="rd-stat-card" key={stat.value}>
+                  <strong>{stat.value}</strong>
+                  <h4>{stat.title}</h4>
+                  <p>{stat.text}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
+
+        {/* ── FEATURE 2: RESTAURANT CRM / DASHBOARD ── */}
+        <section
+          id="crm"
+          className="rd-section landing-wrap"
+          aria-labelledby="crm-title"
+        >
+          <div className="rd-split-feature rd-split-crm">
+            <div className="rd-feature-copy">
+              <span className="landing-eyebrow">
+                <BarChart3 size={16} /> {" 02 / CRM РЕСТОРАНА И POS-ДАШБОРД "}</span>
+              <h2 id="crm-title">
+                {" Все данные зала и POS. Аналитика, которую ваша POS-система сама не покажет. "}</h2>
+              <p className="rd-feature-lead">
+                {" Каждая транзакция из Live Table Order сохраняется автоматически, а данные вашей POS-системы превращаются в глубокую аналитику для обучения команды, инженерии меню, ценообразования и планирования смен. "}</p>
+
+              <ul className="rd-checklist">
+                {crmChecklist.map((item) => (
+                  <li key={item}>
+                    <Check size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link href="/demo/panel" className="landing-text-link rd-cta-link">
+                {" Открыть демо CRM и POS "}<ArrowRight size={18} />
+              </Link>
+            </div>
+
+            <div className="rd-crm-board">
+              <div className="rd-crm-chart-wrap">
+                <LandingCharts compact />
+              </div>
+              <div className="rd-kpi-grid">
+                {crmMetrics.map((m) => (
+                  <div className="rd-kpi-tile" key={m.label}>
+                    <small>{m.label}</small>
+                    <strong>{m.value}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE 3: STAFF MANAGEMENT ── */}
+        <section
+          id="staff"
+          className="rd-section rd-section-tinted"
+          aria-labelledby="staff-title"
+        >
+          <div className="landing-wrap">
+            <div className="rd-section-intro">
+              <span className="landing-eyebrow">
+                <Users size={16} /> {" 03 / УПРАВЛЕНИЕ ПЕРСОНАЛОМ "}</span>
+              <h2 id="staff-title">{"Гастрономия — это наука, а не угадайка."}</h2>
+              <p>
+                {" Из каждых $100, потраченных гостем, $34 уходит на почасовую оплату труда. Вместо копирования одного графика каждую неделю Restaurant Dom подстраивает каждый час смены под реальный спрос из POS — снижая ФОТ с 34% до 28% и экономя $6 с каждых $100. "}</p>
+            </div>
+
+            <div className="rd-staff-bento">
+              {/* Data-Driven Scheduling */}
+              <article className="rd-bento-card rd-bento-wide">
+                <div className="rd-bento-head">
+                  <CalendarDays size={20} />
+                  <h3>{"График на основе данных"}</h3>
+                </div>
+                <p>
+                  {" Хватит выводить всех 8 официантов и 3 поваров с 12:00 до 00:00 в субботу. Система строит шаблон по реальным пикам спроса и кросс-тренингу — назначайте сотрудников вручную или автоматически. "}</p>
+
+                <div className="rd-schedule-compare">
+                  <div className="rd-sched-row rd-sched-old">
+                    <div className="rd-sched-meta">
+                      <strong>{"По-старому (наугад)"}</strong>
+                      <span className="rd-tag-bad">{"34% ФОТ"}</span>
+                    </div>
+                    <small>{"Сб: все 8 официантов + 3 повара · 12:00–00:00"}</small>
+                    <div className="rd-bar-track">
+                      <span className="rd-bar-fill-bad" />
+                    </div>
+                  </div>
+
+                  <div className="rd-sched-row rd-sched-new">
+                    <div className="rd-sched-meta">
+                      <strong>{"Restaurant Dom (по спросу)"}</strong>
+                      <span className="rd-tag-good">
+                        {" 28% · Экономия $6 / $100 "}</span>
+                    </div>
+                    <small>
+                      {" Волны смен: 12:00–16:00, 17:00–23:00 · Кросс-тренинг "}</small>
+                    <div className="rd-bar-waves">
+                      <span style={{ height: "42%" }} />
+                      <span style={{ height: "68%" }} />
+                      <span style={{ height: "55%" }} />
+                      <span style={{ height: "92%" }} />
+                      <span style={{ height: "100%" }} />
+                      <span style={{ height: "78%" }} />
+                      <span style={{ height: "46%" }} />
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              {/* 4-Digit PIN Hours Calculator */}
+              <article className="rd-bento-card">
+                <div className="rd-bento-head">
+                  <KeyRound size={20} />
+                  <h3>{"Учёт часов по 4-значному PIN"}</h3>
+                </div>
+                <p>
+                  {" Сотрудник приходит на смену и вводит 4-значный PIN — отсчёт пошёл. В конце смены вводит код снова — часы автоматически попадают в дашборд. Никаких лишних часов и оплаты опозданий. "}</p>
+
+                <div className="rd-pin-widget">
+                  <small>{"Введите 4-значный PIN"}</small>
+                  <div className="rd-pin-dots" aria-hidden="true">
+                    <span>4</span>
+                    <span>8</span>
+                    <span>2</span>
+                    <span>9</span>
+                  </div>
+                  <div className="rd-pin-status">
+                    <Clock size={14} /> {" Смена активна · 07ч 42м "}</div>
+                  <span className="rd-pin-sync">
+                    <Check size={13} /> {" Автосинхронизация с расчётом "}</span>
+                </div>
+              </article>
+
+              {/* Visual Staff Cards */}
+              <article className="rd-bento-card">
+                <div className="rd-bento-head">
+                  <Layers size={20} />
+                  <h3>{"Карточки команды без Excel"}</h3>
+                </div>
+                <p>
+                  {" Забудьте о таблицах Excel. Роль, ставка, станции и смены каждого сотрудника — в аккуратных интерактивных карточках. "}</p>
+
+                <div className="rd-staff-cards">
+                  <div className="rd-staff-mini">
+                    <span className="rd-avatar">
+                      <Users size={16} />
+                    </span>
+                    <div>
+                      <strong>{"Александра Морозова"}</strong>
+                      <small>{"Зал + Бар · 38 ч / нед."}</small>
+                    </div>
+                    <span className="rd-rate-pill">$18 / h</span>
+                  </div>
+                  <div className="rd-staff-mini">
+                    <span className="rd-avatar rd-avatar-alt">
+                      <ChefHat size={16} />
+                    </span>
+                    <div>
+                      <strong>{"Пётр Соколов"}</strong>
+                      <small>{"Кухня · 40 ч / нед."}</small>
+                    </div>
+                    <span className="rd-rate-pill">$22 / h</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div className="rd-section-footer-cta">
+              <Link href="/demo/staff" className="landing-text-link rd-cta-link">
+                {" Открыть демо графика и зарплат "}<ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE 4 & 5: INVENTORY (TELEGRAM AI) & KITCHEN (RECIPES & MARGINS) ── */}
+        <section
+          id="inventory"
+          className="rd-section landing-wrap"
+          aria-labelledby="inventory-title"
+        >
+          <div className="rd-ops-grid">
+            {/* Inventory & Telegram Bot */}
+            <article className="rd-ops-panel">
+              <span className="landing-eyebrow">
+                <Bot size={16} /> {" 04 / СКЛАД И TELEGRAM AI-БОТ "}</span>
+              <h2 id="inventory-title">
+                {" Напишите в Telegram. AI-агент обновит склад и покажет каждую потерю. "}</h2>
+              <p>
+                {" Повар ошибся или продукт испортился? Просто отправьте сообщение боту в Telegram — например, «испортились 5 апельсинов» или «заказал 2 кг пекинской капусты». AI-агент найдёт позицию и запишет списание или заказ. "}</p>
+
+              <div className="rd-telegram-mock">
+                <div className="rd-tg-header">
+                  <span className="rd-tg-avatar">
+                    <Bot size={16} />
+                  </span>
+                  <strong>{"Telegram AI-бот склада"}</strong>
+                  <span className="rd-tg-online">AI</span>
+                </div>
+                <div className="rd-tg-messages">
+                  <div className="rd-tg-msg rd-tg-user">
+                    {" 5 апельсинов испортились "}</div>
+                  <div className="rd-tg-msg rd-tg-bot">
+                    <Check size={14} /> {" Записано списание: −5 шт. Апельсины. Остаток обновлён и добавлен в отчёт потерь. "}</div>
+                  <div className="rd-tg-msg rd-tg-user">
+                    {" Заказал 2 кг пекинской капусты "}</div>
+                  <div className="rd-tg-msg rd-tg-bot">
+                    <Check size={14} /> {" Записан заказ: +2 кг Пекинская капуста. Добавлено в историю закупок. "}</div>
+                </div>
+              </div>
+
+              <div className="rd-variance-card">
+                <div className="rd-variance-head">
+                  <ShieldAlert size={18} />
+                  <h3>{"Сверка расхождений в конце месяца"}</h3>
+                </div>
+                <p>
+                  {" В конце месяца сравнивайте продажи по POS и Live Table Order с фактическим расходом со склада. Точно выявляйте кражи, неучтённую порчу или перерасход порций — в наглядных карточках вместо таблиц. "}</p>
+                <div className="rd-variance-bars">
+                  <div>
+                    <span>{"Продажи POS + Live (расчёт)"}</span>
+                    <strong>18.6 kg</strong>
+                  </div>
+                  <div>
+                    <span>{"Фактический расход склада"}</span>
+                    <strong>20.0 kg</strong>
+                  </div>
+                </div>
+                <div className="rd-variance-alert">
+                  {" Выявлено расхождение: −1,4 кг (проверьте порции и списания) "}</div>
+              </div>
+
+              <Link
+                href="/demo/inventory"
+                className="landing-text-link rd-cta-link"
+              >
+                {" Открыть демо склада "}<ArrowRight size={18} />
+              </Link>
+            </article>
+
+            {/* Kitchen Management */}
+            <article id="kitchen" className="rd-ops-panel">
+              <span className="landing-eyebrow">
+                <ChefHat size={16} /> {" 05 / УПРАВЛЕНИЕ КУХНЕЙ И МАРЖОЙ "}</span>
+              <h2>
+                {" Никакого хаоса в таблицах техкарт. Каждое блюдо знает свою точную маржу. "}</h2>
+              <p>
+                {" Вести рецептуры, описания и заметки в Excel — это хаос, где любая правка занимает время и ведёт к ошибкам. В Restaurant Dom вы настраиваете меню один раз, связываете каждую порцию со складом, и маржа считается автоматически. Сортируйте меню по категориям, бестселлерам или самой высокой марже. "}</p>
+
+              <div className="rd-kitchen-mock">
+                <div className="rd-kitchen-sort">
+                  <span>
+                    <SlidersHorizontal size={13} /> {" Сортировка: "}</span>
+                  <span className="rd-sort-pill rd-sort-active">
+                    {" Макс. маржа "}</span>
+                  <span className="rd-sort-pill">{"Бестселлеры"}</span>
+                  <span className="rd-sort-pill">{"Категория"}</span>
+                </div>
+
+                <div className="rd-recipe-card">
+                  <div className="rd-recipe-top">
+                    <div>
+                      <h4>{"Фисташковый рамен"}</h4>
+                      <span className="landing-pill">
+                        <Sparkles size={11} /> {" Связано со складом · Авто-маржа "}</span>
+                    </div>
+                    <ChefHat size={20} />
+                  </div>
+
+                  <div className="landing-recipe-numbers">
+                    <div>
+                      <small>{"Цена продажи"}</small>
+                      <strong>{"$18.00"}</strong>
+                    </div>
+                    <div>
+                      <small>{"Себестоимость порции"}</small>
+                      <strong>{"$4.14"}</strong>
+                    </div>
+                    <div>
+                      <small>{"Маржа"}</small>
+                      <strong className="rd-margin-accent">{"77.0%"}</strong>
+                    </div>
+                  </div>
+
+                  <div className="landing-cost-track">
+                    <span style={{ width: "23%" }} />
+                  </div>
+
+                  <div className="rd-ingredients-list">
+                    <div className="landing-mini-row">
+                      <span>{"Лапша рамен · 160 г (со склада)"}</span>
+                      <strong>$1.10</strong>
+                    </div>
+                    <div className="landing-mini-row">
+                      <span>{"Фисташковая паста и бульон · 280 мл"}</span>
+                      <strong>$2.14</strong>
+                    </div>
+                    <div className="landing-mini-row">
+                      <span>{"Топпинги и зелень · 65 г"}</span>
+                      <strong>$0.90</strong>
+                    </div>
+                  </div>
+
+                  <div className="rd-kitchen-sync-note">
+                    <Check size={15} />
+                    <span>
+                      {" Обновите цену на складе → маржа каждого связанного блюда пересчитается мгновенно "}</span>
+                  </div>
+                </div>
+              </div>
+
+              <Link
+                href="/demo/kitchen"
+                className="landing-text-link rd-cta-link"
+              >
+                {" Открыть демо кухни и рецептур "}<ArrowRight size={18} />
+              </Link>
+            </article>
+          </div>
+        </section>
+
+        {/* ── HOW IT ALL CONNECTS ── */}
         <section
           id="how-it-works"
-          className="landing-section landing-wrap"
+          className="rd-section rd-section-tinted"
           aria-labelledby="steps-title"
         >
-          <div className="landing-section-heading">
-            <span className="landing-eyebrow">{"ПРОСТОЙ СТАРТ"}</span>
-            <h2 id="steps-title">
-              {" Ваши данные уже есть. "}<br />
-              {" Сделайте их понятными. "}</h2>
-          </div>
-          <div className="landing-steps">
-            {[
-              {
-                icon: Upload,
-                n: "01",
-                title: "Добавьте данные",
-                text: "Загрузите CSV из POS. Добавьте товары склада и команду, внесите рецептуры вручную или импортируйте для проверки.",
-              },
-              {
-                icon: BarChart3,
-                n: "02",
-                title: "Посмотрите, что происходит",
-                text: "Перейдите от строк к графикам, карточкам товаров и расписанию. Сравнивайте месяцы и находите причины расходов.",
-              },
-              {
-                icon: Smartphone,
-                n: "03",
-                title: "Управляйте откуда угодно",
-                text: "Измените цену, запишите поставку или исправьте график. Откройте данные после входа на телефоне, планшете или компьютере.",
-              },
-            ].map((s) => (
-              <article key={s.n}>
-                <div>
-                  <s.icon size={23} />
-                  <span>{s.n}</span>
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section
-          className="landing-account landing-wrap"
-          aria-labelledby="account-title"
-        >
-          <div>
-            <span className="landing-eyebrow">{"ОТ ПОДСОБКИ ДО ЗАЛА"}</span>
-            <h2 id="account-title">
-              {" Ваше заведение не помещается "}<br />
-              {" за одним столом. "}</h2>
-            <p>
-              {" И ваши данные тоже не должны. Один аккаунт и сохранённая информация в браузере без отправки себе очередной версии Excel. "}</p>
-            <Link className="landing-text-link" href="/demo">
-              {" Посмотреть в действии "}<ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="landing-device">
-            <div className="landing-device-bar">
-              <span />
-              <span />
-              <span />
-              <small>{"Restaurant Dom / склад"}</small>
+          <div className="landing-wrap">
+            <div className="landing-section-heading">
+              <span className="landing-eyebrow">
+                {" КАК ВСЁ РАБОТАЕТ ВМЕСТЕ "}</span>
+              <h2 id="steps-title">
+                {" От первого касания за столиком "}<br />
+                {" до чистой прибыли в конце месяца. "}</h2>
             </div>
-            <div className="landing-device-content">
-              <Package size={28} />
-              <strong>{"Порядок на складе."}</strong>
-              <span>{"Те же данные в вашем аккаунте."}</span>
-              <div className="landing-device-lines">
-                <i />
-                <i />
-                <i />
-              </div>
-              <span className="landing-pill">
-                <Check size={14} /> {" Сохранено "}</span>
-            </div>
-            <div className="landing-phone">
-              <Smartphone size={24} />
-              <span>
-                {" Ваше заведение "}<br />
-                <strong>{"под рукой."}</strong>
-              </span>
+            <div className="landing-steps">
+              {[
+                {
+                  icon: Nfc,
+                  n: "01",
+                  title: "Разместите NFC-метки и подключите POS",
+                  text: "Положите NFC-метку на каждый столик и загрузите данные POS. Меню, карта зала и дашборд готовы за считанные минуты.",
+                },
+                {
+                  icon: Smartphone,
+                  n: "02",
+                  title: "Фиксируйте каждый заказ, контакт и грамм",
+                  text: "Гости заказывают и оставляют контакты для SMS/WhatsApp, кухня отмечает списания в Telegram, а сотрудники отмечают смены по 4-значному PIN.",
+                },
+                {
+                  icon: TrendingUp,
+                  n: "03",
+                  title: "Управляйте рестораном на основе цифр",
+                  text: "Снизьте ФОТ с 34% до 28%, находите расхождения склада, защищайте маржу блюд и заполняйте тихие вечера в один клик.",
+                },
+              ].map((s) => (
+                <article key={s.n} className="rd-step-card">
+                  <div>
+                    <s.icon size={23} />
+                    <span>{s.n}</span>
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* ── FAQ ── */}
         <section
+          id="faq"
           className="landing-section landing-wrap landing-faq"
           aria-labelledby="faq-title"
         >
@@ -470,6 +822,8 @@ export default function B2BLandingClient() {
             ))}
           </div>
         </section>
+
+        {/* ── FINAL CTA ── */}
         <section
           id="pricing"
           className="landing-final"
@@ -477,24 +831,27 @@ export default function B2BLandingClient() {
         >
           <div className="landing-wrap">
             <span className="landing-eyebrow">
-              {" МЕНЬШЕ РАСЧЁТОВ ПОСЛЕ РАБОТЫ. "}</span>
+              {" ГОТОВЫ УПРАВЛЯТЬ РЕСТОРАНОМ ПО ЦИФРАМ? "}</span>
             <h2 id="cta-title">
-              {" Займитесь своим заведением. "}<br />
-              {" Держите цифры под рукой. "}</h2>
+              {" Единая система от столика "}<br />
+              {" до склада и кухни. "}</h2>
             <p>
-              {" Изучите четыре модуля в демо. Выберите подписку и начните работать с данными своего бизнеса. "}</p>
+              {" Откройте интерактивное Live-демо и полную панель управления без регистрации. Когда будете готовы — подключите Restaurant Dom в вашем заведении. "}</p>
             <Actions light />
             <small>{"Демо бесплатно и не требует входа."}</small>
           </div>
         </section>
       </main>
+
       <footer className="landing-footer landing-wrap">
         <div>
-          <strong>{"Restaurant Dom"}</strong>
-          <p>{"Программа для управления рестораном."}</p>
+          <strong>Restaurant Dom</strong>
+          <p>{"Комплексная операционная система для современных ресторанов, кафе и баров."}</p>
         </div>
         <nav aria-label="Подвал сайта">
+          <Link href="/demo-live">{"Live Демо"}</Link>
           <Link href="/demo">{"Демо"}</Link>
+          <Link href="/pricing">{"Тарифы"}</Link>
           <Link href="/privacy-policy">{"Конфиденциальность"}</Link>
           <Link href="/terms">{"Условия"}</Link>
         </nav>

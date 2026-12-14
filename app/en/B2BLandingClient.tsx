@@ -2,83 +2,114 @@ import Link from "@/i18n/navigation";
 import {
   ArrowRight,
   BarChart3,
-  ChefHat,
-  Package,
-  Users,
-  Check,
-  Upload,
-  Smartphone,
+  BellRing,
+  Bot,
+  Cake,
   CalendarDays,
+  Check,
+  ChefHat,
   ChevronDown,
+  Clock,
+  CreditCard,
+  Gamepad2,
+  Gift,
+  KeyRound,
+  Layers,
+  MessageSquareText,
+  Nfc,
+  Package,
+  Send,
+  ShieldAlert,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Wifi,
 } from "lucide-react";
 import LandingCharts from "./LandingCharts";
 
 import "./landing.css";
 
-const modules = [
+const pillarLinks = [
+  { id: "live-order", icon: Nfc, label: "01 Live Table Order" },
+  { id: "marketing", icon: MessageSquareText, label: "02 SMS & WhatsApp" },
+  { id: "crm", icon: BarChart3, label: "03 CRM & Dashboard" },
+  { id: "staff", icon: Users, label: "04 Staff & PIN" },
+  { id: "inventory", icon: Package, label: "05 Inventory & Kitchen" },
+];
+
+const marketingStats = [
   {
-    id: "panel",
-    icon: BarChart3,
-    label: "01 / POS ANALYTICS",
-    title: "Your results. Finally clear.",
-    text: "Upload POS CSV files to see revenue, sales trends and available product data. Switch between months instead of opening more spreadsheets.",
-    href: "/demo/panel",
-    cta: "Explore the sales dashboard",
+    value: "15%",
+    title: "Only 15% of restaurants",
+    text: "Almost every restaurant posts on social media, yet only 15% use SMS or WhatsApp marketing — massive untapped advantage.",
   },
   {
-    id: "kitchen",
-    icon: ChefHat,
-    label: "02 / KITCHEN",
-    title: "A great dish should make a profit too.",
-    text: "Connect recipes to inventory ingredients. Track portion cost, selling price, tax, margin, allergens and categories. Change an ingredient price and related costs are recalculated.",
-    href: "/demo/kitchen",
-    cta: "Explore kitchen costs",
+    value: "85%",
+    title: "Prefer text messages",
+    text: "85% of customers prefer receiving a text over a phone call or email — personal, instant, and welcome.",
   },
   {
-    id: "inventory",
-    icon: Package,
-    label: "03 / INVENTORY",
-    title: "Know what you buy. And what you lose.",
-    text: "From coffee and oil to cleaning supplies. Add products and prices per kilogram, litre, unit or pack. Record deliveries, usage, waste and purchase notes. Compare months.",
-    href: "/demo/inventory",
-    cta: "Explore inventory",
+    value: "64%",
+    title: "Recommend texting brands",
+    text: "64% of consumers believe businesses that text value their time and say they would recommend them to others.",
   },
   {
-    id: "staff",
-    icon: Users,
-    label: "04 / STAFF",
-    title: "A team and schedule that add up.",
-    text: "Employee details, positions, hourly or monthly rates and shift plans. Review days, hours and planned labour costs in one view. Plan up to three months ahead.",
-    href: "/demo/staff",
-    cta: "See schedules and pay",
+    value: "+125%",
+    title: "Profit lift (Harvard)",
+    text: "Harvard research shows that increasing repeat guest visits by just 5% can boost profits by up to 125%.",
+  },
+  {
+    value: "25×",
+    title: "$25 per $1 spent",
+    text: "Each text costs cents and averages $25 back for every $1 spent — outperforming social media in speed, visibility, and conversion.",
   },
 ];
+
+const crmMetrics = [
+  { label: "Avg. Table Time", value: "54 min" },
+  { label: "Avg. Prep Time", value: "11 min" },
+  { label: "Avg. Ticket Time", value: "14 min" },
+  { label: "Peak Hours & Days", value: "Sat · 19:00–21:30" },
+  { label: "Attachment Rate", value: "68%" },
+  { label: "Tips Rate", value: "13.8%" },
+];
+
+const crmChecklist = [
+  "Gross revenue & total tax collected",
+  "Bestsellers by revenue & quantity",
+  "Basket analysis & guest behavior",
+  "Staff performance and tips",
+];
+
 export const landingFaqs = [
   {
-    q: "Who is Restaurant Dom for?",
-    a: "For owners and managers of restaurants, cafés and bars. Manage sales, kitchen, inventory and staff in your browser, in English, Polish or Russian.",
+    q: "Do guests need to download an app to order at the table?",
+    a: "No. Guests simply tap their phone on the table's NFC tag and the menu opens instantly in their browser — no app, no account. Multiple guests at the same table can add items to one shared bill and pay by card, Apple Pay, or Google Pay.",
   },
   {
-    q: "How does POS data analysis work?",
-    a: "Export POS data to CSV and upload it for the selected month. The system recognises columns and calculates results from uploaded rows. The report depends on file contents: receipt summaries support revenue analysis, while product details require sales line items.",
+    q: "How does Restaurant Dom build my SMS and WhatsApp list?",
+    a: "Right on the table ordering screen, you show an incentive like a free dessert on the next visit or 10% off today's bill. Guests enter their phone number and birthday, letting you send 1-click promos on slow nights and automated birthday offers.",
   },
   {
-    q: "Do I need a ready-made recipe spreadsheet?",
-    a: "No. You can add inventory products and dishes manually. In the kitchen, you can also upload documents, including CSV, and review the draft before saving. Missing prices estimated from market sources are marked and can be corrected.",
+    q: "Can it analyze data from my existing POS system?",
+    a: "Yes. Restaurant Dom stores all Live Table Order data and analyzes exports from your existing POS — uncovering peak hours, bestsellers, basket analysis, attachment rates, tip rates, and staff performance that POS systems don't provide on their own.",
   },
   {
-    q: "Does changing an ingredient price change dish cost?",
-    a: "Yes. Recipes use inventory product prices. Updating a price recalculates portion cost, profit and margin for related dishes. Earlier purchases retain the price recorded in their history.",
+    q: "How do data-driven scheduling and the 4-digit PIN hours app work?",
+    a: "Using real historical demand, Restaurant Dom builds shift templates matched to actual rushes — helping restaurants lower labor from 34% toward 28%. Employees punch in and out with a 4-digit PIN so exact hours are logged automatically with no paid time for late arrivals.",
   },
   {
-    q: "Can I use it on my phone and computer?",
-    a: "Yes. Sign in through your browser to access saved data on a phone, tablet or computer. You do not need to move schedule files between devices.",
+    q: "How do the Telegram AI bot and kitchen margin links work together?",
+    a: "Staff send a quick Telegram message to log waste or deliveries, and the AI agent updates stock automatically. At month-end you compare POS + Live sales against physical usage to spot shrinkage, while every linked kitchen recipe recalculates portion cost and margin from live inventory prices.",
   },
   {
-    q: "Can I try the tool before subscribing?",
-    a: "Yes. The interactive demo requires no login and includes sample data. Explore each of the four modules before choosing a plan.",
+    q: "Can I test Restaurant Dom before choosing a plan?",
+    a: "Yes. You can test both Live Table Order and the full restaurant workspace (CRM/POS analytics, staff, inventory, and kitchen) in our free interactive demo — no sign-up required.",
   },
 ];
+
 function Actions({ light = false }: { light?: boolean }) {
   return (
     <div className="landing-actions">
@@ -103,354 +134,675 @@ function Actions({ light = false }: { light?: boolean }) {
 
 export default function B2BLandingClient() {
   return (
-    <div className="saas-landing">
+    <div className="saas-landing rd-landing">
       <main>
+        {/* ── 01. HERO ── */}
         <section
-          className="landing-hero landing-wrap"
+          className="rd-hero landing-wrap"
           aria-labelledby="landing-h1"
         >
-          <div className="landing-hero-copy">
+          <div className="rd-hero-copy">
             <span className="landing-eyebrow">
-              <span className="landing-dot" /> {" FOR RESTAURANTS, CAFÉS AND BARS "}</span>
-            <h1 id="landing-h1">{"Restaurant Dom"}</h1>
-            <h2>
-              {" Fewer spreadsheets. "}<br />
-              {" More "}<span>{"control."}</span>
-            </h2>
-            <p>
-              {" Your business has many moving parts. Bring sales, dish costs, inventory and your team together, and get time back to run your business. "}</p>
+              <span className="landing-dot" /> {" THE OPERATING SYSTEM FOR MODERN RESTAURANTS "}</span>
+            <h1 id="landing-h1" className="rd-brand-mark">
+              Restaurant Dom
+            </h1>
+            <h2 className="rd-hero-title">
+              {" One NFC tag on the table. "}<br />
+              <span>{"Complete control"}</span> {" over your entire restaurant. "}</h2>
+            <p className="rd-hero-lead">
+              {" NFC order-at-table, automated SMS & WhatsApp marketing, deep CRM & POS analytics, data-driven staff scheduling, Telegram AI inventory tracking, and margin-linked kitchen recipes — unified in one platform. "}</p>
             <Actions />
             <div className="landing-hero-notes">
               <span>
-                <Check size={15} /> {" Demo without login "}</span>
+                <Check size={15} /> {" No app for guests "}</span>
               <span>
-                <Check size={15} /> {" In English, Polish and Russian "}</span>
+                <Check size={15} /> {" Works with your POS "}</span>
               <span>
-                <Check size={15} /> {" On every device "}</span>
+                <Check size={15} /> {" Interactive demo, no login "}</span>
             </div>
           </div>
-          <div className="landing-hero-visual">
-            <LandingCharts />
-            <div className="landing-insight">
-              <span className="landing-insight-icon">
-                <ChefHat size={21} />
+
+          <div className="rd-hero-stage">
+            <div className="rd-hero-nfc-pill">
+              <span className="rd-nfc-pulse">
+                <Nfc size={16} />
               </span>
               <div>
-                <strong>{"Has an ingredient price changed?"}</strong>
-                <span>{"See how it affects your dish margin."}</span>
+                <strong>{"Table 5 · NFC Tag Active"}</strong>
+                <span>{"2 phones · Same bill"}</span>
               </div>
-              <ArrowRight size={19} />
+            </div>
+
+            <div className="rd-hero-chart-frame">
+              <LandingCharts />
+            </div>
+
+            <div className="rd-hero-float-row">
+              <div className="rd-float-card rd-float-green">
+                <span className="rd-float-icon">
+                  <TrendingUp size={18} />
+                </span>
+                <div>
+                  <small>{"Labor Cost"}</small>
+                  <strong>{"34% → 28%"}</strong>
+                  <span>{"Save $6 per $100 spent"}</span>
+                </div>
+              </div>
+              <div className="rd-float-card rd-float-amber">
+                <span className="rd-float-icon">
+                  <MessageSquareText size={18} />
+                </span>
+                <div>
+                  <small>{"SMS / WhatsApp ROI"}</small>
+                  <strong>{"25× ROI"}</strong>
+                  <span>{"$25 return per $1 spent"}</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
-        <div className="landing-strip">
+
+        {/* ── PILLAR JUMP STRIP ── */}
+        <div className="landing-strip rd-strip">
           <div className="landing-wrap">
-            <span>{"One business. The full picture."}</span>
-            {modules.map((m) => (
-              <Link key={m.id} href={"#" + m.id}>
-                <m.icon size={18} />
-                {m.id === "panel"
-                  ? "Sales"
-                  : m.id === "kitchen"
-                    ? "Kitchen"
-                    : m.id === "inventory"
-                      ? "Inventory"
-                      : "Staff"}
-              </Link>
-            ))}
+            <span>{"Five Restaurant Dom pillars:"}</span>
+            <div className="rd-strip-links">
+              {pillarLinks.map((item) => (
+                <Link key={item.id} href={"#" + item.id}>
+                  <item.icon size={16} />
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-        <section
-          className="landing-section landing-wrap"
-          aria-labelledby="pain-title"
-        >
-          <div className="landing-section-heading">
-            <span className="landing-eyebrow">{"SOUND FAMILIAR?"}</span>
-            <h2 id="pain-title">
-              {" A full restaurant does not always "}<br />
-              {" mean a full till. "}</h2>
-            <p>
-              {" Supplier prices are rising. Schedule changes never end. And the true cost of a dish gets lost between spreadsheets. "}</p>
-          </div>
-          <div className="landing-pains">
-            {[
-              [
-                "01",
-                "Margin disappears quietly.",
-                "A new delivery price, the same menu price. It is hard to notice when a dish stops paying off.",
-                "Calculate recipe costs from inventory prices.",
-              ],
-              [
-                "02",
-                "Waste needs more than notes.",
-                "More purchases, usage and discarded products. Without one history, it is hard to see where money goes.",
-                "Record movements and compare spending month by month.",
-              ],
-              [
-                "03",
-                "The schedule lives in several places.",
-                "A sheet in the back room, a message on your phone, a separate rate file. Every change means more calculations.",
-                "Connect shifts, hours and planned pay.",
-              ],
-            ].map(([number, title, pain, answer]) => (
-              <article className="landing-pain" key={number}>
-                <span className="landing-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{pain}</p>
-                <div>
-                  <Check size={18} />
-                  <span>{answer}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+
+        {/* ── FEATURE 1A: LIVE TABLE ORDER (NFC) ── */}
         <section
           id="features"
-          className="landing-section landing-product-section"
-          aria-labelledby="features-title"
+          className="rd-section rd-section-surface"
+          aria-labelledby="live-order-title"
+        >
+          <div id="live-order" className="landing-wrap rd-split-feature">
+            <div className="rd-feature-copy">
+              <span className="landing-eyebrow">
+                <Nfc size={16} /> {" 01A / LIVE TABLE ORDER · NFC TAG "}</span>
+              <h2 id="live-order-title">
+                {" Your waiter can't be at every table at once. This little NFC tag can. "}</h2>
+              <p className="rd-feature-lead">
+                {" Two guests sit down at Table 5 and tap their phone on a tiny NFC chip. No app, no account. They order right from the table — one tap from your staff and the kitchen is cooking. "}</p>
+
+              <div className="rd-timeline">
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <Smartphone size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Tap & Order Instantly"}</h3>
+                    <p>
+                      {" No app, no account. Guests open the menu with a single NFC tap, and one tap from staff sends it straight to the kitchen. "}</p>
+                  </div>
+                </div>
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <Users size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Same Table, Same Bill"}</h3>
+                    <p>
+                      {" One more drink? Guest two adds it from a second phone — same table, same shared bill in real time. "}</p>
+                  </div>
+                </div>
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <Gamepad2 size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Wi-Fi, Table Games & Waiter Call"}</h3>
+                    <p>
+                      {" While waiting, guests get the Wi-Fi password and play games solo, against their table, or against the whole restaurant. Need anything? Call the waiter from the phone — staff see the exact table. "}</p>
+                  </div>
+                </div>
+                <div className="rd-timeline-item">
+                  <span className="rd-timeline-icon">
+                    <CreditCard size={18} />
+                  </span>
+                  <div>
+                    <h3>{"Pay Right at the Table"}</h3>
+                    <p>
+                      {" When they're done, they request the bill and pay by card, Apple Pay, or Google Pay. One tag per table, and your staff see the entire room at a glance. "}</p>
+                  </div>
+                </div>
+              </div>
+
+              <Link href="/demo-live" className="landing-text-link rd-cta-link">
+                {" Open Interactive Live Order Demo "}<ArrowRight size={18} />
+              </Link>
+            </div>
+
+            <div className="rd-nfc-showcase">
+              <div className="rd-phone-mockup">
+                <div className="rd-phone-notch" />
+                <div className="rd-phone-head">
+                  <span className="rd-badge-live">
+                    <Nfc size={13} /> {" Table 5 "}</span>
+                  <small>{"Connected via NFC · No App"}</small>
+                </div>
+
+                <div className="rd-phone-card">
+                  <div className="rd-phone-card-top">
+                    <strong>{"Shared Table Order"}</strong>
+                    <span className="rd-status-cooking">{"Kitchen cooking"}</span>
+                  </div>
+                  <div className="rd-order-line">
+                    <span>{"Phone 1 · Pistachio Ramen"}</span>
+                    <strong>$18</strong>
+                  </div>
+                  <div className="rd-order-line">
+                    <span>{"Phone 1 · Pork Gyoza"}</span>
+                    <strong>$11</strong>
+                  </div>
+                  <div className="rd-order-line rd-order-line-new">
+                    <div>
+                      <span>{"Phone 2 · +1 Martini Fiero Spritz"}</span>
+                      <small>{"Added from 2nd phone"}</small>
+                    </div>
+                    <strong>$12</strong>
+                  </div>
+                </div>
+
+                <div className="rd-phone-perks">
+                  <div className="rd-perk-chip">
+                    <Wifi size={14} /> {" Wi-Fi: DomGuest24 "}</div>
+                  <div className="rd-perk-chip rd-perk-gold">
+                    <Gamepad2 size={14} /> {" Table Games · #2 in Room "}</div>
+                  <div className="rd-perk-chip rd-perk-alert">
+                    <BellRing size={14} /> {" Call Waiter "}</div>
+                </div>
+
+                <div className="rd-phone-pay">
+                  <span>{"Pay at Table"}</span>
+                  <div className="rd-pay-badges">
+                    <span>{"Card"}</span>
+                    <span>Apple Pay</span>
+                    <span>Google Pay</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rd-floor-card">
+                <div className="rd-floor-head">
+                  <strong>{"Live Floor Overview"}</strong>
+                  <span>{"Whole room at a glance"}</span>
+                </div>
+                <div className="rd-floor-grid">
+                  <div className="rd-table-tile rd-tile-active">
+                    <span className="rd-tile-dot" />
+                    <strong>{"T1 · Ordered"}</strong>
+                  </div>
+                  <div className="rd-table-tile rd-tile-bill">
+                    <span className="rd-tile-dot" />
+                    <strong>{"T3 · Bill Requested"}</strong>
+                  </div>
+                  <div className="rd-table-tile rd-tile-call">
+                    <span className="rd-tile-dot" />
+                    <strong>{"T5 · Waiter Called"}</strong>
+                  </div>
+                  <div className="rd-table-tile rd-tile-open">
+                    <span className="rd-tile-dot" />
+                    <strong>{"T7 · Open"}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE 1B: SMS / WHATSAPP MARKETING ── */}
+        <section
+          id="marketing"
+          className="rd-section rd-section-dark"
+          aria-labelledby="marketing-title"
         >
           <div className="landing-wrap">
-            <div className="landing-section-heading">
-              <span className="landing-eyebrow">
-                {" FOUR MODULES. ONE ACCOUNT. "}</span>
-              <h2 id="features-title">
-                {" From the first receipt "}<br />
-                {" to the last shift. "}</h2>
-              <p>
-                {" Open a module and see how everyday work with your business data could look. "}</p>
+            <div className="rd-marketing-top">
+              <div className="rd-marketing-copy">
+                <span className="landing-eyebrow rd-eyebrow-light">
+                  <MessageSquareText size={16} /> {" 01B / SMS & WHATSAPP MARKETING "}</span>
+                <h2 id="marketing-title">
+                  {" Turn every table tap into a texting list that fills empty tables. "}</h2>
+                <p>
+                  {" On the exact same order screen, display an offer like \"Free dessert on your next visit\" or \"10% off today's bill\" so guests happily share their phone number and birthday. Collect hundreds of numbers — and when tables are empty, send a 1-click blast to your list or automated birthday wishes inviting them to host their birthday night with you. "}</p>
+              </div>
+
+              <div className="rd-marketing-flow">
+                <div className="rd-optin-card">
+                  <div className="rd-optin-head">
+                    <Gift size={18} />
+                    <span>{"Guest Screen · Table 5"}</span>
+                  </div>
+                  <h3>{"Free dessert on your next visit"}</h3>
+                  <p>
+                    {" Or 10% off today's bill — enter your phone number & birthday. "}</p>
+                  <div className="rd-fake-inputs">
+                    <div>
+                      <small>{"Phone number"}</small>
+                      <span>+1 (555) 234-8910</span>
+                    </div>
+                    <div>
+                      <small>{"Birthday"}</small>
+                      <span>14 Oct</span>
+                    </div>
+                  </div>
+                  <span className="rd-optin-btn">{"Claim Offer"}</span>
+                </div>
+
+                <div className="rd-campaign-card">
+                  <div className="rd-campaign-head">
+                    <span>
+                      <Send size={15} /> {" 1-Click Campaign "}</span>
+                    <span className="rd-campaign-pill">{"482 numbers collected"}</span>
+                  </div>
+                  <div className="rd-sms-bubble">
+                    <strong>{"Quiet Tuesday? Blast your entire list"}</strong>
+                    <p>
+                      {" \"Hey Alex! Tonight only: 2-for-1 craft cocktails at your table. Tap to book or drop in before 8 PM!\" "}</p>
+                  </div>
+                  <div className="rd-sms-bubble rd-sms-birthday">
+                    <strong>
+                      <Cake size={14} /> {" Automated Birthday "}</strong>
+                    <p>
+                      {" \"Happy Birthday! Host your birthday night with us — dessert for the whole table is on the house.\" "}</p>
+                  </div>
+                  <div className="rd-campaign-foot">
+                    <Check size={14} /> {" Track open rates & click-through rates live "}</div>
+                </div>
+              </div>
             </div>
-            <div className="landing-modules">
-              {modules.map((m) => (
-                <article
-                  key={m.id}
-                  id={m.id}
-                  className={"landing-module landing-module-" + m.id}
-                >
-                  <div className="landing-module-copy">
-                    <span className="landing-eyebrow">
-                      <m.icon size={18} />
-                      {m.label}
-                    </span>
-                    <h3>{m.title}</h3>
-                    <p>{m.text}</p>
-                    <Link href={m.href} className="landing-text-link">
-                      {m.cta}
-                      <ArrowRight size={18} />
-                    </Link>
-                  </div>
-                  <div
-                    className="landing-module-preview"
-                    aria-label="Sample module data"
-                  >
-                    {m.id === "panel" ? (
-                      <LandingCharts compact />
-                    ) : m.id === "kitchen" ? (
-                      <>
-                        <div className="landing-preview-top">
-                          <span>{"Recipe · example"}</span>
-                          <ChefHat size={19} />
-                        </div>
-                        <h4>{"Cream of tomato soup"}</h4>
-                        <span className="landing-pill">
-                          {" Soups · tax 8% · allergen: milk "}</span>
-                        <div className="landing-recipe-numbers">
-                          <div>
-                            <small>{"Gross price"}</small>
-                            <strong>{"PLN 24.00"}</strong>
-                          </div>
-                          <div>
-                            <small>{"Portion cost"}</small>
-                            <strong>{"PLN 6.40"}</strong>
-                          </div>
-                          <div>
-                            <small>{"Gross margin"}</small>
-                            <strong>73,3%</strong>
-                          </div>
-                        </div>
-                        <div className="landing-cost-track">
-                          <span />
-                        </div>
-                        <p className="landing-caption">
-                          {" Portion cost / gross selling price "}</p>
-                        <div className="landing-mini-row">
-                          <span>{"Tomatoes · 250 g"}</span>
-                          <strong>{"PLN 3.00"}</strong>
-                        </div>
-                        <div className="landing-mini-row">
-                          <span>{"Other ingredients"}</span>
-                          <strong>{"PLN 3.40"}</strong>
-                        </div>
-                      </>
-                    ) : m.id === "inventory" ? (
-                      <>
-                        <div className="landing-preview-top">
-                          <span>{"Inventory · example"}</span>
-                          <Package size={19} />
-                        </div>
-                        <h4>{"Every unit matters."}</h4>
-                        {[
-                          [
-                            "Rapeseed oil",
-                            "PLN 12.00 / 0.9 l",
-                            "PLN 13.33 / l",
-                          ],
-                          ["Salt", "PLN 20.00 / 900 g", "PLN 22.22 / kg"],
-                          [
-                            "Toilet paper",
-                            "PLN 30.00 / 12 pcs",
-                            "PLN 2.50 / pc",
-                          ],
-                        ].map(([name, pack, unit]) => (
-                          <div className="landing-stock-row" key={name}>
-                            <span className="landing-stock-icon">
-                              <Package size={19} />
-                            </span>
-                            <div>
-                              <strong>{name}</strong>
-                              <small>{pack}</small>
-                            </div>
-                            <span>{unit}</span>
-                          </div>
-                        ))}
-                        <div className="landing-note">
-                          <Check size={16} /> {" Delivery recorded in purchase history "}</div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="landing-preview-top">
-                          <span>{"Schedule · example"}</span>
-                          <CalendarDays size={19} />
-                        </div>
-                        <h4>{"Your week. Without guesswork."}</h4>
-                        <div
-                          className="landing-week"
-                          aria-label="Anna's sample schedule"
-                        >
-                          <span>
-                            {" Anna "}<br />
-                            <small>{"Kitchen"}</small>
-                          </span>
-                          {["MON", "TUE", "WED", "THU", "FRI"].map((day, i) => (
-                            <div key={day}>
-                              <small>{day}</small>
-                              <span className={i === 2 ? "off" : ""}>
-                                {i === 2 ? "Off" : "9–17"}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="landing-recipe-numbers">
-                          <div>
-                            <small>{"Hours after breaks"}</small>
-                            <strong>{"30 h"}</strong>
-                          </div>
-                          <div>
-                            <small>{"Gross rate"}</small>
-                            <strong>{"PLN 30 / h"}</strong>
-                          </div>
-                        </div>
-                        <div className="landing-pay-total">
-                          <span>{"Planned pay"}</span>
-                          <strong>{"PLN 900.00"}</strong>
-                        </div>
-                        <p className="landing-caption">
-                          {" 4 shifts of 8 h, each with a 30-minute break. Sample data. "}</p>
-                      </>
-                    )}
-                  </div>
+
+            <div className="rd-stats-header">
+              <h3>
+                {" Why SMS & WhatsApp crush social media for restaurants "}</h3>
+            </div>
+            <div className="rd-stats-grid">
+              {marketingStats.map((stat) => (
+                <article className="rd-stat-card" key={stat.value}>
+                  <strong>{stat.value}</strong>
+                  <h4>{stat.title}</h4>
+                  <p>{stat.text}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
+
+        {/* ── FEATURE 2: RESTAURANT CRM / DASHBOARD ── */}
+        <section
+          id="crm"
+          className="rd-section landing-wrap"
+          aria-labelledby="crm-title"
+        >
+          <div className="rd-split-feature rd-split-crm">
+            <div className="rd-feature-copy">
+              <span className="landing-eyebrow">
+                <BarChart3 size={16} /> {" 02 / RESTAURANT CRM & POS DASHBOARD "}</span>
+              <h2 id="crm-title">
+                {" Every table tap and POS receipt. Insights your POS system never gives you. "}</h2>
+              <p className="rd-feature-lead">
+                {" Every transaction and guest behavior from Live Table Order is stored automatically — and your existing POS data is analyzed into deep operational intelligence for staff training, menu engineering, pricing, and scheduling. "}</p>
+
+              <ul className="rd-checklist">
+                {crmChecklist.map((item) => (
+                  <li key={item}>
+                    <Check size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link href="/demo/panel" className="landing-text-link rd-cta-link">
+                {" Explore the CRM & POS Demo "}<ArrowRight size={18} />
+              </Link>
+            </div>
+
+            <div className="rd-crm-board">
+              <div className="rd-crm-chart-wrap">
+                <LandingCharts compact />
+              </div>
+              <div className="rd-kpi-grid">
+                {crmMetrics.map((m) => (
+                  <div className="rd-kpi-tile" key={m.label}>
+                    <small>{m.label}</small>
+                    <strong>{m.value}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE 3: STAFF MANAGEMENT ── */}
+        <section
+          id="staff"
+          className="rd-section rd-section-tinted"
+          aria-labelledby="staff-title"
+        >
+          <div className="landing-wrap">
+            <div className="rd-section-intro">
+              <span className="landing-eyebrow">
+                <Users size={16} /> {" 03 / STAFF MANAGEMENT "}</span>
+              <h2 id="staff-title">{"Gastronomy is a science, not a guessing game."}</h2>
+              <p>
+                {" For every $100 a customer spends, $34 goes toward hourly wages. Instead of rolling over the same schedule every week, Restaurant Dom matches every shift hour to real historical POS demand — bringing labor from 34% down to 28% and saving $6 per $100. "}</p>
+            </div>
+
+            <div className="rd-staff-bento">
+              {/* Data-Driven Scheduling */}
+              <article className="rd-bento-card rd-bento-wide">
+                <div className="rd-bento-head">
+                  <CalendarDays size={20} />
+                  <h3>{"Data-Driven Scheduling"}</h3>
+                </div>
+                <p>
+                  {" Stop putting all 8 waiters and 3 cooks on 12:00–00:00 every Saturday. Restaurant Dom builds a demand-matched template across cross-trained stations — assign employees manually or automatically. "}</p>
+
+                <div className="rd-schedule-compare">
+                  <div className="rd-sched-row rd-sched-old">
+                    <div className="rd-sched-meta">
+                      <strong>{"Old way (guessing)"}</strong>
+                      <span className="rd-tag-bad">{"34% labor cost"}</span>
+                    </div>
+                    <small>{"Sat: all 8 waiters + 3 cooks · 12:00–00:00"}</small>
+                    <div className="rd-bar-track">
+                      <span className="rd-bar-fill-bad" />
+                    </div>
+                  </div>
+
+                  <div className="rd-sched-row rd-sched-new">
+                    <div className="rd-sched-meta">
+                      <strong>{"Restaurant Dom (demand-matched)"}</strong>
+                      <span className="rd-tag-good">
+                        {" 28% · Save $6 / $100 "}</span>
+                    </div>
+                    <small>
+                      {" Staggered shifts: 12:00–16:00, 17:00–23:00 · Cross-trained "}</small>
+                    <div className="rd-bar-waves">
+                      <span style={{ height: "42%" }} />
+                      <span style={{ height: "68%" }} />
+                      <span style={{ height: "55%" }} />
+                      <span style={{ height: "92%" }} />
+                      <span style={{ height: "100%" }} />
+                      <span style={{ height: "78%" }} />
+                      <span style={{ height: "46%" }} />
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              {/* 4-Digit PIN Hours Calculator */}
+              <article className="rd-bento-card">
+                <div className="rd-bento-head">
+                  <KeyRound size={20} />
+                  <h3>{"4-Digit PIN Hours Calculator"}</h3>
+                </div>
+                <p>
+                  {" Staff arrive and type their 4-digit PIN — the clock starts. Finish the shift, type it again — hours calculate automatically on your dashboard. Zero wasted hours, zero paid time for late arrivals. "}</p>
+
+                <div className="rd-pin-widget">
+                  <small>{"Enter 4-digit staff PIN"}</small>
+                  <div className="rd-pin-dots" aria-hidden="true">
+                    <span>4</span>
+                    <span>8</span>
+                    <span>2</span>
+                    <span>9</span>
+                  </div>
+                  <div className="rd-pin-status">
+                    <Clock size={14} /> {" Shift active · 07h 42m "}</div>
+                  <span className="rd-pin-sync">
+                    <Check size={13} /> {" Synced automatically to payroll "}</span>
+                </div>
+              </article>
+
+              {/* Visual Staff Cards */}
+              <article className="rd-bento-card">
+                <div className="rd-bento-head">
+                  <Layers size={20} />
+                  <h3>{"Visual Staff Cards (No Spreadsheets)"}</h3>
+                </div>
+                <p>
+                  {" Ditch clunky spreadsheets. Every team member's role, rate, cross-trained stations, and shifts live in clean, effortless visual cards. "}</p>
+
+                <div className="rd-staff-cards">
+                  <div className="rd-staff-mini">
+                    <span className="rd-avatar">
+                      <Users size={16} />
+                    </span>
+                    <div>
+                      <strong>{"Alex Morgan"}</strong>
+                      <small>{"Floor + Bar · 38 h / wk"}</small>
+                    </div>
+                    <span className="rd-rate-pill">$18 / h</span>
+                  </div>
+                  <div className="rd-staff-mini">
+                    <span className="rd-avatar rd-avatar-alt">
+                      <ChefHat size={16} />
+                    </span>
+                    <div>
+                      <strong>{"Jordan Blake"}</strong>
+                      <small>{"Kitchen · 40 h / wk"}</small>
+                    </div>
+                    <span className="rd-rate-pill">$22 / h</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div className="rd-section-footer-cta">
+              <Link href="/demo/staff" className="landing-text-link rd-cta-link">
+                {" See Scheduling & Payroll Demo "}<ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE 4 & 5: INVENTORY (TELEGRAM AI) & KITCHEN (RECIPES & MARGINS) ── */}
+        <section
+          id="inventory"
+          className="rd-section landing-wrap"
+          aria-labelledby="inventory-title"
+        >
+          <div className="rd-ops-grid">
+            {/* Inventory & Telegram Bot */}
+            <article className="rd-ops-panel">
+              <span className="landing-eyebrow">
+                <Bot size={16} /> {" 04 / AI INVENTORY MANAGEMENT "}</span>
+              <h2 id="inventory-title">
+                {" Message Telegram. Our AI agent updates inventory and pinpoints every leak. "}</h2>
+              <p>
+                {" Cook made a mistake or an item spoiled? Just send a quick message in Telegram — like \"5 oranges spoiled\" or \"I ordered 2 kg Napa cabbage.\" The AI agent matches your inventory and logs waste or orders automatically. "}</p>
+
+              <div className="rd-telegram-mock">
+                <div className="rd-tg-header">
+                  <span className="rd-tg-avatar">
+                    <Bot size={16} />
+                  </span>
+                  <strong>{"Telegram Inventory AI Bot"}</strong>
+                  <span className="rd-tg-online">AI</span>
+                </div>
+                <div className="rd-tg-messages">
+                  <div className="rd-tg-msg rd-tg-user">
+                    {" 5 oranges spoiled "}</div>
+                  <div className="rd-tg-msg rd-tg-bot">
+                    <Check size={14} /> {" Logged waste: −5 pcs Oranges. Stock updated & added to monthly loss report. "}</div>
+                  <div className="rd-tg-msg rd-tg-user">
+                    {" I ordered 2 kg Napa cabbage "}</div>
+                  <div className="rd-tg-msg rd-tg-bot">
+                    <Check size={14} /> {" Logged order: +2 kg Napa Cabbage. Added to purchase history. "}</div>
+                </div>
+              </div>
+
+              <div className="rd-variance-card">
+                <div className="rd-variance-head">
+                  <ShieldAlert size={18} />
+                  <h3>{"Month-End Variance & Shrinkage Control"}</h3>
+                </div>
+                <p>
+                  {" At month-end, compare what your POS and Live Table Order say you sold against what physical inventory says actually left the building. Pinpoint theft, unrecorded spoilage, or over-portioning — all in clean visual cards instead of spreadsheets. "}</p>
+                <div className="rd-variance-bars">
+                  <div>
+                    <span>{"POS + Live Sales (Expected)"}</span>
+                    <strong>18.6 kg</strong>
+                  </div>
+                  <div>
+                    <span>{"Physical Inventory Used"}</span>
+                    <strong>20.0 kg</strong>
+                  </div>
+                </div>
+                <div className="rd-variance-alert">
+                  {" Variance detected: −1.4 kg (check over-portioning / unrecorded waste) "}</div>
+              </div>
+
+              <Link
+                href="/demo/inventory"
+                className="landing-text-link rd-cta-link"
+              >
+                {" Explore Inventory Demo "}<ArrowRight size={18} />
+              </Link>
+            </article>
+
+            {/* Kitchen Management */}
+            <article id="kitchen" className="rd-ops-panel">
+              <span className="landing-eyebrow">
+                <ChefHat size={16} /> {" 05 / KITCHEN & RECIPE MANAGEMENT "}</span>
+              <h2>
+                {" End recipe spreadsheet chaos. Every dish knows its exact margin. "}</h2>
+              <p>
+                {" Managing kitchen recipes, descriptions, and ingredient notes in Excel turns your kitchen into chaos — and every menu tweak risks costly mistakes. In Restaurant Dom, set your menu once, link each portion recipe to your Inventory items, and watch every dish's margin calculate automatically. Sort by category, bestseller, or highest margin. "}</p>
+
+              <div className="rd-kitchen-mock">
+                <div className="rd-kitchen-sort">
+                  <span>
+                    <SlidersHorizontal size={13} /> {" Sort by: "}</span>
+                  <span className="rd-sort-pill rd-sort-active">
+                    {" Highest Margin "}</span>
+                  <span className="rd-sort-pill">{"Bestsellers"}</span>
+                  <span className="rd-sort-pill">{"Category"}</span>
+                </div>
+
+                <div className="rd-recipe-card">
+                  <div className="rd-recipe-top">
+                    <div>
+                      <h4>{"Pistachio Ramen"}</h4>
+                      <span className="landing-pill">
+                        <Sparkles size={11} /> {" Linked to Inventory · Auto-Margin "}</span>
+                    </div>
+                    <ChefHat size={20} />
+                  </div>
+
+                  <div className="landing-recipe-numbers">
+                    <div>
+                      <small>{"Selling price"}</small>
+                      <strong>{"$18.00"}</strong>
+                    </div>
+                    <div>
+                      <small>{"Portion cost"}</small>
+                      <strong>{"$4.14"}</strong>
+                    </div>
+                    <div>
+                      <small>{"Margin"}</small>
+                      <strong className="rd-margin-accent">{"77.0%"}</strong>
+                    </div>
+                  </div>
+
+                  <div className="landing-cost-track">
+                    <span style={{ width: "23%" }} />
+                  </div>
+
+                  <div className="rd-ingredients-list">
+                    <div className="landing-mini-row">
+                      <span>{"Ramen noodles · 160 g (from inventory)"}</span>
+                      <strong>$1.10</strong>
+                    </div>
+                    <div className="landing-mini-row">
+                      <span>{"Pistachio tare & broth · 280 ml"}</span>
+                      <strong>$2.14</strong>
+                    </div>
+                    <div className="landing-mini-row">
+                      <span>{"Toppings & herbs · 65 g"}</span>
+                      <strong>$0.90</strong>
+                    </div>
+                  </div>
+
+                  <div className="rd-kitchen-sync-note">
+                    <Check size={15} />
+                    <span>
+                      {" Update any inventory price → every linked dish margin recalculates instantly "}</span>
+                  </div>
+                </div>
+              </div>
+
+              <Link
+                href="/demo/kitchen"
+                className="landing-text-link rd-cta-link"
+              >
+                {" Explore Kitchen & Recipes Demo "}<ArrowRight size={18} />
+              </Link>
+            </article>
+          </div>
+        </section>
+
+        {/* ── HOW IT ALL CONNECTS ── */}
         <section
           id="how-it-works"
-          className="landing-section landing-wrap"
+          className="rd-section rd-section-tinted"
           aria-labelledby="steps-title"
         >
-          <div className="landing-section-heading">
-            <span className="landing-eyebrow">{"AN EASY START"}</span>
-            <h2 id="steps-title">
-              {" Your data already exists. "}<br />
-              {" Give it a clear view. "}</h2>
-          </div>
-          <div className="landing-steps">
-            {[
-              {
-                icon: Upload,
-                n: "01",
-                title: "Add data",
-                text: "Upload POS CSV files. Add inventory products and your team, and enter recipes manually or import them for review.",
-              },
-              {
-                icon: BarChart3,
-                n: "02",
-                title: "See what is happening",
-                text: "Move from rows to charts, product cards and schedules. Compare months and see what drives your costs.",
-              },
-              {
-                icon: Smartphone,
-                n: "03",
-                title: "Manage wherever you are",
-                text: "Change a price, record a delivery or update a schedule. Access your data on a phone, tablet or computer after signing in.",
-              },
-            ].map((s) => (
-              <article key={s.n}>
-                <div>
-                  <s.icon size={23} />
-                  <span>{s.n}</span>
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section
-          className="landing-account landing-wrap"
-          aria-labelledby="account-title"
-        >
-          <div>
-            <span className="landing-eyebrow">{"FROM BACK OFFICE TO DINING ROOM"}</span>
-            <h2 id="account-title">
-              {" Your business does not fit "}<br />
-              {" at one desk. "}</h2>
-            <p>
-              {" Your data should not either. One account with saved information in your browser, without sending yourself another Excel version. "}</p>
-            <Link className="landing-text-link" href="/demo">
-              {" See the tool in action "}<ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="landing-device">
-            <div className="landing-device-bar">
-              <span />
-              <span />
-              <span />
-              <small>{"Restaurant Dom / inventory"}</small>
+          <div className="landing-wrap">
+            <div className="landing-section-heading">
+              <span className="landing-eyebrow">
+                {" HOW IT ALL CONNECTS "}</span>
+              <h2 id="steps-title">
+                {" From the first table tap "}<br />
+                {" to your bottom line at month-end. "}</h2>
             </div>
-            <div className="landing-device-content">
-              <Package size={28} />
-              <strong>{"An organised inventory."}</strong>
-              <span>{"The same data in your account."}</span>
-              <div className="landing-device-lines">
-                <i />
-                <i />
-                <i />
-              </div>
-              <span className="landing-pill">
-                <Check size={14} /> {" Saved "}</span>
-            </div>
-            <div className="landing-phone">
-              <Smartphone size={24} />
-              <span>
-                {" Your business "}<br />
-                <strong>{"at your fingertips."}</strong>
-              </span>
+            <div className="landing-steps">
+              {[
+                {
+                  icon: Nfc,
+                  n: "01",
+                  title: "Place NFC tags & connect POS",
+                  text: "Place one NFC tag on each table and connect your POS exports. Your digital menu, live floor plan, and analytics are ready in minutes.",
+                },
+                {
+                  icon: Smartphone,
+                  n: "02",
+                  title: "Capture every order, guest & gram",
+                  text: "Guests order & join your SMS/WhatsApp list, kitchen staff log waste in Telegram, and employees clock in with their 4-digit PIN.",
+                },
+                {
+                  icon: TrendingUp,
+                  n: "03",
+                  title: "Run your restaurant on science",
+                  text: "Cut labor from 34% to 28%, catch inventory shrinkage, protect dish margins, and fill quiet nights with one click.",
+                },
+              ].map((s) => (
+                <article key={s.n} className="rd-step-card">
+                  <div>
+                    <s.icon size={23} />
+                    <span>{s.n}</span>
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* ── FAQ ── */}
         <section
+          id="faq"
           className="landing-section landing-wrap landing-faq"
           aria-labelledby="faq-title"
         >
@@ -470,6 +822,8 @@ export default function B2BLandingClient() {
             ))}
           </div>
         </section>
+
+        {/* ── FINAL CTA ── */}
         <section
           id="pricing"
           className="landing-final"
@@ -477,24 +831,27 @@ export default function B2BLandingClient() {
         >
           <div className="landing-wrap">
             <span className="landing-eyebrow">
-              {" LESS CALCULATING AFTER HOURS. "}</span>
+              {" READY TO RUN YOUR RESTAURANT ON DATA? "}</span>
             <h2 id="cta-title">
-              {" Focus on your business. "}<br />
-              {" Keep your numbers close. "}</h2>
+              {" One platform from the table "}<br />
+              {" to the kitchen and back office. "}</h2>
             <p>
-              {" Explore four modules in the demo. Choose a subscription and start working with your business data. "}</p>
+              {" Explore our interactive Live Table Demo and full management workspace with zero login. When you're ready, bring Restaurant Dom to every table. "}</p>
             <Actions light />
             <small>{"The demo is free and requires no login."}</small>
           </div>
         </section>
       </main>
+
       <footer className="landing-footer landing-wrap">
         <div>
-          <strong>{"Restaurant Dom"}</strong>
-          <p>{"Restaurant management software."}</p>
+          <strong>Restaurant Dom</strong>
+          <p>{"All-in-one operating system for modern restaurants, cafés and bars."}</p>
         </div>
         <nav aria-label="Footer">
+          <Link href="/demo-live">{"Live Demo"}</Link>
           <Link href="/demo">{"Demo"}</Link>
+          <Link href="/pricing">{"Pricing"}</Link>
           <Link href="/privacy-policy">{"Privacy"}</Link>
           <Link href="/terms">{"Terms"}</Link>
         </nav>
