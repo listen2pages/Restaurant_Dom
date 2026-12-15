@@ -3,7 +3,7 @@ const {load}=require('./helpers/ts-loader.cjs');
 const {parseCsv,parseNumber}=load('utils/panel/csv.ts');
 const {calculate}=load('utils/panel/calculate.ts');
 const {fields}=load('utils/panel/types.ts');
-const {regionalSettings,formatMoney,minorUnits}=load('utils/global-settings.ts');
+const {DEFAULT_DISPLAY_CURRENCY,regionalSettings,getCurrency,currencySnapshot,setDisplayCurrency,formatMoney,minorUnits}=load('utils/global-settings.ts');
 const col=(column,file='transactions')=>({file,column});
 function fixture(sales,catalog='ID\n1',extra={}){
   const csv={transactions:parseCsv(sales),products:parseCsv(catalog)};
@@ -80,4 +80,18 @@ test('incomplete disabled catalogue proposals cannot block factual receipt analy
   assert.deepEqual(m.priceMatch,{enabled:false,name:'Name',code:null,category:null,gross:null,net:'Net',vat:'Rate'});
   m.priceMatch={enabled:true,name:'Name',gross:null,net:'Net',vat:null};
   assert.throws(()=>calculate(csv,m,'2026-03'),/Select valid catalogue columns/);
+});
+
+test('UI display currency defaults to USD ($) and switches symbols without converting numbers',()=>{
+  assert.equal(DEFAULT_DISPLAY_CURRENCY,'USD');
+  assert.equal(getCurrency(),'USD');
+  assert.equal(formatMoney(1234.5,'USD','en-GB'),'$1,234.50');
+  assert.equal(formatMoney(1234.5,'EUR','en-GB'),'€1,234.50');
+  assert.equal(formatMoney(1234.5,'GBP','en-GB'),'£1,234.50');
+  setDisplayCurrency('EUR');
+  assert.equal(currencySnapshot(),'EUR');
+  assert.equal(formatMoney(42,currencySnapshot(),'en-GB'),'€42.00');
+  setDisplayCurrency('INVALID');
+  assert.equal(currencySnapshot(),'USD');
+  assert.equal(getCurrency(),'USD');
 });

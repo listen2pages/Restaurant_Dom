@@ -7,6 +7,7 @@ import { ArrowRight, CreditCard, LogOut, LayoutDashboard, ChevronDown } from 'lu
 import { usePathname } from "@/i18n/navigation";
 import { createClient } from '@/utils/supabase/client';
 import LandingMobileMenu from "@/app/ru/LandingMobileMenu";
+import CurrencySelector from '@/components/CurrencySelector';
 import LanguageSelector from '@/components/LanguageSelector';
 import RegionalSettings from '@/components/RegionalSettings';
 
@@ -107,6 +108,7 @@ export default function LandingNav() {
   if (!isPublicRoute) {
     return (
       <div className="locale-utility-nav">
+        <CurrencySelector />
         <LanguageSelector />
         <RegionalSettings />
       </div>
@@ -154,6 +156,7 @@ export default function LandingNav() {
       </nav>
 
       <div className="landing-nav-actions">
+        <CurrencySelector />
         <LanguageSelector />
         <RegionalSettings />
         {isLoggedIn ? (

@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
           diet,
           allergens,
           prep_minutes: Number.isFinite(prepMinutes as number) ? prepMinutes : null,
-          status: 'Aktywny',
+          status: 'Active',
           portions: 1,
           image_path: imagePath ?? null,
         });

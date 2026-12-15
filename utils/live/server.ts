@@ -317,7 +317,7 @@ function mergeMenuItems(
         is_sold_out: Boolean(ctrl?.is_sold_out ?? false),
         is_visible: ctrl ? Boolean(ctrl.is_visible) : true,
         sort_order: ctrl ? Number(ctrl.sort_order ?? idx) : idx,
-        kitchen_status: String(dish.status || 'Aktywny'),
+        kitchen_status: String(dish.status || 'Active'),
       };
     })
     .sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name));

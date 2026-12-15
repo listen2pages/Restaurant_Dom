@@ -30,6 +30,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import CurrencySelector from './CurrencySelector';
 import LanguageSelector from './LanguageSelector';
 import RegionalSettings from './RegionalSettings';
 import WorkspaceMonthSelector from './WorkspaceMonthSelector';
@@ -381,6 +382,7 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
               <span>{w.search}</span>
               <kbd>{shortcut} K</kbd>
             </button>
+            <CurrencySelector />
             <LanguageSelector />
             <RegionalSettings />
             {isDemo ? (

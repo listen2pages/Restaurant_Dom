@@ -596,7 +596,7 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
             is_sold_out: false,
             is_visible: true,
             sort_order: prev.menu.length + 1,
-            kitchen_status: 'Aktywny',
+            kitchen_status: 'Active',
           },
         ],
       };

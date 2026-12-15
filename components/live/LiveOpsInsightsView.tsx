@@ -18,8 +18,9 @@ import {
 } from 'lucide-react';
 import { useLocale } from '@/i18n/navigation';
 import { localizedPath } from '@/i18n/routing';
+import { useRegionalSettings } from '@/i18n/useRegionalSettings';
+import { formatMoney } from '@/utils/global-settings';
 import type { LiveAnalyticsPayload } from '@/utils/live/types';
-import { formatLiveMoney } from '@/utils/live/validate';
 
 const copy = {
   en: {
@@ -210,6 +211,9 @@ export default function LiveOpsInsightsView({
   onRefresh?: () => void;
 }) {
   const locale = useLocale();
+  const uiCurrency = useRegionalSettings();
+  const intlLocale = locale === 'pl' ? 'pl-PL' : locale === 'ru' ? 'ru-RU' : 'en-GB';
+  const fmtMoney = (v: number) => formatMoney(v, uiCurrency || payload.currency, intlLocale);
   const w = copy[locale];
   const ins = payload.insights;
 
@@ -284,7 +288,7 @@ export default function LiveOpsInsightsView({
           <p className="report-kpi-label">{w.kpiUpsell}</p>
           <p className="report-kpi-value">{fmtPct(ins.multiRoundRate)}</p>
           <p className="report-kpi-note">
-            {w.kpiUpsellSub(formatLiveMoney(ins.extraRoundRevenue, payload.currency, locale))}
+            {w.kpiUpsellSub(fmtMoney(ins.extraRoundRevenue))}
           </p>
         </div>
       </div>
@@ -405,7 +409,7 @@ export default function LiveOpsInsightsView({
                     <td className="text-right">{row.orders}</td>
                     <td className="text-right">{fmtMin(row.avgDwellMinutes)}</td>
                     <td className="text-right font-bold">
-                      {formatLiveMoney(row.revenue, payload.currency, locale)}
+                      {fmtMoney(row.revenue)}
                     </td>
                   </tr>
                 ))}

@@ -137,7 +137,7 @@ function BillsSection({bills,includeBills,togglingBills,onToggleInclude,onSaveBi
     </div>
   </div>;
 }
-export default function ReportView({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){return <ReportCurrency.Provider value={r.currency===undefined?'PLN':r.currency||''}><ReportContents report={r} bills={bills} onSaveBills={onSaveBills}/></ReportCurrency.Provider>;}
+export default function ReportView({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){const uiCurrency=useRegionalSettings();return <ReportCurrency.Provider value={uiCurrency}><ReportContents report={r} bills={bills} onSaveBills={onSaveBills}/></ReportCurrency.Provider>;}
 function ReportContents({report:r,bills,onSaveBills}:{report:Report;bills?:PanelBills|null;onSaveBills?:(next:PanelBills)=>Promise<void>}){const money=useReportMoney(),reduced=useReducedMotion();
   const [page,setPage]=useState(0);
   const [includeBills,setIncludeBills]=useState(Boolean(bills?.include_in_revenue));

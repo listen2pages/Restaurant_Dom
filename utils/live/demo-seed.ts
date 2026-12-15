@@ -142,7 +142,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 1,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000002',
@@ -158,7 +158,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 2,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000003',
@@ -174,7 +174,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 3,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000004',
@@ -190,7 +190,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 4,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000005',
@@ -206,7 +206,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 5,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000006',
@@ -222,7 +222,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 6,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000007',
@@ -238,7 +238,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 7,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000008',
@@ -254,7 +254,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 8,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
     {
       id: '10000000-0000-4000-8000-000000000009',
@@ -270,7 +270,7 @@ export function createDemoLiveState(
       is_sold_out: false,
       is_visible: true,
       sort_order: 9,
-      kitchen_status: 'Aktywny',
+      kitchen_status: 'Active',
     },
   ];
 

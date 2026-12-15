@@ -90,7 +90,7 @@ body:has(.workspace-app) { background:#f7f6f1; padding-bottom:0; }
 .workspace-breadcrumb { display:flex; align-items:center; gap:12px; font-size:11px; color:#8a887c; }
 .workspace-breadcrumb strong { color:#454b3c; font-weight:600; }
 .workspace-topbar-actions { display:flex; align-items:center; gap:10px; min-width:0; }
-.workspace-topbar .language-selector { background:transparent; border-color:#deded3; font-size:11px; max-width:110px; }
+.workspace-topbar .language-selector,.workspace-topbar .currency-selector { background:transparent; border-color:#deded3; font-size:11px; max-width:110px; }
 .workspace-search-trigger { display:flex; align-items:center; gap:9px; padding:8px 10px; background:#fffef9; border:1px solid var(--ws-line); border-radius:8px; color:#7c7e70; font-size:11px; cursor:pointer; }
 .workspace-search-trigger kbd { margin-left:20px; display:flex; gap:2px; align-items:center; padding:2px 4px; border:1px solid #e7e5dc; border-radius:4px; font-size:10px; }
 .workspace-content { max-width:1600px; margin:0 auto; padding:26px 28px 40px; outline:none; }

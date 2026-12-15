@@ -143,15 +143,15 @@ export default function B2BLandingClient() {
         >
           <div className="rd-hero-copy">
             <span className="landing-eyebrow">
-              <span className="landing-dot" /> {" THE OPERATING SYSTEM FOR MODERN RESTAURANTS "}</span>
+              <span className="landing-dot" /> {" ALL-IN-ONE SOFTWARE FOR RESTAURANTS & CAFÉS "}</span>
             <h1 id="landing-h1" className="rd-brand-mark">
               Restaurant Dom
             </h1>
             <h2 className="rd-hero-title">
-              {" One NFC tag on the table. "}<br />
-              <span>{"Complete control"}</span> {" over your entire restaurant. "}</h2>
+              {" One platform for restaurants & cafés. "}<br />
+              <span>{"Complete control"}</span> {" from table to kitchen. "}</h2>
             <p className="rd-hero-lead">
-              {" NFC order-at-table, automated SMS & WhatsApp marketing, deep CRM & POS analytics, data-driven staff scheduling, Telegram AI inventory tracking, and margin-linked kitchen recipes — unified in one platform. "}</p>
+              {" Live table ordering (NFC & QR), loyalty programs with automated SMS & WhatsApp marketing, POS & CRM analytics, staff scheduling & payroll, AI inventory tracking, and kitchen recipes — all in one platform. "}</p>
             <Actions />
             <div className="landing-hero-notes">
               <span>

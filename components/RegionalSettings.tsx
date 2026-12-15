@@ -3,8 +3,10 @@
 import { useState } from 'react';
 import { useLocale } from '@/i18n/navigation';
 import {
+  DEFAULT_DISPLAY_CURRENCY,
   getSettings,
   regionalSettings,
+  setDisplayCurrency,
   type RegionalSettings as Settings,
 } from '@/utils/global-settings';
 
@@ -16,7 +18,7 @@ const words = {
     zone: 'Time zone',
     save: 'Save',
     unknown: 'Not set',
-    note: 'Use the currency of your source amounts. Changing this setting does not convert money. Existing POS reports keep their recorded currency.',
+    note: 'Display currency changes only the currency symbol shown in the UI — numbers are never converted.',
   },
   pl: {
     title: 'Ustawienia regionalne',
@@ -25,7 +27,7 @@ const words = {
     zone: 'Strefa czasowa',
     save: 'Zapisz',
     unknown: 'Nie ustawiono',
-    note: 'Wybierz walutę kwot źródłowych. Zmiana ustawienia nie przelicza pieniędzy. Zapisane raporty POS zachowują swoją walutę.',
+    note: 'Waluta wyświetlania zmienia tylko symbol waluty w interfejsie — kwoty nie są przeliczane.',
   },
   ru: {
     title: 'Региональные настройки',
@@ -34,7 +36,7 @@ const words = {
     zone: 'Часовой пояс',
     save: 'Сохранить',
     unknown: 'Не задано',
-    note: 'Выберите валюту исходных сумм. Изменение настройки не конвертирует деньги. Сохранённые отчёты POS сохраняют свою валюту.',
+    note: 'Валюта отображения меняет только символ валюты в интерфейсе — суммы не конвертируются.',
   },
 };
 
@@ -56,7 +58,10 @@ export default function RegionalSettings() {
         aria-label={w.title}
         title={w.title}
         onClick={() => {
-          if (!open) setValue(getSettings());
+          if (!open) {
+            const current = getSettings();
+            setValue({ ...current, currency: current.currency || DEFAULT_DISPLAY_CURRENCY });
+          }
           setOpen(!open);
         }}
         style={{ padding: '6px 10px', border: '1px solid #d4c8bb', borderRadius: 8 }}
@@ -67,8 +72,10 @@ export default function RegionalSettings() {
         <form
           onSubmit={e => {
             e.preventDefault();
-            localStorage.setItem('restaurantdom-region', JSON.stringify(regionalSettings(value)));
-            window.location.reload();
+            const saved = regionalSettings({ ...value, currency: value.currency || DEFAULT_DISPLAY_CURRENCY });
+            localStorage.setItem('restaurantdom-region', JSON.stringify(saved));
+            setDisplayCurrency(saved.currency || DEFAULT_DISPLAY_CURRENCY);
+            setOpen(false);
           }}
           style={{
             position: 'absolute',
@@ -89,12 +96,11 @@ export default function RegionalSettings() {
             {w.currency}
             <select
               className="demo-input w-full"
-              value={value.currency}
+              value={value.currency || DEFAULT_DISPLAY_CURRENCY}
               onChange={e => setValue({ ...value, currency: e.target.value })}
             >
-              <option value="">{w.unknown}</option>
               {Intl.supportedValuesOf('currency').map(c => (
-                <option key={c}>{c}</option>
+                <option key={c} value={c}>{c}</option>
               ))}
             </select>
           </label>
