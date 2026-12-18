@@ -8,8 +8,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 /** Hosted Payment Links for Restaurant Dom subscriptions. */
-export const LEGACY_PAYMENT_LINK = 'https://buy.stripe.com/6oU6oG0BM2NNghabQM3Je05';
-export const LEGACY_YEARLY_PAYMENT_LINK = 'https://buy.stripe.com/4gM5kC1FQ0FF9SM8EA3Je06';
+export const LEGACY_PAYMENT_LINK = 'https://buy.stripe.com/9B69ASgAK5ZZ3uo8EA3Je07';
+export const LEGACY_YEARLY_PAYMENT_LINK = 'https://buy.stripe.com/dRmaEW2JU4VVd4YcUQ3Je08';
 const STRIPE_API = 'https://api.stripe.com/v1';
 
 export type StripeConfig = {

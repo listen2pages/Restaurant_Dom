@@ -1312,6 +1312,22 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
   min-width: 0;
 }
 
+.rd-hero-video-frame {
+  aspect-ratio: 1216 / 1000;
+  border: 1px solid #ded7ca;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow: 0 22px 65px #63432012;
+  overflow: hidden;
+}
+
+.rd-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .rd-hero-float-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

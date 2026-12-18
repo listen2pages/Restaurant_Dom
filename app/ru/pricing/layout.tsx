@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: "Тариф — $99 / месяц",
-  description: "Полный доступ к инструментам управления рестораном за $99 в месяц или $990 в год (2 месяца бесплатно).",
+  title: "Тариф — $199 / месяц",
+  description: "Полный доступ к инструментам управления рестораном за $199 в месяц или $1,990 в год (2 месяца бесплатно).",
   alternates: { canonical: "/ru/pricing", languages: languageAlternates("/ru/pricing") },
   openGraph: {
-    title: "Тариф — $99 / месяц — Restaurant Dom",
-    description: "Полный доступ к инструментам управления рестораном за $99 в месяц или $990 в год (2 месяца бесплатно).",
+    title: "Тариф — $199 / месяц — Restaurant Dom",
+    description: "Полный доступ к инструментам управления рестораном за $199 в месяц или $1,990 в год (2 месяца бесплатно).",
     url: "/ru/pricing",
   },
 };

@@ -61,7 +61,7 @@ export default function TermsPage() {
             <p className="mb-2">
               {" Business management tools are available through the subscription described on the pricing page. "}</p>
             <p>
-              {" The subscription at $99 / month (or $990 / year with 2 months free) renews automatically and can be cancelled at any time before the end of the current billing period via the Stripe billing portal or by email. "}</p>
+              {" The subscription at $199 / month (or $1,990 / year with 2 months free) renews automatically and can be cancelled at any time before the end of the current billing period via the Stripe billing portal or by email. "}</p>
           </section>
 
           <section>

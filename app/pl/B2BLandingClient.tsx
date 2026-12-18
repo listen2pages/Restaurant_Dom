@@ -174,8 +174,18 @@ export default function B2BLandingClient() {
               </div>
             </div>
 
-            <div className="rd-hero-chart-frame">
-              <LandingCharts />
+            <div className="rd-hero-chart-frame rd-hero-video-frame">
+              <video
+                className="rd-hero-video"
+                src="/videos/sales-dashboard.mp4"
+                poster="/videos/sales-dashboard-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Nagranie panelu sprzedaży: dodanie pliku POS, analiza i wykresy przychodu"
+              />
             </div>
 
             <div className="rd-hero-float-row">

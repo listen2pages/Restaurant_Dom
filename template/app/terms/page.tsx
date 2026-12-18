@@ -69,7 +69,7 @@ export default function TermsPage() {
               Narzędzia zarządzania lokalem są dostępne w ramach subskrypcji opisanej na stronie oferty.
             </p>
             <p>
-              Subskrypcja w cenie $99 / miesiąc (lub $990 / rok z 2 miesiącami gratis) odnawia się automatycznie i może zostać anulowana w dowolnym momencie przed końcem bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo.
+              Subskrypcja w cenie $199 / miesiąc (lub $1,990 / rok z 2 miesiącami gratis) odnawia się automatycznie i może zostać anulowana w dowolnym momencie przed końcem bieżącego okresu rozliczeniowego w portalu płatności Stripe lub mailowo.
             </p>
           </section>
 
