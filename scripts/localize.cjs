@@ -171,6 +171,7 @@ function convert(source, file, locale) {
         } else if (
           s.startsWith('@/components/') &&
           !s.startsWith('@/components/live/') &&
+          !s.startsWith('@/components/tools/') &&
           ![
             '@/components/LanguageSelector',
             '@/components/RegionalSettings',
@@ -238,6 +239,7 @@ function convert(source, file, locale) {
           value = localPath(s, locale);
         }
         if (
+          !file.startsWith('app/tools/') &&
           ts.isPropertyAssignment(p) &&
           ['canonical', 'url'].includes(p.name.getText(ast)) &&
           s.startsWith('/') &&
@@ -312,7 +314,10 @@ function convert(source, file, locale) {
     );
   }
 
-  if (/app\/.+\/(page|layout)\.tsx$/.test(file) || file === 'app/page.tsx') {
+  if (
+    !file.startsWith('app/tools/') &&
+    (/app\/.+\/(page|layout)\.tsx$/.test(file) || file === 'app/page.tsx')
+  ) {
     source = importInto(source, "import { languageAlternates } from '@/i18n/routing';");
     source = source.replace(
       /canonical:\s*((?:"[^"\n]*"|'[^'\n]*'|`[^`]*`))(,?)/g,

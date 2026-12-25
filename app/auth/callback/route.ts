@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   if(searchParams.get('code')&&process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
     const supabase=await createClient();
     const {error}=await supabase.auth.exchangeCodeForSession(searchParams.get('code')!);
-    if(!error){const {data:{user}}=await supabase.auth.getUser();if(user){try{return finish(await isSubscriber(supabase,user.id)?'/home':stripLocale(safeReturnPath(searchParams.get('next'))));}catch{return finish('/login?message='+encodeURIComponent({en:'Cannot check your subscription. Try again.',pl:'Nie można sprawdzić subskrypcji. Spróbuj ponownie.',ru:'Не удалось проверить подписку. Попробуйте снова.'}[locale]));}}}
+    if(!error){const {data:{user}}=await supabase.auth.getUser();if(user){const nextPath=stripLocale(safeReturnPath(searchParams.get('next')));if(nextPath==='/tools'||nextPath.startsWith('/tools/')){return finish(nextPath);}try{return finish(await isSubscriber(supabase,user.id)?'/home':nextPath);}catch{return finish('/login?message='+encodeURIComponent({en:'Cannot check your subscription. Try again.',pl:'Nie można sprawdzić subskrypcji. Spróbuj ponownie.',ru:'Не удалось проверить подписку. Попробуйте снова.'}[locale]));}}}
   }
   return finish('/login?message='+encodeURIComponent({en:'Sign-in failed. Try again.',pl:'Logowanie nie powiodło się. Spróbuj ponownie.',ru:'Не удалось войти. Попробуйте снова.'}[locale]));
 }

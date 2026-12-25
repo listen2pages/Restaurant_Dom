@@ -101,8 +101,9 @@ export default function LandingNav() {
   )
     return null;
 
-  const publicRoutes = ['/', '/login', '/pricing', '/privacy-policy', '/terms'];
-  const isPublicRoute = publicRoutes.includes(pathname ?? '');
+  const publicRoutes = ['/', '/login', '/pricing', '/privacy-policy', '/terms', '/tools'];
+  const isPublicRoute =
+    publicRoutes.includes(pathname ?? '') || Boolean(pathname?.startsWith('/tools/'));
 
   if (!isPublicRoute) {
     return (
@@ -150,6 +151,7 @@ export default function LandingNav() {
             <Link href="#how-it-works">Jak to działa</Link>
           </>
         )}
+        <Link href="/tools">Narzędzia</Link>
         <Link href="/demo">Demo</Link>
         <Link href="/pricing">Oferta</Link>
       </nav>

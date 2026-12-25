@@ -1,0 +1,141 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ALL_SEO_PAGES, getRelatedPages, getSeoPageBySlug } from '@/utils/seo/catalog';
+import { BASE_URL } from '@/i18n/routing';
+import SeoPageLayout from '@/components/tools/SeoPageLayout';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return ALL_SEO_PAGES.map(item => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const item = getSeoPageBySlug(slug);
+  if (!item) return {};
+
+  const canonicalPath = `/tools/${item.slug}`;
+
+  return {
+    title: item.metaTitle,
+    description: item.metaDescription,
+    keywords: [item.keyword, item.categoryLabel, 'restaurant owner tools', 'Restaurant Dom'],
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: item.metaTitle,
+      description: item.metaDescription,
+      url: canonicalPath,
+      type: item.format === 'guide' ? 'article' : 'website',
+      siteName: 'Restaurant Dom',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: item.metaTitle,
+      description: item.metaDescription,
+    },
+  };
+}
+
+export default async function ToolOrGuidePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const item = getSeoPageBySlug(slug);
+  if (!item) notFound();
+
+  const related = getRelatedPages(item, 6);
+  const pageUrl = `${BASE_URL}/tools/${item.slug}`;
+
+  const primarySchema =
+    item.format === 'tool'
+      ? {
+          '@type': 'WebApplication',
+          '@id': `${pageUrl}#app`,
+          name: item.h1,
+          description: item.metaDescription,
+          url: pageUrl,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Any',
+          browserRequirements: 'Requires JavaScript',
+          inLanguage: 'en',
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          publisher: {
+            '@type': 'Organization',
+            '@id': `${BASE_URL}/#organization`,
+            name: 'Restaurant Dom',
+            url: BASE_URL,
+          },
+        }
+      : {
+          '@type': 'Article',
+          '@id': `${pageUrl}#article`,
+          headline: item.h1,
+          description: item.metaDescription,
+          url: pageUrl,
+          inLanguage: 'en',
+          datePublished: '2026-12-24',
+          dateModified: '2026-12-24',
+          mainEntityOfPage: pageUrl,
+          author: {
+            '@type': 'Organization',
+            name: 'Restaurant Dom Editorial Team',
+            url: BASE_URL,
+          },
+          publisher: {
+            '@type': 'Organization',
+            '@id': `${BASE_URL}/#organization`,
+            name: 'Restaurant Dom',
+            url: BASE_URL,
+          },
+        };
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      primarySchema,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${BASE_URL}/tools` },
+          { '@type': 'ListItem', position: 3, name: item.keyword, item: pageUrl },
+        ],
+      },
+      ...(item.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: item.faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <SeoPageLayout item={item} related={related} />
+    </>
+  );
+}

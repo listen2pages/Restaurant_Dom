@@ -173,6 +173,8 @@ export async function middleware(request: NextRequest) {
 
   const noindexPage = privatePage || path === '/login';
 
+  const isEnglishOnlyTools = path === '/tools' || path.startsWith('/tools/');
+
   if (!resource) {
     response.cookies.set('restaurantdom-locale', locale, {
       path: '/',
@@ -180,8 +182,8 @@ export async function middleware(request: NextRequest) {
       sameSite: 'lax',
       secure: request.nextUrl.protocol === 'https:',
     });
-    response.headers.set('Content-Language', locale);
-    if (!noindexPage) {
+    response.headers.set('Content-Language', isEnglishOnlyTools ? 'en' : locale);
+    if (!noindexPage && !isEnglishOnlyTools) {
       response.headers.set(
         'Link',
         [

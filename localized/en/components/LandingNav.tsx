@@ -7,7 +7,6 @@ import { ArrowRight, CreditCard, LogOut, LayoutDashboard, ChevronDown } from 'lu
 import { usePathname } from "@/i18n/navigation";
 import { createClient } from '@/utils/supabase/client';
 import LandingMobileMenu from "@/app/en/LandingMobileMenu";
-import CurrencySelector from '@/components/CurrencySelector';
 import LanguageSelector from '@/components/LanguageSelector';
 import RegionalSettings from '@/components/RegionalSettings';
 
@@ -102,13 +101,13 @@ export default function LandingNav() {
   )
     return null;
 
-  const publicRoutes = ['/', '/login', '/pricing', '/privacy-policy', '/terms'];
-  const isPublicRoute = publicRoutes.includes(pathname ?? '');
+  const publicRoutes = ['/', '/login', '/pricing', '/privacy-policy', '/terms', '/tools'];
+  const isPublicRoute =
+    publicRoutes.includes(pathname ?? '') || Boolean(pathname?.startsWith('/tools/'));
 
   if (!isPublicRoute) {
     return (
       <div className="locale-utility-nav">
-        <CurrencySelector />
         <LanguageSelector />
         <RegionalSettings />
       </div>
@@ -151,12 +150,12 @@ export default function LandingNav() {
             <Link href="#how-it-works">{"How it works"}</Link>
           </>
         )}
+        <Link href="/tools">{"Tools"}</Link>
         <Link href="/demo">{"Demo"}</Link>
         <Link href="/pricing">{"Plans"}</Link>
       </nav>
 
       <div className="landing-nav-actions">
-        <CurrencySelector />
         <LanguageSelector />
         <RegionalSettings />
         {isLoggedIn ? (

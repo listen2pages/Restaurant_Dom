@@ -28,6 +28,7 @@ import {
   Wifi,
 } from "lucide-react";
 import LandingCharts from "./LandingCharts";
+import FooterToolsDirectory from "@/components/tools/FooterToolsDirectory";
 
 import "./landing.css";
 
@@ -143,15 +144,15 @@ export default function B2BLandingClient() {
         >
           <div className="rd-hero-copy">
             <span className="landing-eyebrow">
-              <span className="landing-dot" /> {" ЕДИНАЯ ПЛАТФОРМА ДЛЯ РЕСТОРАНОВ И КАФЕ "}</span>
+              <span className="landing-dot" /> {" ОПЕРАЦИОННАЯ СИСТЕМА ДЛЯ СОВРЕМЕННЫХ РЕСТОРАНОВ "}</span>
             <h1 id="landing-h1" className="rd-brand-mark">
               Restaurant Dom
             </h1>
             <h2 className="rd-hero-title">
-              {" Одна платформа для ресторанов и кафе. "}<br />
-              <span>{"Полный контроль"}</span> {" от столика до кухни. "}</h2>
+              {" Одна NFC-метка на столике. "}<br />
+              <span>{"Полный контроль"}</span> {" над всем рестораном. "}</h2>
             <p className="rd-hero-lead">
-              {" Живые заказы за столиком (NFC и QR), программа лояльности с SMS и WhatsApp маркетингом, аналитика POS и CRM, графики и расчёт зарплат, AI-учёт склада и рецептуры с маржой — всё в одной системе. "}</p>
+              {" Заказы за столиком по NFC, SMS и WhatsApp маркетинг, глубокая CRM и POS аналитика, графики персонала на основе данных, AI-бот учёта склада в Telegram и рецептуры со связанной маржой — всё в одной системе. "}</p>
             <Actions />
             <div className="landing-hero-notes">
               <span>
@@ -853,12 +854,15 @@ export default function B2BLandingClient() {
         </section>
       </main>
 
+      <FooterToolsDirectory />
+
       <footer className="landing-footer landing-wrap">
         <div>
           <strong>Restaurant Dom</strong>
           <p>{"Комплексная операционная система для современных ресторанов, кафе и баров."}</p>
         </div>
         <nav aria-label="Подвал сайта">
+          <Link href="/tools">{"Инструменты"}</Link>
           <Link href="/demo-live">{"Live Демо"}</Link>
           <Link href="/demo">{"Демо"}</Link>
           <Link href="/pricing">{"Тарифы"}</Link>

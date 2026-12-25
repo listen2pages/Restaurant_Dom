@@ -28,6 +28,7 @@ import {
   Wifi,
 } from "lucide-react";
 import LandingCharts from "./LandingCharts";
+import FooterToolsDirectory from "@/components/tools/FooterToolsDirectory";
 
 import "./landing.css";
 
@@ -973,12 +974,15 @@ export default function B2BLandingClient() {
         </section>
       </main>
 
+      <FooterToolsDirectory />
+
       <footer className="landing-footer landing-wrap">
         <div>
           <strong>Restaurant Dom</strong>
           <p>Kompleksowy system operacyjny dla restauracji, kawiarni i barów.</p>
         </div>
         <nav aria-label="Stopka">
+          <Link href="/tools">Narzędzia</Link>
           <Link href="/demo-live">Live Demo</Link>
           <Link href="/demo">Demo</Link>
           <Link href="/pricing">Cennik</Link>

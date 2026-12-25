@@ -26,6 +26,7 @@ export default function LandingMobileMenu() {
       >
         <Link href="#features">{"Features"}</Link>
         <Link href="#how-it-works">{"How it works"}</Link>
+        <Link href="/tools">{"Tools"}</Link>
         <Link href="/demo">{"Demo"}</Link>
         <Link href="/pricing">{"Choose a subscription"}</Link>
         <Link href="/login">{"Sign in"}</Link>
