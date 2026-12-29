@@ -998,5 +998,45 @@
     "en": "Tools",
     "pl": "Narzędzia",
     "ru": "Инструменты"
+  },
+  "Kompleksowe": {
+    "en": "All in one",
+    "pl": "Kompleksowe",
+    "ru": "Комплексная"
+  },
+  "oprogramowanie do zarządzania restauracją": {
+    "en": "restaurant management software",
+    "pl": "oprogramowanie do zarządzania restauracją",
+    "ru": "программа для управления рестораном"
+  },
+  "Cennik Restaurant Dom": {
+    "en": "Restaurant Dom pricing",
+    "pl": "Cennik Restaurant Dom",
+    "ru": "Цены Restaurant Dom"
+  },
+  "Oprogramowanie do zarządzania restauracją w Polsce": {
+    "en": "Restaurant management software UK",
+    "pl": "Oprogramowanie do zarządzania restauracją w Polsce",
+    "ru": "Система управления рестораном онлайн"
+  },
+  "Oprogramowanie do zarządzania restauracją": {
+    "en": "Restaurant management software",
+    "pl": "Oprogramowanie do zarządzania restauracją",
+    "ru": "Программа для управления рестораном"
+  },
+  "Oprogramowanie do zarządzania menu restauracji": {
+    "en": "Restaurant menu management software",
+    "pl": "Oprogramowanie do zarządzania menu restauracji",
+    "ru": "Программа для управления меню ресторана"
+  },
+  "Oprogramowanie do zarządzania personelem restauracji": {
+    "en": "Restaurant workforce management software",
+    "pl": "Oprogramowanie do zarządzania personelem restauracji",
+    "ru": "Программа для управления персоналом ресторана"
+  },
+  "Oprogramowanie do zarządzania magazynem restauracji": {
+    "en": "Restaurant stock management software",
+    "pl": "Oprogramowanie do zarządzania magazynem restauracji",
+    "ru": "Программа для управления складом ресторана"
   }
 }

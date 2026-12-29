@@ -934,6 +934,7 @@ export default function LiveDashboardClient({ mode = 'live' }: { mode?: 'live' |
       {/* Main Content + Optional Demo Phone Simulator */}
       <div className="live-shell-body">
         <main className="live-main-area">
+          {mode === 'demo' && <h1 className="sr-only">{c.demoH1}</h1>}
           {/* Live KPI Bar */}
           <div className="live-kpi-strip">
             <div className="live-kpi-card">

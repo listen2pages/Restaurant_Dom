@@ -171,7 +171,7 @@ export default function B2BLandingClient() {
             <span className="landing-eyebrow">
               <span className="landing-dot" /> {" THE OPERATING SYSTEM FOR MODERN RESTAURANTS "}</span>
             <h1 id="landing-h1" className="rd-hero-title">
-              <span>{"Complete control"}</span> {" over your entire restaurant. "}</h1>
+              <span>{"All in one"}</span> {" restaurant management software "}</h1>
             <nav
               className="rd-hero-pillars-wrap"
               aria-label="Five pillars in one platform"

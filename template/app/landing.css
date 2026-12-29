@@ -37,6 +37,12 @@ html:has(.saas-landing) {
   margin-inline: auto;
 }
 .landing-nav {
+  --ink: #3f2716;
+  --green: #19613e;
+  --muted: #756b60;
+  --line: #e4ddd1;
+  color: var(--ink);
+  font-family: var(--font-jakarta), sans-serif;
   min-height: 76px;
   display: flex;
   align-items: center;

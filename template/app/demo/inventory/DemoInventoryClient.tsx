@@ -110,7 +110,7 @@ export default function DemoInventoryClient({
   return (
     <main className="demo-shell demo-has-floating">
       <div className="demo-container pb-24">
-        <h1 className="sr-only">Magazyn</h1>
+        <h1 className="sr-only">Oprogramowanie do zarządzania magazynem restauracji</h1>
         <div className="inventory-period-tools">
           <label>
             <input type="checkbox" checked={comparing} onChange={e => setComparing(e.target.checked)} /> Porównaj miesiące

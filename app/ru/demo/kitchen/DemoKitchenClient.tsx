@@ -34,7 +34,7 @@ export default function DemoKitchenClient({
   return (
     <main className="demo-shell demo-kitchen demo-has-floating">
       <div className="demo-container pb-24">
-        <h1 className="sr-only">{"Кухня"}</h1>
+        <h1 className="sr-only">{"Программа для управления меню ресторана"}</h1>
         <div className="demo-mobile-first">
           <section className="demo-kpis demo-kitchen-stats" aria-label="Сводка меню">
             <div className="demo-kpi">

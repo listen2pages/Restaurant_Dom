@@ -96,7 +96,7 @@ export default function DemoStaffClient({
   return (
     <main className="demo-shell demo-staff demo-has-floating">
       <div className="demo-container pb-24">
-        <h1 className="sr-only">{"Персонал и зарплаты"}</h1>
+        <h1 className="sr-only">{"Программа для управления персоналом ресторана"}</h1>
         <div id="staff-tabs">
           <StaffControls
             tab={tab}

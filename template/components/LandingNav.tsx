@@ -97,7 +97,8 @@ export default function LandingNav() {
     pathname?.startsWith('/home') ||
     pathname?.startsWith('/demo') ||
     pathname?.startsWith('/live') ||
-    pathname?.startsWith('/t/')
+    pathname?.startsWith('/t/') ||
+    pathname?.startsWith('/clock')
   )
     return null;
 

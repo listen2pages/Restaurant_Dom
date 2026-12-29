@@ -110,7 +110,7 @@ export default function PricingPage() {
               <span className="landing-dot" />
               {" ОДИН ТАРИФ. ВСЕ ИНСТРУМЕНТЫ. "}</span>
             <h1 id="pricing-h1" style={{ fontSize: 20, marginTop: 26, marginBottom: 13 }}>
-              {" Restaurant Dom "}</h1>
+              {" Цены Restaurant Dom "}</h1>
             <h2 style={{ fontSize: 'clamp(38px,4vw,58px)', lineHeight: 1.1 }}>
               {" $199 / месяц. "}<br />
               <span>{"2 месяца бесплатно за год."}</span>

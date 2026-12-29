@@ -6,6 +6,7 @@ import PolishNav from '@/localized/pl/components/LandingNav';
 import RussianNav from '@/localized/ru/components/LandingNav';
 import { BASE_URL, type Locale } from '@/i18n/routing';
 import './en/globals.css';
+import './en/landing.css';
 import './en/demo/demo.css';
 import './localization.css';
 import './workspace.css';

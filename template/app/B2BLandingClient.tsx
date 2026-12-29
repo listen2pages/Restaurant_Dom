@@ -173,7 +173,7 @@ export default function B2BLandingClient() {
               GASTRONOMII
             </span>
             <h1 id="landing-h1" className="rd-hero-title">
-              <span>Pełna kontrola</span> nad całą restauracją.
+              <span>Kompleksowe</span> oprogramowanie do zarządzania restauracją
             </h1>
             <nav
               className="rd-hero-pillars-wrap"

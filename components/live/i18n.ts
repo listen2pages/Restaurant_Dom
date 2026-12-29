@@ -3,6 +3,7 @@ import type { Locale } from '@/i18n/routing';
 export const liveCopy = {
   en: {
     brandSub: 'LIVE FLOOR & TABLE ORDERING',
+    demoH1: 'Restaurant table management software',
     loadingLive: 'Loading Live Operations…',
     demoBanner: 'Interactive Live Demo · Click "Guest Phone Simulator" to see what guests see on their phones',
     demoCta: 'Choose a plan',
@@ -281,6 +282,7 @@ export const liveCopy = {
   },
   pl: {
     brandSub: 'SALA NA ŻYWO I ZAMÓWIENIA ZE STOLIKA',
+    demoH1: 'Oprogramowanie do zarządzania stolikami w restauracji',
     loadingLive: 'Ładowanie trybu Live…',
     demoBanner: 'Interaktywne Demo Live · Kliknij „Symulator telefonu gościa”, aby zobaczyć widok na telefonie gościa',
     demoCta: 'Wybierz plan',
@@ -559,6 +561,7 @@ export const liveCopy = {
   },
   ru: {
     brandSub: 'ЗАЛ LIVE И ЗАКАЗЫ ЗА СТОЛИКОМ',
+    demoH1: 'Программа для управления столиками в ресторане',
     loadingLive: 'Загрузка режима Live…',
     demoBanner: 'Интерактивное демо Live · Нажмите «Симулятор телефона гостя», чтобы увидеть экран на телефоне гостя',
     demoCta: 'Выбрать тариф',

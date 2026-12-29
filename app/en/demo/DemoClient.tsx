@@ -16,7 +16,7 @@ export default function DemoClient({ files }: { files: UploadedFile[] }) {
   return (
     <main className="demo-shell">
       <div className="demo-container">
-        <h1 className="sr-only">{"Restaurant management software demo"}</h1>
+        <h1 className="sr-only">{"Restaurant management software UK"}</h1>
         <section aria-label="Restaurant modules">
           <div className="demo-modules">
             {modules.map((module, index) => (
