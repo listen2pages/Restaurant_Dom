@@ -33,11 +33,36 @@ import FooterToolsDirectory from "@/components/tools/FooterToolsDirectory";
 import "./landing.css";
 
 const pillarLinks = [
-  { id: "live-order", icon: Nfc, label: "01 Заказы NFC" },
-  { id: "marketing", icon: MessageSquareText, label: "02 SMS и WhatsApp" },
-  { id: "crm", icon: BarChart3, label: "03 CRM и POS" },
-  { id: "staff", icon: Users, label: "04 Персонал" },
-  { id: "inventory", icon: Package, label: "05 Склад и Кухня" },
+  {
+    id: "live-order",
+    icon: Nfc,
+    label: "Заказы NFC",
+    detail: "Заказы за столиком без приложений",
+  },
+  {
+    id: "marketing",
+    icon: MessageSquareText,
+    label: "SMS и WhatsApp",
+    detail: "Автоматические рассылки гостям",
+  },
+  {
+    id: "crm",
+    icon: BarChart3,
+    label: "Аналитика CRM и POS",
+    detail: "Глубокая аналитика продаж и гостей",
+  },
+  {
+    id: "staff",
+    icon: Users,
+    label: "График и персонал",
+    detail: "Смены по спросу и PIN-учёт",
+  },
+  {
+    id: "inventory",
+    icon: Package,
+    label: "AI-склад и кухня",
+    detail: "Telegram AI-бот и маржа рецептур",
+  },
 ];
 
 const marketingStats = [
@@ -145,14 +170,37 @@ export default function B2BLandingClient() {
           <div className="rd-hero-copy">
             <span className="landing-eyebrow">
               <span className="landing-dot" /> {" ОПЕРАЦИОННАЯ СИСТЕМА ДЛЯ СОВРЕМЕННЫХ РЕСТОРАНОВ "}</span>
-            <h1 id="landing-h1" className="rd-brand-mark">
-              Restaurant Dom
-            </h1>
-            <h2 className="rd-hero-title">
-              {" Одна NFC-метка на столике. "}<br />
-              <span>{"Полный контроль"}</span> {" над всем рестораном. "}</h2>
-            <p className="rd-hero-lead">
-              {" Заказы за столиком по NFC, SMS и WhatsApp маркетинг, глубокая CRM и POS аналитика, графики персонала на основе данных, AI-бот учёта склада в Telegram и рецептуры со связанной маржой — всё в одной системе. "}</p>
+            <h1 id="landing-h1" className="rd-hero-title">
+              <span>{"Полный контроль"}</span> {" над всем рестораном. "}</h1>
+            <nav
+              className="rd-hero-pillars-wrap"
+              aria-label="Пять модулей в одной платформе"
+            >
+              <span className="rd-hero-pillars-label">
+                {" Пять модулей в одной платформе "}</span>
+              <div className="rd-hero-pillars">
+                {pillarLinks.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={"#" + item.id}
+                    className="rd-pillar-tile"
+                  >
+                    <span className="rd-pillar-tile-icon" aria-hidden="true">
+                      <item.icon size={16} />
+                    </span>
+                    <span className="rd-pillar-tile-body">
+                      <strong>{item.label}</strong>
+                      <span>{item.detail}</span>
+                    </span>
+                    <ArrowRight
+                      size={14}
+                      className="rd-pillar-tile-arrow"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </nav>
             <Actions />
             <div className="landing-hero-notes">
               <span>
@@ -165,16 +213,6 @@ export default function B2BLandingClient() {
           </div>
 
           <div className="rd-hero-stage">
-            <div className="rd-hero-nfc-pill">
-              <span className="rd-nfc-pulse">
-                <Nfc size={16} />
-              </span>
-              <div>
-                <strong>{"Столик 5 · NFC-метка активна"}</strong>
-                <span>{"2 телефона · Общий счёт"}</span>
-              </div>
-            </div>
-
             <div className="rd-hero-chart-frame rd-hero-video-frame">
               <video
                 className="rd-hero-video"
@@ -213,21 +251,6 @@ export default function B2BLandingClient() {
             </div>
           </div>
         </section>
-
-        {/* ── PILLAR JUMP STRIP ── */}
-        <div className="landing-strip rd-strip">
-          <div className="landing-wrap">
-            <span>{"Пять модулей Restaurant Dom:"}</span>
-            <div className="rd-strip-links">
-              {pillarLinks.map((item) => (
-                <Link key={item.id} href={"#" + item.id}>
-                  <item.icon size={16} />
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
 
         {/* ── FEATURE 1A: LIVE TABLE ORDER (NFC) ── */}
         <section

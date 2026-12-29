@@ -33,11 +33,36 @@ import FooterToolsDirectory from "@/components/tools/FooterToolsDirectory";
 import "./landing.css";
 
 const pillarLinks = [
-  { id: "live-order", icon: Nfc, label: "01 Zamówienia NFC" },
-  { id: "marketing", icon: MessageSquareText, label: "02 Marketing SMS" },
-  { id: "crm", icon: BarChart3, label: "03 CRM i POS" },
-  { id: "staff", icon: Users, label: "04 Personel" },
-  { id: "inventory", icon: Package, label: "05 Magazyn i Kuchnia" },
+  {
+    id: "live-order",
+    icon: Nfc,
+    label: "Zamówienia NFC",
+    detail: "Zamówienia ze stolika bez aplikacji",
+  },
+  {
+    id: "marketing",
+    icon: MessageSquareText,
+    label: "SMS i WhatsApp",
+    detail: "Automatyczne kampanie do gości",
+  },
+  {
+    id: "crm",
+    icon: BarChart3,
+    label: "Analityka CRM i POS",
+    detail: "Pełna analityka sprzedaży i gości",
+  },
+  {
+    id: "staff",
+    icon: Users,
+    label: "Grafik i personel",
+    detail: "Zmiany z danych i PIN clock-in",
+  },
+  {
+    id: "inventory",
+    icon: Package,
+    label: "Magazyn AI i kuchnia",
+    detail: "Bot Telegram AI i marże receptur",
+  },
 ];
 
 const marketingStats = [
@@ -147,20 +172,39 @@ export default function B2BLandingClient() {
               <span className="landing-dot" /> SYSTEM OPERACYJNY DLA NOWOCZESNEJ
               GASTRONOMII
             </span>
-            <h1 id="landing-h1" className="rd-brand-mark">
-              Restaurant Dom
-            </h1>
-            <h2 className="rd-hero-title">
-              Jeden tag NFC na stoliku.
-              <br />
+            <h1 id="landing-h1" className="rd-hero-title">
               <span>Pełna kontrola</span> nad całą restauracją.
-            </h2>
-            <p className="rd-hero-lead">
-              Zamówienia ze stolika przez NFC, marketing SMS i WhatsApp,
-              analityka CRM i POS, grafik oparty na danych, magazyn z botem AI w
-              Telegramie oraz receptury połączone z marżą — wszystko w jednym
-              miejscu.
-            </p>
+            </h1>
+            <nav
+              className="rd-hero-pillars-wrap"
+              aria-label="Pięć filarów w jednej platformie"
+            >
+              <span className="rd-hero-pillars-label">
+                Pięć filarów w jednej platformie
+              </span>
+              <div className="rd-hero-pillars">
+                {pillarLinks.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={"#" + item.id}
+                    className="rd-pillar-tile"
+                  >
+                    <span className="rd-pillar-tile-icon" aria-hidden="true">
+                      <item.icon size={16} />
+                    </span>
+                    <span className="rd-pillar-tile-body">
+                      <strong>{item.label}</strong>
+                      <span>{item.detail}</span>
+                    </span>
+                    <ArrowRight
+                      size={14}
+                      className="rd-pillar-tile-arrow"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </nav>
             <Actions />
             <div className="landing-hero-notes">
               <span>
@@ -176,16 +220,6 @@ export default function B2BLandingClient() {
           </div>
 
           <div className="rd-hero-stage">
-            <div className="rd-hero-nfc-pill">
-              <span className="rd-nfc-pulse">
-                <Nfc size={16} />
-              </span>
-              <div>
-                <strong>Stolik 5 · Tag NFC aktywny</strong>
-                <span>2 telefony · Ten sam rachunek</span>
-              </div>
-            </div>
-
             <div className="rd-hero-chart-frame rd-hero-video-frame">
               <video
                 className="rd-hero-video"
@@ -224,21 +258,6 @@ export default function B2BLandingClient() {
             </div>
           </div>
         </section>
-
-        {/* ── PILLAR JUMP STRIP ── */}
-        <div className="landing-strip rd-strip">
-          <div className="landing-wrap">
-            <span>Pięć filarów Restaurant Dom:</span>
-            <div className="rd-strip-links">
-              {pillarLinks.map((item) => (
-                <Link key={item.id} href={"#" + item.id}>
-                  <item.icon size={16} />
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
 
         {/* ── FEATURE 1A: LIVE TABLE ORDER (NFC) ── */}
         <section

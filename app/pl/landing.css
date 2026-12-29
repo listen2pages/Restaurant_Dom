@@ -1,3 +1,6 @@
+html:has(.saas-landing) {
+  scroll-behavior: smooth;
+}
 .saas-landing {
   --ink: #3f2716;
   --green: #19613e;
@@ -34,12 +37,12 @@
   margin-inline: auto;
 }
 .landing-nav {
-  min-height: 90px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  padding: 18px max(32px, calc((100vw - 1380px) / 2));
+  padding: 12px max(32px, calc((100vw - 1380px) / 2));
   border-bottom: 1px solid var(--line);
   background: #faf7f2f5;
   position: sticky;
@@ -1227,26 +1230,22 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
 /* ── HERO ── */
 .rd-hero {
   display: grid;
-  grid-template-columns: 1.02fr 1.08fr;
-  gap: 56px;
-  align-items: center;
-  padding-top: 76px;
-  padding-bottom: 84px;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 44px;
+  align-items: start;
+  padding-top: 28px;
+  padding-bottom: 52px;
 }
 
-.rd-brand-mark {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--green);
-  margin: 20px 0 10px;
-  letter-spacing: -0.02em;
+.rd-hero-copy {
+  padding-top: 8px;
 }
 
 .rd-hero-title {
-  font-size: clamp(40px, 4.3vw, 62px);
-  line-height: 1.07;
+  font-size: clamp(38px, 4vw, 56px);
+  line-height: 1.06;
   font-weight: 850;
-  margin: 0;
+  margin: 12px 0 0;
   color: var(--ink);
 }
 
@@ -1254,19 +1253,125 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
   color: var(--green);
 }
 
-.rd-hero-lead {
-  font-size: 15.5px;
-  line-height: 1.75;
-  margin: 22px 0 28px;
-  max-width: 530px;
+.rd-hero-pillars-wrap {
+  margin: 18px 0 22px;
+}
+
+.rd-hero-pillars-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.rd-hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rd-pillar-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--rd-paper);
+  border: 1px solid var(--rd-border);
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.rd-pillar-tile:last-child {
+  grid-column: 1 / -1;
+}
+
+.rd-pillar-tile:hover,
+.rd-pillar-tile:focus-visible {
+  border-color: var(--green);
+  background: #f3f9f5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(25, 97, 62, 0.09);
+}
+
+.rd-pillar-tile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #e8f2eb;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.rd-pillar-tile:hover .rd-pillar-tile-icon,
+.rd-pillar-tile:focus-visible .rd-pillar-tile-icon {
+  background: var(--green);
+  color: #fff;
+}
+
+.rd-pillar-tile-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.rd-pillar-tile-body strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.rd-pillar-tile-body span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+.rd-pillar-tile-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  opacity: 0.65;
+  transition:
+    transform 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.rd-pillar-tile:hover .rd-pillar-tile-arrow,
+.rd-pillar-tile:focus-visible .rd-pillar-tile-arrow {
+  color: var(--green);
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.rd-hero-copy .landing-button {
+  padding: 14px 22px;
+}
+
+.rd-hero-copy .landing-hero-notes {
+  margin-top: 14px;
 }
 
 .rd-hero-stage {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -1275,7 +1380,7 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px 10px 12px;
+  padding: 8px 14px 8px 10px;
   border-radius: 999px;
   background: var(--rd-paper);
   border: 1px solid var(--rd-border);
@@ -2582,8 +2687,8 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
 /* ── RESPONSIVE BREAKPOINTS FOR .rd-* ── */
 @media (max-width: 1100px) {
   .rd-hero {
-    gap: 34px;
-    padding-top: 56px;
+    gap: 32px;
+    padding-top: 24px;
   }
   .rd-stats-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -2606,6 +2711,7 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
     gap: 36px;
   }
   .rd-hero-copy {
+    padding-top: 0;
     text-align: center;
     max-width: 640px;
     margin-inline: auto;
@@ -2640,12 +2746,13 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
 
 @media (max-width: 600px) {
   .rd-hero {
-    padding-top: 36px;
-    padding-bottom: 48px;
+    padding-top: 24px;
+    padding-bottom: 40px;
   }
   .rd-hero-title {
     font-size: 36px;
   }
+  .rd-hero-pillars,
   .rd-hero-float-row,
   .rd-floor-grid,
   .rd-marketing-flow,
@@ -2675,6 +2782,7 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:has(.saas-landing),
   .saas-landing * {
     animation: none !important;
     transition: none !important;

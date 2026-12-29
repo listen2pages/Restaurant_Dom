@@ -114,6 +114,61 @@
     "pl": "05 Magazyn i Kuchnia",
     "ru": "05 Склад и Кухня"
   },
+  "Pięć filarów w jednej platformie": {
+    "en": "Five pillars in one platform",
+    "pl": "Pięć filarów w jednej platformie",
+    "ru": "Пять модулей в одной платформе"
+  },
+  "Zamówienia NFC": {
+    "en": "Live Table Order",
+    "pl": "Zamówienia NFC",
+    "ru": "Заказы NFC"
+  },
+  "Zamówienia ze stolika bez aplikacji": {
+    "en": "NFC order-at-table, no app",
+    "pl": "Zamówienia ze stolika bez aplikacji",
+    "ru": "Заказы за столиком без приложений"
+  },
+  "SMS i WhatsApp": {
+    "en": "SMS & WhatsApp",
+    "pl": "SMS i WhatsApp",
+    "ru": "SMS и WhatsApp"
+  },
+  "Automatyczne kampanie do gości": {
+    "en": "Automated guest campaigns",
+    "pl": "Automatyczne kampanie do gości",
+    "ru": "Автоматические рассылки гостям"
+  },
+  "Analityka CRM i POS": {
+    "en": "CRM & POS Analytics",
+    "pl": "Analityka CRM i POS",
+    "ru": "Аналитика CRM и POS"
+  },
+  "Pełna analityka sprzedaży i gości": {
+    "en": "Deep sales & guest insights",
+    "pl": "Pełna analityka sprzedaży i gości",
+    "ru": "Глубокая аналитика продаж и гостей"
+  },
+  "Grafik i personel": {
+    "en": "Staff & Scheduling",
+    "pl": "Grafik i personel",
+    "ru": "График и персонал"
+  },
+  "Zmiany z danych i PIN clock-in": {
+    "en": "Demand-matched shifts & PIN",
+    "pl": "Zmiany z danych i PIN clock-in",
+    "ru": "Смены по спросу и PIN-учёт"
+  },
+  "Magazyn AI i kuchnia": {
+    "en": "AI Inventory & Kitchen",
+    "pl": "Magazyn AI i kuchnia",
+    "ru": "AI-склад и кухня"
+  },
+  "Bot Telegram AI i marże receptur": {
+    "en": "Telegram AI stock & recipe margins",
+    "pl": "Bot Telegram AI i marże receptur",
+    "ru": "Telegram AI-бот и маржа рецептур"
+  },
   "01A / LIVE TABLE ORDER · TAG NFC": {
     "en": "01A / LIVE TABLE ORDER · NFC TAG",
     "pl": "01A / LIVE TABLE ORDER · TAG NFC",
