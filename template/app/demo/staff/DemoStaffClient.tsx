@@ -4,7 +4,7 @@ import { useRegionalSettings } from '@/i18n/useRegionalSettings';
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { Plus } from 'lucide-react';
+import { ExternalLink, Plus, Tablet } from 'lucide-react';
 import { useWorkspacePeriod } from '@/i18n/WorkspacePeriod';
 import { datesBetween, monthEnd } from '@/utils/workspace/dates';
 import { validPeriod } from '@/utils/panel/types';
@@ -81,6 +81,10 @@ export default function DemoStaffClient({
   const visibleDates = dates.slice(page * 7, page * 7 + 7);
   const filtered = members.filter(m =>
     (m.name + ' ' + m.position + ' ' + m.category).toLocaleLowerCase('pl-PL').includes(query.toLocaleLowerCase('pl-PL')),
+  );
+  const demoPinsById = useMemo(
+    () => new Map(members.map((m, idx) => [m.id, String(1420 + idx * 137).slice(0, 4)])),
+    [members],
   );
 
   const stats = (m: Member) => (rangeValid ? payroll(m, shifts, effectiveRates, start, end) : { hours: 0, days: 0, pay: null });
@@ -336,7 +340,7 @@ export default function DemoStaffClient({
               </div>
             </details>
           </section>
-        ) : (
+        ) : tab === 'pay' ? (
           <section role="tabpanel" id="pay-panel" aria-labelledby="pay-tab">
             <section className="demo-payroll staff-pay-tab" aria-labelledby="payroll-title">
               <div className="demo-section-head">
@@ -412,6 +416,59 @@ export default function DemoStaffClient({
                 <strong>{money(totalPay)} brutto</strong>
               </div>
             </section>
+          </section>
+        ) : (
+          <section role="tabpanel" id="hours-panel" aria-labelledby="hours-tab" className="hours-calc-panel">
+            <div className="hours-kiosk-banner">
+              <div className="hours-kiosk-banner-copy">
+                <span className="hours-kiosk-badge">4-DIGIT PIN TIME CLOCK</span>
+                <h2>Kalkulator godzin · Kod PIN (4 cyfry)</h2>
+                <p>
+                  Ustaw imię, zdjęcie i 4-cyfrowy kod PIN dla każdego pracownika, a następnie otwórz pełnoekranowy kiosk na tablecie lub telefonie w restauracji.
+                </p>
+              </div>
+              <div className="hours-kiosk-banner-actions">
+                <a
+                  href="/clock/demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hours-kiosk-launch-btn"
+                >
+                  <Tablet size={17} />
+                  <span>Otwórz kiosk w nowej karcie</span>
+                  <ExternalLink size={15} />
+                </a>
+              </div>
+            </div>
+            <div className="hours-member-list">
+              {filtered.map(member => (
+                <article key={member.id} className="hours-member-card">
+                  <div className="hours-member-main">
+                    <div className="hours-member-identity">
+                      <Avatar member={member} />
+                      <div className="hours-member-meta">
+                        <div className="hours-member-name-row">
+                          <h4>{member.name}</h4>
+                          <span className="hours-idle-badge">{member.position}</span>
+                        </div>
+                        <p className="demo-muted">{member.category}</p>
+                      </div>
+                    </div>
+                    <div className="hours-pin-box">
+                      <span className="hours-field-label">Kod PIN</span>
+                      <code className="hours-pin-code">{demoPinsById.get(member.id) || '1420'}</code>
+                    </div>
+                    <div className="hours-data-box">
+                      <span className="hours-field-label">Godziny</span>
+                      <div className="hours-data-values">
+                        <strong>{num(stats(member).hours)} h</strong>
+                        <small>{stats(member).days} dni pracy</small>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </section>
         )}
 

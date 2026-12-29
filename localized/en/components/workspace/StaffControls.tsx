@@ -1,22 +1,39 @@
 'use client';
 import {useRef,type KeyboardEvent} from 'react';
-import {Users,CalendarDays,Search,SlidersHorizontal,ChevronLeft,ChevronRight,Calculator,Info,X} from 'lucide-react';
+import {Users,CalendarDays,Search,SlidersHorizontal,ChevronLeft,ChevronRight,Calculator,Info,X,KeyRound} from 'lucide-react';
 import {validPeriod} from "@/localized/en/utils/panel/types";
 import {monthEnd,validDate} from '@/utils/workspace/dates';
 
-type Props={tab:string;onTab:(tab:string)=>void;count:number;query:string;onQuery:(query:string)=>void;start:string;end:string;onRange:(start:string,end:string)=>void;onMonth:(period:string)=>void};
+type Props={tab:string;onTab:(tab:string)=>void;count:number;activeClockCount?:number;query:string;onQuery:(query:string)=>void;start:string;end:string;onRange:(start:string,end:string)=>void;onMonth:(period:string)=>void};
 function closeOnEscape(event:KeyboardEvent<HTMLDetailsElement>){if(event.key==='Escape'){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus();}}
-const tabs=['team','schedule','pay'] as const;
-export default function StaffControls({tab,onTab,count,query,onQuery,start,end,onRange,onMonth}:Props){
+const tabs=['team','schedule','pay','hours'] as const;
+export default function StaffControls({tab,onTab,count,activeClockCount=0,query,onQuery,start,end,onRange,onMonth}:Props){
  const range=useRef<HTMLDetailsElement>(null),period=start.slice(0,7);
  const fullMonth=validPeriod(period)&&start===period+'-01'&&end===monthEnd(period);
- const items:[typeof tabs[number],string][]=[['team',"Team"],['schedule',"Schedule"],['pay',"Pay"]];
+ const items:[typeof tabs[number],string,string][]=[
+  ['team',"Team","Profiles & rates"],
+  ['schedule',"Schedule","Shifts & calendar"],
+  ['pay',"Pay","Payroll summary"],
+  ['hours',"Hours Calculator","4-digit PIN & kiosk"],
+ ];
  return <div className="staff-controls">
-  <div className="demo-tabs staff-view-tabs" role="tablist" aria-label="Staff view">{items.map(([key,label],index)=><button key={key} id={key+'-tab'} role="tab" aria-selected={tab===key} aria-controls={key+'-panel'} tabIndex={tab===key?0:-1} onClick={()=>onTab(key)} onKeyDown={event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?tabs[0]:event.key==='End'?tabs[tabs.length-1]:tabs[(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];onTab(next);document.getElementById(next+'-tab')?.focus();}}}>{key==='team'?<Users size={16}/>:key==='schedule'?<CalendarDays size={16}/>:<Calculator size={16}/>}<span>{label}</span>{key==='team'&&<small>{count}</small>}</button>)}</div>
-  <div className="staff-period-controls">
-   <details ref={range} className="staff-range-menu" onKeyDown={closeOnEscape}><summary title="Change date range"><SlidersHorizontal size={15}/><span>{fullMonth?"Dates":"Custom dates"}</span></summary><div className="staff-range-popover"><div className="staff-popover-head"><strong>{"Date range"}</strong><button type="button" className="demo-icon-button" aria-label="Close" onClick={()=>{if(range.current)range.current.open=false;}}><X size={16}/></button></div><div className="staff-range-fields"><label>{"From"}<input className="demo-input" type="date" min="2025-01-01" max="2027-12-31" value={start} onChange={event=>onRange(event.target.value,end)}/></label><label>{"To (inclusive)"}<input className="demo-input" type="date" min={start} max="2027-12-31" value={end} onChange={event=>onRange(start,event.target.value)}/></label></div><p className="demo-muted">{"This range applies to cards, schedule and calculator."}</p><button type="button" className="demo-button demo-button-secondary" onClick={()=>{onMonth(validPeriod(period)?period:'2026-01');if(range.current)range.current.open=false;}}>{"Full month"}</button></div></details>
+  <div className="staff-view-cards" role="tablist" aria-label="Staff view">{items.map(([key,label,subtitle],index)=><button key={key} id={key+'-tab'} type="button" role="tab" className="staff-view-card" aria-selected={tab===key} aria-controls={key+'-panel'} tabIndex={tab===key?0:-1} onClick={()=>onTab(key)} onKeyDown={event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?tabs[0]:event.key==='End'?tabs[tabs.length-1]:tabs[(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];onTab(next);document.getElementById(next+'-tab')?.focus();}}}>
+   <span className="staff-view-card-icon" aria-hidden="true">{key==='team'?<Users size={18}/>:key==='schedule'?<CalendarDays size={18}/>:key==='pay'?<Calculator size={18}/>:<KeyRound size={18}/>}</span>
+   <span className="staff-view-card-body">
+    <span className="staff-view-card-head">
+     <strong>{label}</strong>
+     {key==='team'&&<small className="staff-view-card-badge">{count}</small>}
+     {key==='hours'&&(activeClockCount>0?<small className="staff-view-card-badge is-live"><span className="staff-live-mini-dot"/>{activeClockCount}</small>:<small className="staff-view-card-badge">PIN</small>)}
+    </span>
+    <span className="staff-view-card-sub">{subtitle}</span>
+   </span>
+  </button>)}</div>
+  <div className="staff-controls-tools">
+   <div className="staff-period-controls">
+    <details ref={range} className="staff-range-menu" onKeyDown={closeOnEscape}><summary title="Change date range"><SlidersHorizontal size={15}/><span>{fullMonth?"Dates":"Custom dates"}</span></summary><div className="staff-range-popover"><div className="staff-popover-head"><strong>{"Date range"}</strong><button type="button" className="demo-icon-button" aria-label="Close" onClick={()=>{if(range.current)range.current.open=false;}}><X size={16}/></button></div><div className="staff-range-fields"><label>{"From"}<input className="demo-input" type="date" min="2025-01-01" max="2027-12-31" value={start} onChange={event=>onRange(event.target.value,end)}/></label><label>{"To (inclusive)"}<input className="demo-input" type="date" min={start} max="2027-12-31" value={end} onChange={event=>onRange(start,event.target.value)}/></label></div><p className="demo-muted">{"This range applies to cards, schedule and calculator."}</p><button type="button" className="demo-button demo-button-secondary" onClick={()=>{onMonth(validPeriod(period)?period:'2026-01');if(range.current)range.current.open=false;}}>{"Full month"}</button></div></details>
+   </div>
+   <label className="staff-search"><Search size={15}/><span className="sr-only">{"Search employee"}</span><input type="search" placeholder="Person or department…" value={query} onChange={event=>onQuery(event.target.value)}/></label>
   </div>
-  <label className="staff-search"><Search size={15}/><span className="sr-only">{"Search employee"}</span><input type="search" placeholder="Person or department…" value={query} onChange={event=>onQuery(event.target.value)}/></label>
  </div>;
 }
 

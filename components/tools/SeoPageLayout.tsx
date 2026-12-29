@@ -254,10 +254,10 @@ export default function SeoPageLayout({
               <p className="mt-2 text-sm leading-relaxed text-white/85">{item.cta.copy}</p>
             </div>
             <Link
-              href={item.cta.href}
+              href="/"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#e8c46d] px-5 py-3.5 text-sm font-extrabold text-[#124a30] transition hover:bg-[#f0d284]"
             >
-              {item.cta.label}
+              Try Restaurant Dom
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

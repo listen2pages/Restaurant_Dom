@@ -169,6 +169,56 @@
     "pl": "Bot Telegram AI i marże receptur",
     "ru": "Telegram AI-бот и маржа рецептур"
   },
+  "Kalkulator godzin": {
+    "en": "Hours Calculator",
+    "pl": "Kalkulator godzin",
+    "ru": "Калькулятор часов"
+  },
+  "Profile i stawki": {
+    "en": "Profiles & rates",
+    "pl": "Profile i stawki",
+    "ru": "Профили и ставки"
+  },
+  "Zmiany i kalendarz": {
+    "en": "Shifts & calendar",
+    "pl": "Zmiany i kalendarz",
+    "ru": "Смены и календарь"
+  },
+  "Podsumowanie płac": {
+    "en": "Payroll summary",
+    "pl": "Podsumowanie płac",
+    "ru": "Расчёт зарплаты"
+  },
+  "Kod PIN i kiosk": {
+    "en": "4-digit PIN & kiosk",
+    "pl": "Kod PIN i kiosk",
+    "ru": "4-значный PIN и киоск"
+  },
+  "Kod PIN (4 cyfry, opcjonalnie)": {
+    "en": "4-digit PIN code (optional)",
+    "pl": "Kod PIN (4 cyfry, opcjonalnie)",
+    "ru": "4-значный PIN-код (необязательно)"
+  },
+  "Otwórz kiosk w nowej karcie": {
+    "en": "Open Kiosk in New Tab",
+    "pl": "Otwórz kiosk w nowej karcie",
+    "ru": "Открыть киоск в новой вкладке"
+  },
+  "Ustaw imię, zdjęcie i 4-cyfrowy kod PIN dla każdego pracownika, a następnie otwórz pełnoekranowy kiosk na tablecie lub telefonie w restauracji.": {
+    "en": "Set a name, photo, and 4-digit PIN for each employee, then open the full-screen kiosk on a restaurant tablet or phone.",
+    "pl": "Ustaw imię, zdjęcie i 4-cyfrowy kod PIN dla każdego pracownika, a następnie otwórz pełnoekranowy kiosk na tablecie lub telefonie w restauracji.",
+    "ru": "Задайте имя, фото и 4-значный PIN для каждого сотрудника, затем откройте полноэкранный киоск на планшете или телефоне в ресторане."
+  },
+  "Kod PIN": {
+    "en": "PIN Code",
+    "pl": "Kod PIN",
+    "ru": "PIN-код"
+  },
+  "Godziny": {
+    "en": "Hours",
+    "pl": "Godziny",
+    "ru": "Часы"
+  },
   "01A / LIVE TABLE ORDER · TAG NFC": {
     "en": "01A / LIVE TABLE ORDER · NFC TAG",
     "pl": "01A / LIVE TABLE ORDER · TAG NFC",

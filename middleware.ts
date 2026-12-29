@@ -46,7 +46,7 @@ function applySecurityHeaders(response: NextResponse, request: NextRequest): Nex
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const resource = /^\/(api|auth)(\/|$)/.test(pathname);
-  const publicTableRoute = /^\/t(\/|$)/.test(pathname);
+  const publicTableRoute = /^\/(t|clock)(\/|$)/.test(pathname);
   const cookieLocale = request.cookies.get('restaurantdom-locale')?.value as Locale | undefined;
   const locale: Locale =
     resource || publicTableRoute

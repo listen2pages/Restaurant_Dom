@@ -140,6 +140,17 @@ export async function POST(request: NextRequest) {
         409,
       );
     }
+    if (m.pin_code !== undefined) {
+      const rawPin = m.pin_code === null || m.pin_code === '' ? null : String(m.pin_code).trim();
+      if (rawPin !== null && !/^[0-9]{4}$/.test(rawPin)) {
+        throw new HttpError('Kod PIN musi składać się z dokładnie 4 cyfr.');
+      }
+      await supabase
+        .from('staff_members')
+        .update({ pin_code: rawPin })
+        .eq('id', data)
+        .eq('user_id', userId);
+    }
     if (previousImage && previousImage !== nextImage && ownsUpload(previousImage, userId)) {
       invalidateWorkspaceImage(previousImage);
       await supabase.storage.from('workspace-images').remove([previousImage]);

@@ -172,6 +172,7 @@ function convert(source, file, locale) {
           s.startsWith('@/components/') &&
           !s.startsWith('@/components/live/') &&
           !s.startsWith('@/components/tools/') &&
+          !s.startsWith('@/components/staff/') &&
           ![
             '@/components/LanguageSelector',
             '@/components/RegionalSettings',

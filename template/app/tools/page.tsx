@@ -118,14 +118,14 @@ export default function ToolsHubPage() {
                 Run POS analytics, recipes, inventory &amp; scheduling in one system.
               </h2>
               <p className="mt-2 text-sm text-white/85">
-                Explore Restaurant Dom’s interactive demo—including Live NFC Table Ordering and Telegram AI stock tracking—with no account required.
+                Discover how Restaurant Dom brings POS analytics, recipe costing, inventory, scheduling, and NFC table ordering into one platform.
               </p>
             </div>
             <Link
-              href="/demo"
+              href="/"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#e8c46d] px-6 py-3.5 text-sm font-extrabold text-[#124a30] transition hover:bg-[#f0d284]"
             >
-              Try Free Interactive Demo
+              Try Restaurant Dom
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
