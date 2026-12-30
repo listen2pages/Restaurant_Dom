@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/terms', languages: languageAlternates('/terms'),
   },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Restaurant Dom' }], 
     title: "Terms of Service — restaurantdom.com",
     description:
       "Terms for using restaurantdom.com, user rights and obligations, technical requirements and registration.",

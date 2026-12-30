@@ -27,7 +27,8 @@ import {
   Users,
   Wifi,
 } from "lucide-react";
-import LandingCharts from "./LandingCharts";
+import LazyLandingCharts from "./LazyLandingCharts";
+import HeroVideo from "@/components/HeroVideo";
 import FooterToolsDirectory from "@/components/tools/FooterToolsDirectory";
 
 import "./landing.css";
@@ -214,16 +215,11 @@ export default function B2BLandingClient() {
 
           <div className="rd-hero-stage">
             <div className="rd-hero-chart-frame rd-hero-video-frame">
-              <video
+              <HeroVideo
                 className="rd-hero-video"
                 src="/videos/sales-dashboard.mp4"
                 poster="/videos/sales-dashboard-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Демонстрация панели продаж: загрузка файла POS, анализ и графики выручки"
+                ariaLabel="Демонстрация панели продаж: загрузка файла POS, анализ и графики выручки"
               />
             </div>
 
@@ -502,7 +498,7 @@ export default function B2BLandingClient() {
 
             <div className="rd-crm-board">
               <div className="rd-crm-chart-wrap">
-                <LandingCharts compact />
+                <LazyLandingCharts compact />
               </div>
               <div className="rd-kpi-grid">
                 {crmMetrics.map((m) => (

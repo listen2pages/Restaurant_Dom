@@ -178,6 +178,7 @@ function convert(source, file, locale) {
             '@/components/LanguageSelector',
             '@/components/RegionalSettings',
             '@/components/WorkspaceShell',
+            '@/components/HeroVideo',
           ].includes(s)
         ) {
           value = s.replace('@/components/', `@/localized/${locale}/components/`);
@@ -339,6 +340,21 @@ function convert(source, file, locale) {
     }
   }
 
+  if (
+    file !== 'app/tools/[slug]/page.tsx' &&
+    (/app\/.+\/(page|layout)\.tsx$/.test(file) || file === 'app/page.tsx')
+  ) {
+    if (source.includes('openGraph:') && !source.includes('images:')) {
+      source = source.replace(
+        /openGraph:\s*\{/,
+        "openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Restaurant Dom' }], ",
+      );
+    }
+    if (source.includes('twitter:') && !/twitter:\s*\{[^}]*images:/.test(source)) {
+      source = source.replace(/twitter:\s*\{/, "twitter: { images: ['/opengraph-image'], ");
+    }
+  }
+
   return source;
 }
 
@@ -383,6 +399,61 @@ for (const locale of locales) {
     const source = fs.readFileSync(f);
     write(out, /\.tsx?$/.test(f) ? convert(source.toString('utf8'), rel, locale) : source);
   }
+  const notFoundCopy = {
+    en: {
+      title: 'Page not found',
+      body: 'The page you are looking for does not exist or has been moved.',
+      cta: 'Back to home',
+    },
+    pl: {
+      title: 'Nie znaleziono strony',
+      body: 'Strona, której szukasz, nie istnieje lub została przeniesiona.',
+      cta: 'Wróć na stronę główną',
+    },
+    ru: {
+      title: 'Страница не найдена',
+      body: 'Страница, которую вы ищете, не существует или была перемещена.',
+      cta: 'На главную',
+    },
+  }[locale];
+  const localeLayoutOut = `app/${locale}/layout.tsx`;
+  generated.add(localeLayoutOut);
+  write(
+    localeLayoutOut,
+    `import './landing.css';
+import Nav from '@/localized/${locale}/components/LandingNav';
+import { RootHtmlShell, buildLocaleMetadata } from '@/components/RootHtmlShell';
+
+export const metadata = buildLocaleMetadata('${locale}');
+
+export default function LocaleLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <RootHtmlShell locale="${locale}" nav={<Nav />}>
+      {children}
+    </RootHtmlShell>
+  );
+}
+`,
+  );
+  const notFoundOut = `app/${locale}/not-found.tsx`;
+  generated.add(notFoundOut);
+  write(
+    notFoundOut,
+    `import Link from '@/i18n/navigation';
+
+export default function NotFound() {
+  return (
+    <main className="landing-wrap" style={{ padding: '120px 24px', textAlign: 'center' }}>
+      <h1 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '12px' }}>${notFoundCopy.title}</h1>
+      <p style={{ marginBottom: '24px', color: '#756b60' }}>${notFoundCopy.body}</p>
+      <Link href="/" className="landing-button">
+        ${notFoundCopy.cta}
+      </Link>
+    </main>
+  );
+}
+`,
+  );
   pruneStale(`app/${locale}`, generated);
   pruneStale(`localized/${locale}`, generated);
 }
@@ -394,7 +465,7 @@ for (const f of baseFiles) {
   }
 }
 
-// Static icons live in public/ and are declared in app/layout.tsx metadata.
+// Static icons live in public/ and are declared in RootHtmlShell metadata.
 // Remove any leftover App Router icon files in app/ so they don't collide with public/favicon.ico.
 for (const f of ['favicon.ico', 'icon.png', 'apple-icon.png']) {
   fs.rmSync('app/' + f, { force: true });

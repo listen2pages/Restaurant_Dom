@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/ru/privacy-policy", languages: languageAlternates("/ru/privacy-policy"),
   },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Restaurant Dom' }], 
     title: "Политика конфиденциальности и cookies — restaurantdom.com",
     description:
       "Узнайте, как мы защищаем данные, какую информацию собираем и зачем обрабатываем её согласно GDPR.",

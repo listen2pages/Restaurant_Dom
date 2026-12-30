@@ -46,10 +46,25 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
+    const immutableCache = [
+      { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+    ];
     return [
       {
         source: '/:path*',
         headers: SECURITY_HEADERS,
+      },
+      {
+        source: '/guides/:path*',
+        headers: immutableCache,
+      },
+      {
+        source: '/videos/:path*',
+        headers: immutableCache,
+      },
+      {
+        source: '/pages/:path*',
+        headers: immutableCache,
       },
     ];
   },

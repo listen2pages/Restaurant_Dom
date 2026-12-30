@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/pl", languages: languageAlternates("/pl") },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Restaurant Dom' }], 
     title,
     description,
     url: "/pl",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Restaurant Dom",
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { images: ['/opengraph-image'],  card: "summary_large_image", title, description },
 };
 
 export default function Page() {

@@ -47,7 +47,7 @@
 
   /* Typography variables */
   --font-jakarta: var(--font-jakarta);
-  --font-spline: var(--font-spline);
+  --font-spline: var(--font-jakarta);
 
   --font-headline-xl: var(--font-spline);
   --font-headline-lg: var(--font-spline);

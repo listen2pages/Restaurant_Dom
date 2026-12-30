@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Logowanie do panelu restauracji',
   description: "Zaloguj się do Restaurant Dom, aby zarządzać swoją restauracją.",
   alternates: { canonical: "/pl/login", languages: languageAlternates("/pl/login") },
-  openGraph: { title: 'Logowanie do panelu restauracji', description: "Zaloguj się do Restaurant Dom, aby zarządzać swoją restauracją.", url: "/pl/login" },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Restaurant Dom' }],  title: 'Logowanie do panelu restauracji', description: "Zaloguj się do Restaurant Dom, aby zarządzać swoją restauracją.", url: "/pl/login" },
   robots: { index: false, follow: false },
 };
 

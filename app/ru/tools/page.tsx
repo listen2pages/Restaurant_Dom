@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/tools' },
-  openGraph: {
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Restaurant Dom' }], 
     title,
     description,
     url: '/tools',
     type: 'website',
     siteName: 'Restaurant Dom',
   },
-  twitter: {
+  twitter: { images: ['/opengraph-image'], 
     card: 'summary_large_image',
     title,
     description,

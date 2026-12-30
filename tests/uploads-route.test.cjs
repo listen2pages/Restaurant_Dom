@@ -44,20 +44,24 @@ test('upload routes enforce access and persist, list, download and delete files'
   assert.equal((await (await api.GET(get())).json()).files.length, 1);
 });
 test('middleware preserves visitors and directs subscribers without redirect loops', async () => {
-  let user = null; let subscribed = false; let unavailable = false;
+  let user = null; let subscribed = false; let unavailable = false; let authCalls = 0;
   const { middleware } = load('middleware.ts', {
     '@/i18n/routing': require('./helpers/ts-loader.cjs').load('i18n/routing.ts'),
-    '@supabase/ssr': { createServerClient: () => ({ auth: { getUser: async () => ({ data: { user } }) } }) },
+    '@supabase/ssr': { createServerClient: () => ({ auth: { getUser: async () => { authCalls += 1; return { data: { user } }; } } }) },
     '@/utils/supabase/subscription': { isSubscriber: async () => { if (unavailable) throw new Error('offline'); return subscribed; } },
   });
   const previousUrl=process.env.NEXT_PUBLIC_SUPABASE_URL,previousKey=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   process.env.NEXT_PUBLIC_SUPABASE_URL='https://test.supabase.co';process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY='test-public-key';
-  const visit = path => middleware(new NextRequest('http://localhost' + path));
+  const visit = path => middleware(new NextRequest('http://localhost' + path, user ? { headers: { cookie: 'sb-test-auth-token=session' } } : undefined));
   assert.equal((await visit('/')).status, 200);
+  assert.equal((await visit('/tools/coffee-shop-kitchen-layout')).status, 200);
+  assert.equal(authCalls, 0);
   assert.equal((await visit('/home')).headers.get('location'), 'http://localhost/login');
+  assert.equal(authCalls, 0);
   user = { id: 'owner' };
   assert.equal((await visit('/demo')).status, 200);
   assert.equal((await visit('/home/panel')).headers.get('location'), 'http://localhost/pricing');
+  assert.ok(authCalls > 0);
   subscribed = true;
   assert.equal((await visit('/')).headers.get('location'), 'http://localhost/home');
   assert.equal((await visit('/login')).headers.get('location'), 'http://localhost/home');

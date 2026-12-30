@@ -1424,6 +1424,7 @@ html:has(.saas-landing),body:has(.saas-landing){overflow-x:clip;overflow-y:visib
 }
 
 .rd-hero-video-frame {
+  position: relative;
   aspect-ratio: 1216 / 1000;
   border: 1px solid #ded7ca;
   border-radius: 18px;

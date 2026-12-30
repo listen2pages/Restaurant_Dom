@@ -37,6 +37,8 @@ import RegionalSettings from './RegionalSettings';
 import WorkspaceMonthSelector from './WorkspaceMonthSelector';
 import { ContactSupportModal } from '@/components/contact/ContactSupport';
 import { WorkspacePeriodProvider, useWorkspacePeriod } from '@/i18n/WorkspacePeriod';
+import '@/app/en/demo/demo.css';
+import '@/app/workspace.css';
 
 const words = {
   en: {
