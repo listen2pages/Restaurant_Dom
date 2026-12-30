@@ -1,11 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 
-const TOKEN_RE = /(\[\[[^\]|]+\|[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+const TOKEN_RE = /(\[\[[^\]|]+\|[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\*\*[^*\n]+\*\*|`[^`\n]+`)/g;
 
 /**
- * Renders prose containing inline internal links (`[[slug|Anchor]]`) and
- * verified external links (`[Label](https://...)`).
+ * Renders prose containing inline internal links (`[[slug|Anchor]]`),
+ * verified external links (`[Label](https://...)`), `**bold**`, and `` `code` ``.
  * Pure Server-safe component with zero HTML injection.
  */
 export function RichText({ text }: { text: string }) {
@@ -49,6 +49,25 @@ export function RichText({ text }: { text: string }) {
               </a>
             );
           }
+        }
+
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          return (
+            <strong key={idx} className="font-bold text-[#3f2716]">
+              {part.slice(2, -2)}
+            </strong>
+          );
+        }
+
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          return (
+            <code
+              key={idx}
+              className="rounded bg-[#f1ece2] px-1.5 py-0.5 text-[0.92em] font-semibold text-[#3f2716]"
+            >
+              {part.slice(1, -1)}
+            </code>
+          );
         }
 
         return <React.Fragment key={idx}>{part}</React.Fragment>;

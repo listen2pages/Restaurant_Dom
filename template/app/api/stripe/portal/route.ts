@@ -63,6 +63,7 @@ export async function GET(request: NextRequest) {
   }
 
   const message = unavailable[locale];
-  const html = `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Dom</title><body style="font-family:system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 24px;color:#29402e;line-height:1.6"><p>${message}<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p><p><a href="${page('/home')}">Restaurant Dom</a></p></body></html>`;
+  const supportLabel = { en: 'Contact support', pl: 'Kontakt ze wsparciem', ru: 'Связаться с поддержкой' }[locale];
+  const html = `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Dom</title><body style="font-family:system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 24px;color:#29402e;line-height:1.6"><p>${message}<a href="${page('/pricing')}#contact-support">${supportLabel}</a> (<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>).</p><p><a href="${page('/home')}">Restaurant Dom</a></p></body></html>`;
   return new NextResponse(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' } });
 }

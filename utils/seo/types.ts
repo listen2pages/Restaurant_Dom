@@ -16,6 +16,27 @@ export interface TableBlock {
   rows: string[][];
 }
 
+export interface SectionImage {
+  /** Exact PNG filename stored in public/guides/, e.g. "coffee-shop-kitchen-layout-zone-plan.png" */
+  filename: string;
+  /** Accessible alt text describing the visual */
+  alt: string;
+  /** Concise caption shown below the image or placeholder */
+  caption: string;
+  /** Art-direction brief shown in the placeholder so the owner knows what image to create */
+  visualBrief: string;
+}
+
+export interface AiDesignStudioConfig {
+  headline?: string;
+  subtitle?: string;
+  /** Pre-filled example prompt in the prompt box */
+  examplePrompt: string;
+  /** 2-3 clickable quick-prompt chips */
+  quickPrompts?: string[];
+  defaultAspectRatio?: '16:9' | '4:3' | '1:1';
+}
+
 export interface SeoSection {
   id: string;
   heading: string;
@@ -30,6 +51,7 @@ export interface SeoSection {
     title: string;
     body: string;
   };
+  image?: SectionImage;
 }
 
 export interface FaqItem {
@@ -62,6 +84,7 @@ export interface SeoPageItem {
   relatedSlugs: string[];
   externalRefs: ExternalRef[];
   cta: CtaTarget;
+  aiDesignStudio?: AiDesignStudioConfig;
 }
 
 export function slugifyKeyword(keyword: string): string {

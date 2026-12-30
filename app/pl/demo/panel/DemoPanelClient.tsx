@@ -92,7 +92,7 @@ export default function DemoPanelClient({
   return (
     <main className="demo-shell">
       <section className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-6">
-        <h1 className="sr-only">{"Oprogramowanie do zarządzania restauracją"}</h1>
+        <h1 className="sr-only">{"Panel analityczny restauracji"}</h1>
 
         <LivePanelTabSwitch activeTab={sourceTab} onChange={setSourceTab} mode="demo" />
 

@@ -13,9 +13,9 @@ import {
   Shield,
   Smartphone,
   Headphones,
-  Mail,
   Nfc,
 } from 'lucide-react';
+import { ContactSupportForm, ContactSupportModal } from '@/components/contact/ContactSupport';
 import '../landing.css';
 
 const STRIPE_LINK = 'https://buy.stripe.com/9B69ASgAK5ZZ3uo8EA3Je07';
@@ -23,8 +23,6 @@ const STRIPE_YEARLY_LINK = 'https://buy.stripe.com/dRmaEW2JU4VVd4YcUQ3Je08';
 const CHECKOUT_MONTHLY_HREF = '/api/stripe/checkout?interval=month';
 const CHECKOUT_YEARLY_HREF = '/api/stripe/checkout?interval=year';
 const PORTAL_HREF = '/api/stripe/portal';
-const SUPPORT_EMAIL = 'yousifhussein1996@gmail.com';
-const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Restaurant Dom Support')}`;
 
 const features = [
   {
@@ -96,6 +94,7 @@ const features = [
 
 export default function PricingPage() {
   const [billing, setBilling] = useState<'month' | 'year'>('month');
+  const [supportOpen, setSupportOpen] = useState(false);
   const checkoutHref = billing === 'year' ? CHECKOUT_YEARLY_HREF : CHECKOUT_MONTHLY_HREF;
   const stripeLink = billing === 'year' ? STRIPE_YEARLY_LINK : STRIPE_LINK;
 
@@ -242,11 +241,12 @@ export default function PricingPage() {
                 >
                   {" Управление подпиской "}</a>
                 <span style={{ color: '#c8bfb0' }} aria-hidden="true">·</span>
-                <a
-                  href={SUPPORT_MAILTO}
-                  style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline' }}
+                <button
+                  type="button"
+                  onClick={() => setSupportOpen(true)}
+                  style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline', background: 'none', border: 0, padding: 0, cursor: 'pointer', fontSize: 'inherit' }}
                 >
-                  {" Связаться с поддержкой "}</a>
+                  {" Связаться с поддержкой "}</button>
               </p>
             </div>
 
@@ -330,28 +330,7 @@ export default function PricingPage() {
                   {" Есть вопросы? Реальный человек ответит в течение 24 часов. "}</p>
                 <p style={{ fontSize: 11, color: 'var(--muted)', margin: '0 0 12px', lineHeight: 1.55 }}>
                   {" Без ботов и автоответчиков — напишите нашей команде по вопросам подключения, тарифа или работы ресторана, и реальный человек ответит в течение 24 часов. "}</p>
-                <a
-                  href={SUPPORT_MAILTO}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 7,
-                    padding: '9px 14px',
-                    borderRadius: 9,
-                    background: 'var(--green)',
-                    color: '#fff',
-                    fontSize: 12,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                  }}
-                >
-                  <Mail size={14} />
-                  {" Написать в поддержку (ответ за 24ч) "}</a>
-                <p style={{ fontSize: 11, color: 'var(--muted)', margin: '8px 0 0' }}>
-                  <a href={SUPPORT_MAILTO} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                    {SUPPORT_EMAIL}
-                  </a>
-                </p>
+                <ContactSupportForm source="pricing_support" defaultTopic="support" />
               </div>
             </div>
           </div>
@@ -424,8 +403,12 @@ export default function PricingPage() {
               <a href={checkoutHref} data-stripe-link={stripeLink} className="landing-button">
                 {billing === 'year' ? "Выбрать годовой тариф ($1,990 / год)" : "Оформить подписку ($199 / месяц)"} <ArrowRight size={18} />
               </a>
-              <a href={SUPPORT_MAILTO} className="landing-button landing-secondary">
-                <Headphones size={16} /> {" Связаться с поддержкой "}</a>
+              <button
+                type="button"
+                onClick={() => setSupportOpen(true)}
+                className="landing-button landing-secondary"
+              >
+                <Headphones size={16} /> {" Связаться с поддержкой "}</button>
             </div>
             <small style={{ display: 'block', marginTop: 20, color: '#d5dfd0', fontSize: 11 }}>
               {" Безопасная оплата через Stripe · без долгосрочных контрактов · отмена в любой момент "}</small>
@@ -441,11 +424,17 @@ export default function PricingPage() {
         </div>
         <nav aria-label="Подвал сайта">
           <Link href="/demo">{"Демо"}</Link>
-          <a href={SUPPORT_MAILTO}>{"Связаться с поддержкой"}</a>
+          <a href="#contact-support">{"Связаться с поддержкой"}</a>
           <Link href="/privacy-policy">{"Конфиденциальность"}</Link>
           <Link href="/terms">{"Условия"}</Link>
         </nav>
       </footer>
+      <ContactSupportModal
+        open={supportOpen}
+        onClose={() => setSupportOpen(false)}
+        source="pricing_modal"
+        defaultTopic="support"
+      />
     </div>
   );
 }

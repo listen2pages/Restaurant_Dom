@@ -1019,10 +1019,10 @@
     "pl": "Oprogramowanie do zarządzania restauracją w Polsce",
     "ru": "Система управления рестораном онлайн"
   },
-  "Oprogramowanie do zarządzania restauracją": {
-    "en": "Restaurant management software",
-    "pl": "Oprogramowanie do zarządzania restauracją",
-    "ru": "Программа для управления рестораном"
+  "Panel analityczny restauracji": {
+    "en": "Restaurant analytics dashboard",
+    "pl": "Panel analityczny restauracji",
+    "ru": "Аналитическая панель ресторана"
   },
   "Oprogramowanie do zarządzania menu restauracji": {
     "en": "Restaurant menu management software",

@@ -12,9 +12,9 @@ import {
   Shield,
   Smartphone,
   Headphones,
-  Mail,
   Nfc,
 } from 'lucide-react';
+import { ContactSupportForm, ContactSupportModal } from '@/components/contact/ContactSupport';
 import '../landing.css';
 
 const STRIPE_LINK = 'https://buy.stripe.com/9B69ASgAK5ZZ3uo8EA3Je07';
@@ -22,8 +22,6 @@ const STRIPE_YEARLY_LINK = 'https://buy.stripe.com/dRmaEW2JU4VVd4YcUQ3Je08';
 const CHECKOUT_MONTHLY_HREF = '/api/stripe/checkout?interval=month';
 const CHECKOUT_YEARLY_HREF = '/api/stripe/checkout?interval=year';
 const PORTAL_HREF = '/api/stripe/portal';
-const SUPPORT_EMAIL = 'yousifhussein1996@gmail.com';
-const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Restaurant Dom Support')}`;
 
 const features = [
   {
@@ -95,6 +93,7 @@ const features = [
 
 export default function PricingPage() {
   const [billing, setBilling] = useState<'month' | 'year'>('month');
+  const [supportOpen, setSupportOpen] = useState(false);
   const checkoutHref = billing === 'year' ? CHECKOUT_YEARLY_HREF : CHECKOUT_MONTHLY_HREF;
   const stripeLink = billing === 'year' ? STRIPE_YEARLY_LINK : STRIPE_LINK;
 
@@ -252,12 +251,13 @@ export default function PricingPage() {
                   Zarządzaj subskrypcją
                 </a>
                 <span style={{ color: '#c8bfb0' }} aria-hidden="true">·</span>
-                <a
-                  href={SUPPORT_MAILTO}
-                  style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline' }}
+                <button
+                  type="button"
+                  onClick={() => setSupportOpen(true)}
+                  style={{ color: 'var(--green)', fontWeight: 700, textDecoration: 'underline', background: 'none', border: 0, padding: 0, cursor: 'pointer', fontSize: 'inherit' }}
                 >
                   Kontakt ze wsparciem
-                </a>
+                </button>
               </p>
             </div>
 
@@ -345,29 +345,7 @@ export default function PricingPage() {
                 <p style={{ fontSize: 11, color: 'var(--muted)', margin: '0 0 12px', lineHeight: 1.55 }}>
                   Bez botów i automatów — napisz do naszego zespołu o wdrożenie, cennik lub pomoc z restauracją, a prawdziwa osoba odpowie w ciągu 24 godzin.
                 </p>
-                <a
-                  href={SUPPORT_MAILTO}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 7,
-                    padding: '9px 14px',
-                    borderRadius: 9,
-                    background: 'var(--green)',
-                    color: '#fff',
-                    fontSize: 12,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                  }}
-                >
-                  <Mail size={14} />
-                  Napisz do wsparcia (odpowiedź w 24h)
-                </a>
-                <p style={{ fontSize: 11, color: 'var(--muted)', margin: '8px 0 0' }}>
-                  <a href={SUPPORT_MAILTO} style={{ color: 'var(--green)', fontWeight: 600, textDecoration: 'underline' }}>
-                    {SUPPORT_EMAIL}
-                  </a>
-                </p>
+                <ContactSupportForm source="pricing_support" defaultTopic="support" />
               </div>
             </div>
           </div>
@@ -449,9 +427,13 @@ export default function PricingPage() {
               <a href={checkoutHref} data-stripe-link={stripeLink} className="landing-button">
                 {billing === 'year' ? 'Wybierz plan roczny ($1,990 / rok)' : 'Subskrybuj teraz ($199 / miesiąc)'} <ArrowRight size={18} />
               </a>
-              <a href={SUPPORT_MAILTO} className="landing-button landing-secondary">
+              <button
+                type="button"
+                onClick={() => setSupportOpen(true)}
+                className="landing-button landing-secondary"
+              >
                 <Headphones size={16} /> Kontakt ze wsparciem
-              </a>
+              </button>
             </div>
             <small style={{ display: 'block', marginTop: 20, color: '#d5dfd0', fontSize: 11 }}>
               Bezpieczna płatność przez Stripe · bez umów długoterminowych · anuluj kiedy chcesz
@@ -468,11 +450,17 @@ export default function PricingPage() {
         </div>
         <nav aria-label="Stopka">
           <Link href="/demo">Demo</Link>
-          <a href={SUPPORT_MAILTO}>Kontakt ze wsparciem</a>
+          <a href="#contact-support">Kontakt ze wsparciem</a>
           <Link href="/privacy-policy">Prywatność</Link>
           <Link href="/terms">Regulamin</Link>
         </nav>
       </footer>
+      <ContactSupportModal
+        open={supportOpen}
+        onClose={() => setSupportOpen(false)}
+        source="pricing_modal"
+        defaultTopic="support"
+      />
     </div>
   );
 }

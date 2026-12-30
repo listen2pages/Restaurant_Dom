@@ -5,7 +5,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-name-generator',
     keyword: 'restaurant name generator',
     h1: 'Restaurant Name Generator: Find a Memorable Brand Name in Seconds',
-    metaTitle: 'Restaurant Name Generator â€” Free Brand Name & Trademark Tool',
+    metaTitle: 'Restaurant Name Generator — Free Brand Name & Trademark Tool',
     metaDescription: 'Generate original restaurant, cafe, bar, and bistro names by cuisine and vibe. Free interactive tool with instant USPTO trademark lookup links.',
     subtitle: 'Pick your cuisine, add an optional local or family word, and test brandable names before checking trademark availability.',
     format: 'tool',
@@ -24,11 +24,11 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'how-to-pick',
         heading: 'How to Choose a Restaurant Name That Actually Ranks & Sticks',
         paragraphs: [
-          'Your name is the first signal of price point, cuisine, and hospitality style. Before falling in love with a clever pun, say it aloud as if you are answering a noisy dining room phoneâ€”if guests have to ask how to spell it, you will lose word-of-mouth searches and [[local-seo-for-restaurants|local SEO traffic]].',
-          'Once you shortlist 3â€“5 winners above, run them through our [[how-to-trademark-a-restaurant-name|restaurant trademark guide]] and align the name with your wider [[restaurant-branding|restaurant branding identity]] and [[best-restaurant-website-builders|website domain strategy]].',
+          'Your name is the first signal of price point, cuisine, and hospitality style. Before falling in love with a clever pun, say it aloud as if you are answering a noisy dining room phone—if guests have to ask how to spell it, you will lose word-of-mouth searches and [[local-seo-for-restaurants|local SEO traffic]].',
+          'Once you shortlist 3–5 winners above, run them through our [[how-to-trademark-a-restaurant-name|restaurant trademark guide]] and align the name with your wider [[restaurant-branding|restaurant branding identity]] and [[best-restaurant-website-builders|website domain strategy]].',
         ],
         bullets: [
-          'Keep it to 1â€“3 crisp words so it reads cleanly from across the street on blade signs and awnings.',
+          'Keep it to 1–3 crisp words so it reads cleanly from across the street on blade signs and awnings.',
           'Avoid hyper-narrow dish names ("Taco Hut") if you plan to expand into full dinner or catering later.',
           'Check Google Maps within a 50-mile radius to prevent accidental review confusion with existing venues.',
         ],
@@ -43,22 +43,22 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'Is this restaurant name generator free to use?', answer: 'Yesâ€”100% free forever with a free Restaurant Dom account (no credit card or subscription needed). Generate unlimited batches across six cuisine categories and copy names instantly.' },
+      { question: 'Is this restaurant name generator free to use?', answer: 'Yes—100% free forever with a free Restaurant Dom account (no credit card or subscription needed). Generate unlimited batches across six cuisine categories and copy names instantly.' },
       { question: 'How do I check if a restaurant name is legally available?', answer: 'Search your Secretary of State business registry, the federal USPTO trademark database under Class 043, and Google Maps/social handles before signing a lease or printing menus.' },
       { question: 'Should my restaurant name include the cuisine type?', answer: 'Adding a descriptor like Bistro, Taqueria, or Bakehouse helps local search and foot traffic immediately understand what you serve, while keeping the core name memorable.' },
     ],
     relatedSlugs: ['how-to-trademark-a-restaurant-name', 'restaurant-branding', 'restaurant-feasibility-study', 'opening-a-restaurant-checklist', 'restaurant-business-plan-template', 'best-restaurant-website-builders'],
     externalRefs: [
       { label: 'USPTO Trademark Search', url: 'https://www.uspto.gov', note: 'Verify federal restaurant trademarks (Class 043) before branding.' },
-      { label: 'SBA â€” Choose Your Business Name', url: 'https://www.sba.gov', note: 'Federal guidance on entity names, DBAs, and trademarks.' },
+      { label: 'SBA — Choose Your Business Name', url: 'https://www.sba.gov', note: 'Federal guidance on entity names, DBAs, and trademarks.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Named your concept? See how modern restaurants run every number.', copy: 'Test Restaurant Domâ€™s interactive POS, kitchen recipe costing, and inventory demoâ€”no login required.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Named your concept? See how modern restaurants run every number.', copy: 'Test Restaurant Dom’s interactive POS, kitchen recipe costing, and inventory demo—no login required.' },
   },
   {
     slug: 'recipe-cost-calculator',
     keyword: 'recipe cost calculator',
     h1: 'Recipe Cost Calculator: Price Every Dish for Maximum Profit',
-    metaTitle: 'Recipe Cost Calculator â€” Free Dish & Menu Pricing Tool',
+    metaTitle: 'Recipe Cost Calculator — Free Dish & Menu Pricing Tool',
     metaDescription: 'Calculate exact plate cost, AP/EP yield loss, Q-factor, food cost percentage, and target menu price with our free interactive recipe cost calculator.',
     subtitle: 'Enter wholesale case prices, recipe quantities, and butcher/trim yield % to price every menu item accurately.',
     format: 'tool',
@@ -68,25 +68,25 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 70,
     readTime: '6 min guide',
     keyTakeaways: [
-      'Most healthy restaurants target a 25%â€“32% food cost percentage, leaving enough margin to keep total [[restaurant-prime-cost|prime cost]] under 60%.',
-      'Always divide ingredient cost by Edible Portion (EP) yield %â€”trimming 15% fat/bones off a $12/lb steak raises your true usable cost to $14.12/lb.',
-      'Add a 3%â€“7% Q-factor to cover cooking oil, salt, spices, fryer shortening, and garnishes that are tedious to weigh per order.',
+      'Most healthy restaurants target a 25%–32% food cost percentage, leaving enough margin to keep total [[restaurant-prime-cost|prime cost]] under 60%.',
+      'Always divide ingredient cost by Edible Portion (EP) yield %—trimming 15% fat/bones off a $12/lb steak raises your true usable cost to $14.12/lb.',
+      'Add a 3%–7% Q-factor to cover cooking oil, salt, spices, fryer shortening, and garnishes that are tedious to weigh per order.',
     ],
     sections: [
       {
         id: 'formula',
         heading: 'The Exact Restaurant Recipe Cost & Menu Pricing Formula',
         paragraphs: [
-          'Guessing menu prices by copying competitors down the street is the fastest way to run a busy dining room that loses money. Start by calculating each ingredientâ€™s usable cost: `(Package Price Ă· Package Units) Ă— Recipe Quantity Ă· Yield %`. Sum all ingredients, add your Q-factor (usually 5%), and divide by servings yielded.',
-          'Once you know exact plate cost, divide by your target food cost percentage (`Plate Cost Ă· 0.28`) to set your floor price. Then plot your entire menu inside our [[menu-engineering-matrix|Menu Engineering Matrix]] and apply [[restaurant-menu-design-psychology|menu design psychology]] to steer diners toward your highest-dollar margin stars.',
+          'Guessing menu prices by copying competitors down the street is the fastest way to run a busy dining room that loses money. Start by calculating each ingredient’s usable cost: `(Package Price ÷ Package Units) × Recipe Quantity ÷ Yield %`. Sum all ingredients, add your Q-factor (usually 5%), and divide by servings yielded.',
+          'Once you know exact plate cost, divide by your target food cost percentage (`Plate Cost ÷ 0.28`) to set your floor price. Then plot your entire menu inside our [[menu-engineering-matrix|Menu Engineering Matrix]] and apply [[restaurant-menu-design-psychology|menu design psychology]] to steer diners toward your highest-dollar margin stars.',
         ],
         table: {
           headers: ['Concept Type', 'Target Food Cost %', 'Typical Markup Multiplier'],
           rows: [
-            ['Pizzeria / Pasta / Bakery', '20% â€“ 26%', '3.8Ă— â€“ 5.0Ă—'],
-            ['Fast Casual / Burgers / Tacos', '26% â€“ 30%', '3.3Ă— â€“ 3.8Ă—'],
-            ['Full-Service Casual Dining', '28% â€“ 32%', '3.1Ă— â€“ 3.6Ă—'],
-            ['Steakhouse / Seafood / Fine Dining', '32% â€“ 38%', '2.6Ă— â€“ 3.1Ă—'],
+            ['Pizzeria / Pasta / Bakery', '20% – 26%', '3.8× – 5.0×'],
+            ['Fast Casual / Burgers / Tacos', '26% – 30%', '3.3× – 3.8×'],
+            ['Full-Service Casual Dining', '28% – 32%', '3.1× – 3.6×'],
+            ['Steakhouse / Seafood / Fine Dining', '32% – 38%', '2.6× – 3.1×'],
           ],
         },
       },
@@ -94,14 +94,14 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'keep-updated',
         heading: 'Preventing Margin Erosion When Supplier Prices Spike',
         paragraphs: [
-          'Vendor invoices fluctuate weeklyâ€”especially for proteins, dairy, and produce. Re-cost your top 15 best-selling dishes every 30 days, audit [[food-waste-log-template|daily kitchen waste]], and cross-check beverage margins with our [[how-to-calculate-liquor-pour-cost|liquor pour cost calculator]]. For official culinary yield benchmarks, consult the [USDA FoodData Central](https://fdc.nal.usda.gov) yield references.',
+          'Vendor invoices fluctuate weekly—especially for proteins, dairy, and produce. Re-cost your top 15 best-selling dishes every 30 days, audit [[food-waste-log-template|daily kitchen waste]], and cross-check beverage margins with our [[how-to-calculate-liquor-pour-cost|liquor pour cost calculator]]. For official culinary yield benchmarks, consult the [USDA FoodData Central](https://fdc.nal.usda.gov) yield references.',
         ],
       },
     ],
     faqs: [
-      { question: 'What is Q-factor in restaurant recipe costing?', answer: 'Q-factor is a small percentage (typically 3%â€“7%) added to each recipe to account for unmeasured staples like cooking oil, salt, pepper, butter, parchment, and garnish.' },
+      { question: 'What is Q-factor in restaurant recipe costing?', answer: 'Q-factor is a small percentage (typically 3%–7%) added to each recipe to account for unmeasured staples like cooking oil, salt, pepper, butter, parchment, and garnish.' },
       { question: 'Why does yield percentage matter so much?', answer: 'You pay for As-Purchased (AP) weight, but you only plate Edible Portion (EP) weight after peeling, trimming, and cooking shrinkage. Ignoring a 20% trim loss silently inflates food cost by 25%.' },
-      { question: 'Should takeout packaging be included in recipe cost?', answer: 'Track takeout containers either as a separate packaging line (2%â€“4% of off-premise sales) or add $0.75â€“$1.85 per order when setting delivery prices in our DoorDash commission calculator.' },
+      { question: 'Should takeout packaging be included in recipe cost?', answer: 'Track takeout containers either as a separate packaging line (2%–4% of off-premise sales) or add $0.75–$1.85 per order when setting delivery prices in our DoorDash commission calculator.' },
     ],
     relatedSlugs: ['menu-engineering-matrix', 'restaurant-prime-cost', 'how-to-calculate-liquor-pour-cost', 'restaurant-menu-design-psychology', 'average-restaurant-profit-margin', 'food-waste-log-template'],
     externalRefs: [
@@ -114,7 +114,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'opening-a-restaurant-checklist',
     keyword: 'opening a restaurant checklist',
     h1: 'Opening a Restaurant Checklist: 90-Day Launch Roadmap & Tracker',
-    metaTitle: 'Opening a Restaurant Checklist â€” Interactive Launch Roadmap',
+    metaTitle: 'Opening a Restaurant Checklist — Interactive Launch Roadmap',
     metaDescription: 'Plan your restaurant launch step by step with our free interactive 90-day opening checklist covering LLCs, leases, permits, equipment, and hiring.',
     subtitle: 'Track every critical pre-opening milestone from entity setup and lease negotiation to final health inspection and soft opening.',
     format: 'tool',
@@ -124,7 +124,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 40,
     readTime: '6 min guide',
     keyTakeaways: [
-      'Most brick-and-mortar restaurants take 6â€“12 months from lease signing to grand opening; liquor licenses and hood buildouts are the #1 delay drivers.',
+      'Most brick-and-mortar restaurants take 6–12 months from lease signing to grand opening; liquor licenses and hood buildouts are the #1 delay drivers.',
       'Never sign a commercial lease without a permit contingency and rent abatement period covering construction.',
       'Run at least two invite-only [[restaurant-soft-opening|soft opening nights]] before promoting your public [[restaurant-grand-opening-ideas|grand opening]].',
     ],
@@ -137,9 +137,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
           'Before committing capital, stress-test your numbers using our [[restaurant-startup-cost-calculator|startup cost calculator]], [[restaurant-break-even-calculator|break-even calculator]], and [[restaurant-feasibility-study|feasibility study guide]]. When reviewing your site, protect yourself with our [[how-to-negotiate-a-restaurant-lease|restaurant lease negotiation playbook]].',
         ],
         bullets: [
-          'Months 1â€“2: Entity formation (LLC/S-Corp), EIN ([IRS.gov](https://www.irs.gov)), business plan, SBA/investor funding, and site selection.',
-          'Months 3â€“5: Architectural floor plan, health department plan review, building permits, and commercial contractor buildout.',
-          'Months 6â€“7: Equipment install, POS programming, distributor setup, recipe costing, and hiring core managers.',
+          'Months 1–2: Entity formation (LLC/S-Corp), EIN ([IRS.gov](https://www.irs.gov)), business plan, SBA/investor funding, and site selection.',
+          'Months 3–5: Architectural floor plan, health department plan review, building permits, and commercial contractor buildout.',
+          'Months 6–7: Equipment install, POS programming, distributor setup, recipe costing, and hiring core managers.',
           'Final 30 Days: Certificate of Occupancy, fire marshal & health sign-off, staff training, friends-and-family dry run.',
         ],
       },
@@ -152,22 +152,22 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'How long does it take to open a restaurant from scratch?', answer: 'A second-generation turnkey restaurant space typically takes 3â€“6 months to open, while a raw shell requiring new hood venting, plumbing, and grease traps usually takes 9â€“14 months.' },
-      { question: 'What is the single most common permit delay when opening?', answer: 'Health department architectural plan review, municipal grease interceptor approvals, and quota-state liquor licenses routinely add 60â€“180 days if not filed early.' },
-      { question: 'How much working capital should I reserve before opening day?', answer: 'Keep at least 3â€“6 months of fixed operating expenses (rent, core payroll, utilities, insurance) untouched in working capital to survive the early ramp-up period.' },
+      { question: 'How long does it take to open a restaurant from scratch?', answer: 'A second-generation turnkey restaurant space typically takes 3–6 months to open, while a raw shell requiring new hood venting, plumbing, and grease traps usually takes 9–14 months.' },
+      { question: 'What is the single most common permit delay when opening?', answer: 'Health department architectural plan review, municipal grease interceptor approvals, and quota-state liquor licenses routinely add 60–180 days if not filed early.' },
+      { question: 'How much working capital should I reserve before opening day?', answer: 'Keep at least 3–6 months of fixed operating expenses (rent, core payroll, utilities, insurance) untouched in working capital to survive the early ramp-up period.' },
     ],
     relatedSlugs: ['restaurant-startup-cost-calculator', 'restaurant-business-plan-template', 'how-to-negotiate-a-restaurant-lease', 'restaurant-soft-opening', 'restaurant-grand-opening-ideas', 'restaurant-kitchen-equipment-list'],
     externalRefs: [
       { label: 'U.S. Small Business Administration (SBA)', url: 'https://www.sba.gov', note: 'Official business launch, licensing, and SBA loan steps.' },
-      { label: 'IRS â€” Apply for an EIN Online', url: 'https://www.irs.gov', note: 'Free federal Employer Identification Number registration.' },
+      { label: 'IRS — Apply for an EIN Online', url: 'https://www.irs.gov', note: 'Free federal Employer Identification Number registration.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Launch on day one with clean POS, kitchen, and labor systems.', copy: 'Skip chaotic spreadsheetsâ€”test our all-in-one restaurant operating system demo before opening night.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Launch on day one with clean POS, kitchen, and labor systems.', copy: 'Skip chaotic spreadsheets—test our all-in-one restaurant operating system demo before opening night.' },
   },
   {
     slug: 'restaurant-opening-checklist',
     keyword: 'restaurant opening checklist',
     h1: 'Restaurant Opening Checklist: Daily FOH, BOH & Bar Shift SOPs',
-    metaTitle: 'Restaurant Opening Checklist â€” Daily Shift Open & Close Tool',
+    metaTitle: 'Restaurant Opening Checklist — Daily Shift Open & Close Tool',
     metaDescription: 'Free interactive daily restaurant opening and closing checklist for kitchen, dining room, bar, and managers. Print or export to CSV for free.',
     subtitle: 'Standardize every shift handoff across kitchen, dining room, bar, and manager close so nothing slips during service.',
     format: 'tool',
@@ -178,7 +178,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'A signed shift checklist eliminates "I thought the opener did it" friction between AM and PM crews.',
-      'Verify walk-in cooler temps (â‰¤ 41Â°F), sanitizer bucket ppm, and register float BEFORE the first guest walks in.',
+      'Verify walk-in cooler temps (≤ 41°F), sanitizer bucket ppm, and register float BEFORE the first guest walks in.',
       'Pair closing checklists with our [[cash-drawer-count-sheet-template|cash drawer count sheet]] to deter [[how-to-prevent-employee-theft-in-restaurants|cash and inventory theft]].',
     ],
     sections: [
@@ -192,12 +192,12 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         bullets: [
           'Assign one manager or shift lead to sign off on completed checklists before releasing closers.',
           'Verify all 3-compartment sink & bucket sanitizer strengths with test strips per [FDA Food Code](https://www.fda.gov/food) standards.',
-          'Hold a 5-minute pre-shift huddle covering 86â€™d items, VIP reservations, and daily upsell specials.',
+          'Hold a 5-minute pre-shift huddle covering 86’d items, VIP reservations, and daily upsell specials.',
         ],
       },
     ],
     faqs: [
-      { question: 'How early should restaurant openers arrive before service?', answer: 'Back-of-house prep and line cooks typically arrive 2â€“3 hours before service; FOH openers, hosts, and bartenders typically arrive 45â€“60 minutes before doors open.' },
+      { question: 'How early should restaurant openers arrive before service?', answer: 'Back-of-house prep and line cooks typically arrive 2–3 hours before service; FOH openers, hosts, and bartenders typically arrive 45–60 minutes before doors open.' },
       { question: 'What should managers verify first every closing shift?', answer: 'Walk-in cooling logs (2-stage cooling compliance), gas shutoff valves, POS Z-report vs cash drawer count, void/comp audit logs, and locked liquor storage.' },
     ],
     relatedSlugs: ['cash-drawer-count-sheet-template', 'kitchen-prep-list-template', 'commercial-kitchen-cleaning-checklist', 'food-waste-log-template', 'how-to-prevent-employee-theft-in-restaurants', 'steps-of-service-restaurant-training'],
@@ -210,7 +210,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'menu-engineering-matrix',
     keyword: 'menu engineering matrix',
     h1: 'Menu Engineering Matrix: Find Your Stars, Puzzles, Plowhorses & Dogs',
-    metaTitle: 'Menu Engineering Matrix â€” Free Interactive Quadrant Calculator',
+    metaTitle: 'Menu Engineering Matrix — Free Interactive Quadrant Calculator',
     metaDescription: 'Plot every dish into Stars, Plowhorses, Puzzles, and Dogs using the Kasavana & Smith 70% rule. Free interactive menu engineering tool.',
     subtitle: 'Enter dish food cost, menu price, and weekly units sold to reveal exactly which items to promote, reprice, or cut.',
     format: 'tool',
@@ -220,8 +220,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 30,
     readTime: '6 min guide',
     keyTakeaways: [
-      'Menu engineering measures cash contribution margin (`Price â’ Food Cost`), not food cost percentage aloneâ€”a $18 profit steak beats a $6 profit pasta.',
-      'The Kasavana & Smith 70% popularity rule flags high-popularity items automatically as `70% Ă— (100% Ă· Number of Items)`.',
+      'Menu engineering measures cash contribution margin (`Price − Food Cost`), not food cost percentage alone—a $18 profit steak beats a $6 profit pasta.',
+      'The Kasavana & Smith 70% popularity rule flags high-popularity items automatically as `70% × (100% ÷ Number of Items)`.',
       'Re-run your matrix quarterly after updating exact plate costs in our [[recipe-cost-calculator|Recipe Cost Calculator]].',
     ],
     sections: [
@@ -235,28 +235,28 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
           headers: ['Quadrant', 'Profitability', 'Popularity', 'Owner Action Plan'],
           rows: [
             ['Star', 'High', 'High', 'Protect recipe consistency, frame with subtle visual callouts, never discount heavily.'],
-            ['Plowhorse', 'Low', 'High', 'Test a $1â€“$2 price lift, tighten portion spec, or pair with high-margin sides/drinks.'],
+            ['Plowhorse', 'Low', 'High', 'Test a $1–$2 price lift, tighten portion spec, or pair with high-margin sides/drinks.'],
             ['Puzzle', 'High', 'Low', 'Rewrite appetizing descriptions, move to the top-right hotspot, run server upsell contests.'],
-            ['Dog', 'Low', 'Low', 'Remove from menu to cut prep labor and food wasteâ€”unless required as a kid/allergy staple.'],
+            ['Dog', 'Low', 'Low', 'Remove from menu to cut prep labor and food waste—unless required as a kid/allergy staple.'],
           ],
         },
       },
     ],
     faqs: [
       { question: 'Should I run one menu engineering matrix for my whole menu or by category?', answer: 'Always compare items within the same category (e.g., Starters with Starters, Entrees with Entrees) so a $9 appetizer is not unfairly compared to a $38 steak.' },
-      { question: 'How often should restaurants run a menu engineering audit?', answer: 'Every quarterâ€”or immediately whenever supplier costs jump more than 8% on a core protein or dairy category.' },
+      { question: 'How often should restaurants run a menu engineering audit?', answer: 'Every quarter—or immediately whenever supplier costs jump more than 8% on a core protein or dairy category.' },
     ],
     relatedSlugs: ['recipe-cost-calculator', 'restaurant-menu-design-psychology', 'restaurant-menu-template-free', 'average-restaurant-profit-margin', 'how-to-increase-restaurant-sales', 'restaurant-prime-cost'],
     externalRefs: [
       { label: 'National Restaurant Association', url: 'https://restaurant.org', note: 'Industry menu trend and consumer pricing insights.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Sort your live menu by highest margin & bestsellers automatically.', copy: 'Restaurant Dom connects POS sales data directly to recipe marginsâ€”no CSV copy-pasting.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Sort your live menu by highest margin & bestsellers automatically.', copy: 'Restaurant Dom connects POS sales data directly to recipe margins—no CSV copy-pasting.' },
   },
   {
     slug: 'commercial-kitchen-cleaning-checklist',
     keyword: 'commercial kitchen cleaning checklist',
     h1: 'Commercial Kitchen Cleaning Checklist: Daily, Weekly & Monthly SOPs',
-    metaTitle: 'Commercial Kitchen Cleaning Checklist â€” Printable Sanitation Tool',
+    metaTitle: 'Commercial Kitchen Cleaning Checklist — Printable Sanitation Tool',
     metaDescription: 'Free interactive daily, weekly, and monthly commercial kitchen cleaning checklist with sanitizer ppm rules. Print or export to CSV for free.',
     subtitle: 'Assign daily closing sanitation, weekly deep cleans, and monthly maintenance to pass every health inspection effortlessly.',
     format: 'tool',
@@ -267,7 +267,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'Split sanitation into Daily Shift (grease, surfaces, floors), Weekly Deep Clean (fryer boil-out, drains, deliming), and Monthly (coils, hoods, ice machine).',
-      'Test sanitizer buckets every 4 hours: Chlorine bleach must read 50â€“100 ppm; Quaternary ammonium (Quat) must read 200â€“400 ppm per manufacturer label.',
+      'Test sanitizer buckets every 4 hours: Chlorine bleach must read 50–100 ppm; Quaternary ammonium (Quat) must read 200–400 ppm per manufacturer label.',
       'Keeping drains and bar wells scrubbed nightly is the #1 way to [[how-to-get-rid-of-fruit-flies-in-a-bar|eliminate fruit flies permanently]].',
     ],
     sections: [
@@ -275,18 +275,18 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'sanitizer-standards',
         heading: 'Sanitizer PPM, 3-Compartment Sink & Chemical Safety Rules',
         paragraphs: [
-          'Health inspectors routinely dock critical points for cloudy sanitizer buckets, missing test strips, or wrong water temperatures in a 3-compartment sink (Wash â‰Ą 110Â°F â†’ Rinse clear â†’ Sanitize â†’ Air dry). Never towel-dry sanitized dishes.',
-          'Never mix chlorine bleach with ammonia or acidic delimersâ€”toxic chloramine gas is a leading commercial kitchen hazard tracked by [OSHA](https://www.osha.gov). Pair this cleaning tracker with our [[restaurant-health-inspection-checklist|health inspection self-audit]] and [[restaurant-preventative-maintenance-checklist|preventative maintenance schedule]].',
+          'Health inspectors routinely dock critical points for cloudy sanitizer buckets, missing test strips, or wrong water temperatures in a 3-compartment sink (Wash ≥ 110°F → Rinse clear → Sanitize → Air dry). Never towel-dry sanitized dishes.',
+          'Never mix chlorine bleach with ammonia or acidic delimers—toxic chloramine gas is a leading commercial kitchen hazard tracked by [OSHA](https://www.osha.gov). Pair this cleaning tracker with our [[restaurant-health-inspection-checklist|health inspection self-audit]] and [[restaurant-preventative-maintenance-checklist|preventative maintenance schedule]].',
         ],
       },
     ],
     faqs: [
       { question: 'How often should commercial kitchen hood baffle filters be cleaned?', answer: 'Wash stainless baffle filters nightly or at least weekly in the dish machine, and schedule professional NFPA 96 duct cleaning monthly to semi-annually based on grease volume.' },
-      { question: 'What temperature should a high-temp commercial dishwasher rinse reach?', answer: 'Per the FDA Food Code, stationary-rack high-temp dish machines must reach a 180Â°F final sanitizing rinse (160Â°F surface temp on the dish).' },
+      { question: 'What temperature should a high-temp commercial dishwasher rinse reach?', answer: 'Per the FDA Food Code, stationary-rack high-temp dish machines must reach a 180°F final sanitizing rinse (160°F surface temp on the dish).' },
     ],
     relatedSlugs: ['restaurant-health-inspection-checklist', 'food-temperature-danger-zone-chart', 'restaurant-preventative-maintenance-checklist', 'how-to-get-rid-of-fruit-flies-in-a-bar', 'restaurant-opening-checklist', 'commercial-kitchen-hood-cfm-calculator'],
     externalRefs: [
-      { label: 'FDA Food Code â€” Equipment & Sanitation', url: 'https://www.fda.gov/food', note: 'Sanitizer concentrations, 3-compartment sink, and dish machine rules.' },
+      { label: 'FDA Food Code — Equipment & Sanitation', url: 'https://www.fda.gov/food', note: 'Sanitizer concentrations, 3-compartment sink, and dish machine rules.' },
       { label: 'OSHA Restaurant Safety', url: 'https://www.osha.gov', note: 'Hazard Communication (SDS) and chemical safety standards.' },
     ],
     cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Keep kitchen operations spotless and numbers under control.', copy: 'Explore how Restaurant Dom streamlines back-of-house tracking without clunky spreadsheets.' },
@@ -295,7 +295,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-business-plan-template',
     keyword: 'restaurant business plan template',
     h1: 'Restaurant Business Plan Template: Build an Investor- & SBA-Ready Plan',
-    metaTitle: 'Restaurant Business Plan Template â€” Free Interactive Builder',
+    metaTitle: 'Restaurant Business Plan Template — Free Interactive Builder',
     metaDescription: 'Draft a lender-ready restaurant business plan and executive summary in minutes. Free interactive builder with print and Markdown export.',
     subtitle: 'Fill in your concept, market demand, funding structure, and Year 1 projections to generate a clean, exportable plan.',
     format: 'tool',
@@ -305,7 +305,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 20,
     readTime: '6 min guide',
     keyTakeaways: [
-      'SBA lenders and landlords care less about culinary adjectives and more about realistic seat turns, [[restaurant-prime-cost|prime cost â‰¤ 60%]], and 3â€“6 months of cash reserve.',
+      'SBA lenders and landlords care less about culinary adjectives and more about realistic seat turns, [[restaurant-prime-cost|prime cost ≤ 60%]], and 3–6 months of cash reserve.',
       'Pair your narrative business plan with hard numbers from our [[restaurant-startup-cost-calculator|startup cost calculator]] and [[restaurant-break-even-calculator|break-even calculator]].',
       'Keep an executive summary to 1 crisp page so landlords and [[sba-loan-for-restaurant|SBA underwriters]] grasp the unit economics in 90 seconds.',
     ],
@@ -314,18 +314,18 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'what-lenders-check',
         heading: 'What SBA Lenders & Landlords Actually Read in Your Business Plan',
         paragraphs: [
-          'Commercial landlords and [SBA](https://www.sba.gov) loan officers see dozens of optimistic restaurant decks every month. What separates funded concepts is proof of market demand (see our [[restaurant-feasibility-study|feasibility study guide]]), management track record, and a conservative Year-1 sales ramp showing you can cover debt service (DSCR â‰Ą 1.25Ă—) even at 75% of target volume.',
+          'Commercial landlords and [SBA](https://www.sba.gov) loan officers see dozens of optimistic restaurant decks every month. What separates funded concepts is proof of market demand (see our [[restaurant-feasibility-study|feasibility study guide]]), management track record, and a conservative Year-1 sales ramp showing you can cover debt service (DSCR ≥ 1.25×) even at 75% of target volume.',
           'Raising equity from private partners? Turn your finished plan into a visual investor summary using our [[restaurant-pitch-deck-template|restaurant pitch deck builder]] and review alternative capital options like [[restaurant-grants|restaurant grants]] and [[restaurant-crowdfunding|crowdfunding]].',
         ],
       },
     ],
     faqs: [
-      { question: 'How long should a restaurant business plan be?', answer: 'Aim for 12â€“20 tight pages (plus 3-year financial projections) for SBA loans, plus a 1-page Executive Summary for commercial landlords and prospective partners.' },
-      { question: 'Do I need a business plan to lease a restaurant space?', answer: 'Yesâ€”almost all reputable commercial landlords require a business plan, sample menu, and personal financial statement before granting Tenant Improvement (TI) allowance.' },
+      { question: 'How long should a restaurant business plan be?', answer: 'Aim for 12–20 tight pages (plus 3-year financial projections) for SBA loans, plus a 1-page Executive Summary for commercial landlords and prospective partners.' },
+      { question: 'Do I need a business plan to lease a restaurant space?', answer: 'Yes—almost all reputable commercial landlords require a business plan, sample menu, and personal financial statement before granting Tenant Improvement (TI) allowance.' },
     ],
     relatedSlugs: ['restaurant-startup-cost-calculator', 'restaurant-break-even-calculator', 'restaurant-pitch-deck-template', 'sba-loan-for-restaurant', 'restaurant-feasibility-study', 'how-to-negotiate-a-restaurant-lease'],
     externalRefs: [
-      { label: 'SBA â€” Write Your Business Plan', url: 'https://www.sba.gov', note: 'Official SBA structure for traditional and lean startup plans.' },
+      { label: 'SBA — Write Your Business Plan', url: 'https://www.sba.gov', note: 'Official SBA structure for traditional and lean startup plans.' },
     ],
     cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Turn projections into live monthly P&L & POS dashboards.', copy: 'See how Restaurant Dom tracks real sales, food cost, and labor against plan.' },
   },
@@ -333,7 +333,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-menu-template-free',
     keyword: 'restaurant menu template free',
     h1: 'Restaurant Menu Template Free: Design & Print Your Menu Online',
-    metaTitle: 'Restaurant Menu Template Free â€” Interactive Menu Builder & PDF',
+    metaTitle: 'Restaurant Menu Template Free — Interactive Menu Builder & PDF',
     metaDescription: 'Create, customize, and print a clean restaurant menu right in your browser. Free interactive menu builder with dietary tags and FDA advisory.',
     subtitle: 'Edit sections, dishes, descriptions, dietary badges, and prices with an instant print-ready restaurant menu layout.',
     format: 'tool',
@@ -343,8 +343,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 20,
     readTime: '5 min guide',
     keyTakeaways: [
-      'Drop currency symbols (`$`) next to pricesâ€”research shows diners focus less on pain of paying when prices read `22` instead of `$22.00`.',
-      'Standard print dimensions are 8.5" Ă— 11" (casual), 8.5" Ă— 14" (dinner), or 4.25" Ă— 11" (drinks/desserts).',
+      'Drop currency symbols (`$`) next to prices—research shows diners focus less on pain of paying when prices read `22` instead of `$22.00`.',
+      'Standard print dimensions are 8.5" × 11" (casual), 8.5" × 14" (dinner), or 4.25" × 11" (drinks/desserts).',
       'Always publish an HTML version of your menu on your website (not just an image PDF) for [[local-seo-for-restaurants|local SEO]] and [[ada-compliance-checklist-for-restaurants|ADA accessibility]].',
     ],
     sections: [
@@ -352,26 +352,26 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'menu-formatting',
         heading: 'Menu Formatting & Print Best Practices That Lift Check Averages',
         paragraphs: [
-          'Keep descriptions concise (12â€“20 words) emphasizing preparation method and origin ("Wood-Fired", "Charred", "House-Made"). Before finalizing layout, run every item through our [[recipe-cost-calculator|recipe cost calculator]] and [[menu-engineering-matrix|menu engineering matrix]] so your visual boxes highlight your most profitable Stars.',
+          'Keep descriptions concise (12–20 words) emphasizing preparation method and origin ("Wood-Fired", "Charred", "House-Made"). Before finalizing layout, run every item through our [[recipe-cost-calculator|recipe cost calculator]] and [[menu-engineering-matrix|menu engineering matrix]] so your visual boxes highlight your most profitable Stars.',
           'Dive deeper into eye-tracking hotspots and price anchoring in our [[restaurant-menu-design-psychology|menu design psychology guide]], and verify raw/undercooked consumer advisory wording per [FDA Food Code](https://www.fda.gov/food) rules.',
         ],
       },
     ],
     faqs: [
-      { question: 'How many items should be on a restaurant menu?', answer: 'Most profitable independent restaurants keep 5â€“7 items per category (24â€“35 total dishes) to speed up kitchen ticket times, curb food waste, and avoid guest decision fatigue.' },
+      { question: 'How many items should be on a restaurant menu?', answer: 'Most profitable independent restaurants keep 5–7 items per category (24–35 total dishes) to speed up kitchen ticket times, curb food waste, and avoid guest decision fatigue.' },
       { question: 'Should I use QR code menus or printed menus?', answer: 'Printed menus consistently lift check averages and wine/dessert attachment in full-service dining, while NFC/QR menus excel for live table ordering, multi-language guests, and quick price updates.' },
     ],
     relatedSlugs: ['restaurant-menu-design-psychology', 'menu-engineering-matrix', 'recipe-cost-calculator', 'restaurant-branding', 'ada-compliance-checklist-for-restaurants', 'best-restaurant-website-builders'],
     externalRefs: [
       { label: 'FDA Menu & Consumer Advisory Rules', url: 'https://www.fda.gov/food', note: 'Required wording for raw or undercooked meats, seafood, and eggs.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Want an interactive table menu guests order from with one tap?', copy: 'Try Restaurant Domâ€™s Live Table Order NFC demoâ€”no app download or guest login.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Want an interactive table menu guests order from with one tap?', copy: 'Try Restaurant Dom’s Live Table Order NFC demo—no app download or guest login.' },
   },
   {
     slug: 'cash-drawer-count-sheet-template',
     keyword: 'cash drawer count sheet template',
     h1: 'Cash Drawer Count Sheet Template: Reconcile Shifts & Safe Drops Fast',
-    metaTitle: 'Cash Drawer Count Sheet Template â€” Free Register Calculator',
+    metaTitle: 'Cash Drawer Count Sheet Template — Free Register Calculator',
     metaDescription: 'Count bills and coins, calculate safe drop deposits, and spot POS cash over/short variances instantly. Free printable interactive cash sheet.',
     subtitle: 'Enter bill and coin counts alongside your starting float and POS expected cash to reconcile every register shift cleanly.',
     format: 'tool',
@@ -381,9 +381,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '4 min guide',
     keyTakeaways: [
-      'Standard register starting floats run $200â€“$300 (heavy on $1s, $5s, and quarters) and stay constant every shift.',
-      'Perform "blind counts"â€”have the closer count cash BEFORE seeing the POS Z-report expected total to discourage skimming.',
-      'Investigate any single-shift over/short variance greater than Â±$5 immediately alongside your [[how-to-prevent-employee-theft-in-restaurants|theft prevention controls]].',
+      'Standard register starting floats run $200–$300 (heavy on $1s, $5s, and quarters) and stay constant every shift.',
+      'Perform "blind counts"—have the closer count cash BEFORE seeing the POS Z-report expected total to discourage skimming.',
+      'Investigate any single-shift over/short variance greater than ±$5 immediately alongside your [[how-to-prevent-employee-theft-in-restaurants|theft prevention controls]].',
     ],
     sections: [
       {
@@ -395,12 +395,12 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'How much cash float should a restaurant keep in a register?', answer: 'Most casual restaurants keep a $250â€“$300 register float per drawer ($400â€“$500 for high-volume cash bars), replenished from a change safe.' },
+      { question: 'How much cash float should a restaurant keep in a register?', answer: 'Most casual restaurants keep a $250–$300 register float per drawer ($400–$500 for high-volume cash bars), replenished from a change safe.' },
       { question: 'What causes a restaurant cash drawer to be short?', answer: 'Common causes include wrong change given during a rush, unrecorded cash paid-outs, mis-rung cash vs card tenders on the POS, or internal cash skimming.' },
     ],
     relatedSlugs: ['restaurant-opening-checklist', 'how-to-prevent-employee-theft-in-restaurants', 'restaurant-accounting', 'best-restaurant-pos-system', 'restaurant-prime-cost'],
     externalRefs: [
-      { label: 'IRS â€” Recordkeeping for Cash Businesses', url: 'https://www.irs.gov', note: 'Daily Z-tape and cash register reconciliation audit standards.' },
+      { label: 'IRS — Recordkeeping for Cash Businesses', url: 'https://www.irs.gov', note: 'Daily Z-tape and cash register reconciliation audit standards.' },
     ],
     cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Track cash, card, and delivery splits automatically.', copy: 'Upload POS exports or capture live orders in Restaurant Dom for clean daily financial summaries.' },
   },
@@ -408,7 +408,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'doordash-commission-fee-for-restaurants',
     keyword: 'doordash commission fee for restaurants',
     h1: 'DoorDash Commission Fee for Restaurants: True Delivery Profit Calculator',
-    metaTitle: 'DoorDash Commission Fee for Restaurants â€” Margin Calculator',
+    metaTitle: 'DoorDash Commission Fee for Restaurants — Margin Calculator',
     metaDescription: 'Compare DoorDash (15%, 25%, 30%), Uber Eats, Grubhub, and direct white-label delivery profit per order. Free interactive restaurant calculator.',
     subtitle: 'Model delivery menu markups, packaging costs, and commission tiers so third-party orders actually make money.',
     format: 'tool',
@@ -419,22 +419,22 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '6 min guide',
     keyTakeaways: [
       'At a 30% commission with 30% food cost and $1.85 packaging, selling at dine-in prices leaves almost zero net profit after labor.',
-      'Most operators apply a 12%â€“20% delivery menu markup and use high-margin combos to protect contribution dollars.',
-      'Converting repeat app diners to commission-free [[best-online-ordering-system-for-restaurants|direct online ordering]] saves $8â€“$14 per order.',
+      'Most operators apply a 12%–20% delivery menu markup and use high-margin combos to protect contribution dollars.',
+      'Converting repeat app diners to commission-free [[best-online-ordering-system-for-restaurants|direct online ordering]] saves $8–$14 per order.',
     ],
     sections: [
       {
         id: 'commission-tiers',
         heading: 'DoorDash vs Uber Eats vs Direct White-Label Delivery',
         paragraphs: [
-          'Marketplace apps like [DoorDash](https://www.doordash.com) (Basic 15%, Plus 25%, Premier 30%) and [Uber Eats](https://merchants.ubereats.com) excel at new-customer discovery, but paying 25%â€“30% forever on repeat regulars erodes your [[average-restaurant-profit-margin|net profit margin]].',
+          'Marketplace apps like [DoorDash](https://www.doordash.com) (Basic 15%, Plus 25%, Premier 30%) and [Uber Eats](https://merchants.ubereats.com) excel at new-customer discovery, but paying 25%–30% forever on repeat regulars erodes your [[average-restaurant-profit-margin|net profit margin]].',
           'Use bag-stuffer flyers with a $5-off direct-order QR code to migrate loyal customers to your own site, and choose leak-proof [[takeout-containers|takeout containers]] to avoid costly missing/damaged item refunds.',
         ],
       },
     ],
     faqs: [
-      { question: 'Should my DoorDash menu prices be higher than dine-in prices?', answer: 'Yesâ€”most independent restaurants mark up third-party delivery menus by 10%â€“20% to offset commission fees and packaging while keeping direct website pickup at dine-in pricing.' },
-      { question: 'What is DoorDash Drive / Uber Direct white-label delivery?', answer: 'White-label dispatch lets guests order on your own website while a DoorDash or Uber driver delivers for a flat fee (typically $6â€“$8) instead of a 25%â€“30% marketplace commission.' },
+      { question: 'Should my DoorDash menu prices be higher than dine-in prices?', answer: 'Yes—most independent restaurants mark up third-party delivery menus by 10%–20% to offset commission fees and packaging while keeping direct website pickup at dine-in pricing.' },
+      { question: 'What is DoorDash Drive / Uber Direct white-label delivery?', answer: 'White-label dispatch lets guests order on your own website while a DoorDash or Uber driver delivers for a flat fee (typically $6–$8) instead of a 25%–30% marketplace commission.' },
     ],
     relatedSlugs: ['best-online-ordering-system-for-restaurants', 'takeout-containers', 'recipe-cost-calculator', 'best-restaurant-pos-system', 'average-restaurant-profit-margin', 'how-to-increase-restaurant-sales'],
     externalRefs: [
@@ -447,9 +447,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'food-temperature-danger-zone-chart',
     keyword: 'food temperature danger zone chart',
     h1: 'Food Temperature Danger Zone Chart: Interactive FDA Lookup & Wall Guide',
-    metaTitle: 'Food Temperature Danger Zone Chart â€” Interactive FDA Guide',
-    metaDescription: 'Searchable FDA food temperature danger zone chart (41Â°Fâ€“135Â°F), minimum internal cooking temps, and 2-stage cooling rules with Â°F/Â°C toggle.',
-    subtitle: 'Look up cooking minimums, hot/cold holding thresholds, and cooling rules instantlyâ€”switch Â°F/Â°C or print for your kitchen wall.',
+    metaTitle: 'Food Temperature Danger Zone Chart — Interactive FDA Guide',
+    metaDescription: 'Searchable FDA food temperature danger zone chart (41°F–135°F), minimum internal cooking temps, and 2-stage cooling rules with °F/°C toggle.',
+    subtitle: 'Look up cooking minimums, hot/cold holding thresholds, and cooling rules instantly—switch °F/°C or print for your kitchen wall.',
     format: 'tool',
     toolEngine: 'generator',
     stage: '13. Food Safety & Maintenance',
@@ -457,9 +457,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '5 min guide',
     keyTakeaways: [
-      'The [FDA Food Code](https://www.fda.gov/food) Temperature Danger Zone is 41Â°Fâ€“135Â°F (5Â°Câ€“57Â°C), with bacteria doubling fastest between 70Â°F and 125Â°F.',
-      '2-stage cooling requires dropping cooked food from 135Â°F to 70Â°F within 2 hours, then 70Â°F to 41Â°F within an additional 4 hours (6 hours max).',
-      'Calibrate digital and bimetallic thermometers weekly using the ice-point method (32Â°F / 0Â°C in crushed ice water).',
+      'The [FDA Food Code](https://www.fda.gov/food) Temperature Danger Zone is 41°F–135°F (5°C–57°C), with bacteria doubling fastest between 70°F and 125°F.',
+      '2-stage cooling requires dropping cooked food from 135°F to 70°F within 2 hours, then 70°F to 41°F within an additional 4 hours (6 hours max).',
+      'Calibrate digital and bimetallic thermometers weekly using the ice-point method (32°F / 0°C in crushed ice water).',
     ],
     sections: [
       {
@@ -467,13 +467,13 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         heading: 'How Health Inspectors Test Temperature Control in Your Kitchen',
         paragraphs: [
           'Temperature violations are the single most common critical deduction on a [[restaurant-health-inspection-checklist|restaurant health inspection]]. Inspectors probe sauces on the steam table, cut tomatoes on the make-line, and cooling soups in the walk-in.',
-          'Keep your walk-in thermostat set at 36Â°Fâ€“38Â°F (giving a 3Â°Fâ€“5Â°F buffer during dinner rush door openings) and verify door gaskets monthly using our [[restaurant-preventative-maintenance-checklist|preventative maintenance checklist]].',
+          'Keep your walk-in thermostat set at 36°F–38°F (giving a 3°F–5°F buffer during dinner rush door openings) and verify door gaskets monthly using our [[restaurant-preventative-maintenance-checklist|preventative maintenance checklist]].',
         ],
       },
     ],
     faqs: [
-      { question: 'How long can food stay in the temperature danger zone?', answer: 'Per the FDA Food Code, Time/Temperature Control for Safety (TCS) foods can accumulate a maximum of 4 hours in the 41Â°Fâ€“135Â°F danger zone before they must be discarded.' },
-      { question: 'What is the safe internal temperature for chicken vs ground beef?', answer: 'Poultry (whole or ground) must reach 165Â°F; ground beef/pork must reach 155Â°F for 17 seconds; whole cuts of beef, pork, and fish must reach 145Â°F for 15 seconds.' },
+      { question: 'How long can food stay in the temperature danger zone?', answer: 'Per the FDA Food Code, Time/Temperature Control for Safety (TCS) foods can accumulate a maximum of 4 hours in the 41°F–135°F danger zone before they must be discarded.' },
+      { question: 'What is the safe internal temperature for chicken vs ground beef?', answer: 'Poultry (whole or ground) must reach 165°F; ground beef/pork must reach 155°F for 17 seconds; whole cuts of beef, pork, and fish must reach 145°F for 15 seconds.' },
     ],
     relatedSlugs: ['restaurant-health-inspection-checklist', 'commercial-kitchen-cleaning-checklist', 'restaurant-preventative-maintenance-checklist', 'restaurant-opening-checklist', 'food-waste-log-template'],
     externalRefs: [
@@ -486,7 +486,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'food-waste-log-template',
     keyword: 'food waste log template',
     h1: 'Food Waste Log Template: Track Daily Kitchen Loss & Recover Profit',
-    metaTitle: 'Food Waste Log Template â€” Free Kitchen Waste Cost Calculator',
+    metaTitle: 'Food Waste Log Template — Free Kitchen Waste Cost Calculator',
     metaDescription: 'Log daily restaurant food waste by station and cause, auto-calculate monthly and annual dollar losses, and export to CSV for free.',
     subtitle: 'Turn invisible trash-can shrinkage into clear dollar figures by logging spoilage, refires, over-prep, and trim daily.',
     format: 'tool',
@@ -496,9 +496,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '5 min guide',
     keyTakeaways: [
-      'Most independent restaurants lose 4%â€“10% of purchased food before it ever reaches a guestâ€™s plateâ€”often $20,000â€“$50,000+ per year.',
+      'Most independent restaurants lose 4%–10% of purchased food before it ever reaches a guest’s plate—often $20,000–$50,000+ per year.',
       'Logging waste by reason (Spoilage vs Over-Prep vs Refire) tells you whether to fix purchasing pars, prep discipline, or line training.',
-      'Pair daily waste logs with accurate [[kitchen-prep-list-template|prep par lists]] and [[recipe-cost-calculator|recipe costing]] to cut food cost 2â€“4 points in 30 days.',
+      'Pair daily waste logs with accurate [[kitchen-prep-list-template|prep par lists]] and [[recipe-cost-calculator|recipe costing]] to cut food cost 2–4 points in 30 days.',
     ],
     sections: [
       {
@@ -512,20 +512,20 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     ],
     faqs: [
       { question: 'What categories should a restaurant food waste log track?', answer: 'Track six core causes: Spoilage/Expired, Over-Prepped, Overcooked/Refire, Excess Butcher/Veg Trim, Dropped/Spilled, and Guest Return.' },
-      { question: 'How much does tracking food waste typically save?', answer: 'Simply measuring and reviewing daily waste routinely reduces controllable food waste by 20%â€“35% within the first 60 days.' },
+      { question: 'How much does tracking food waste typically save?', answer: 'Simply measuring and reviewing daily waste routinely reduces controllable food waste by 20%–35% within the first 60 days.' },
     ],
     relatedSlugs: ['kitchen-prep-list-template', 'recipe-cost-calculator', 'restaurant-prime-cost', 'restaurant-purchase-order-template', 'how-to-prevent-employee-theft-in-restaurants', 'restaurant-accounting'],
     externalRefs: [
       { label: 'USDA Food Loss and Waste', url: 'https://www.usda.gov', note: 'Food waste reduction resources and donation liability guidance.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Log kitchen waste in 3 seconds by texting a Telegram bot.', copy: 'Staff message "5 oranges spoiled" and Restaurant Domâ€™s AI updates inventory and variance reports automatically.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Log kitchen waste in 3 seconds by texting a Telegram bot.', copy: 'Staff message "5 oranges spoiled" and Restaurant Dom’s AI updates inventory and variance reports automatically.' },
   },
   {
     slug: 'how-much-is-my-restaurant-worth-calculator',
     keyword: 'how much is my restaurant worth calculator',
     h1: 'How Much Is My Restaurant Worth Calculator: Instant SDE Valuation',
-    metaTitle: 'How Much Is My Restaurant Worth Calculator â€” Free SDE Tool',
-    metaDescription: 'Estimate your restaurantâ€™s market value using Seller Discretionary Earnings (SDE), industry multiples, and FF&E asset value. Free interactive tool.',
+    metaTitle: 'How Much Is My Restaurant Worth Calculator — Free SDE Tool',
+    metaDescription: 'Estimate your restaurant’s market value using Seller Discretionary Earnings (SDE), industry multiples, and FF&E asset value. Free interactive tool.',
     subtitle: 'Enter revenue, net profit, owner salary, add-backs, and equipment value to get a realistic low/mid/high sale range.',
     format: 'tool',
     toolEngine: 'calculator',
@@ -534,9 +534,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '6 min guide',
     keyTakeaways: [
-      'Most profitable independent restaurants sell for **1.8Ă— to 3.0Ă— Seller Discretionary Earnings (SDE)**, not a flat percentage of revenue.',
-      'A transferable lease with 5â€“10+ years remaining (including options) is often the single biggest multiplier of buyer demand.',
-      'Clean, tax-verified financials increase valuation multiples dramaticallyâ€”unreported cash sales rarely get paid for at closing.',
+      'Most profitable independent restaurants sell for **1.8× to 3.0× Seller Discretionary Earnings (SDE)**, not a flat percentage of revenue.',
+      'A transferable lease with 5–10+ years remaining (including options) is often the single biggest multiplier of buyer demand.',
+      'Clean, tax-verified financials increase valuation multiples dramatically—unreported cash sales rarely get paid for at closing.',
     ],
     sections: [
       {
@@ -544,13 +544,13 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         heading: 'How Buyers & Brokers Actually Value a Restaurant',
         paragraphs: [
           'Buyers purchase verifiable cash flow and lease security. Start by computing SDE (`Net Profit + Owner Salary + Interest + Depreciation + Verifiable One-Time Add-Backs`). Restaurants with strong systems, documented [[steps-of-service-restaurant-training|training manuals]], and clean [[restaurant-accounting|books]] command the top end of the multiple range.',
-          'Preparing to exit in the next 12â€“24 months? Follow our [[how-to-sell-a-restaurant-business|how to sell a restaurant guide]] or see the buyerâ€™s perspective in [[how-to-buy-an-existing-restaurant|how to buy an existing restaurant]]. Compare active market comps on [BizBuySell](https://www.bizbuysell.com).',
+          'Preparing to exit in the next 12–24 months? Follow our [[how-to-sell-a-restaurant-business|how to sell a restaurant guide]] or see the buyer’s perspective in [[how-to-buy-an-existing-restaurant|how to buy an existing restaurant]]. Compare active market comps on [BizBuySell](https://www.bizbuysell.com).',
         ],
       },
     ],
     faqs: [
-      { question: 'What is a typical valuation multiple for a restaurant?', answer: 'Single-unit independent restaurants typically trade at 1.8Ă—â€“2.8Ă— SDE; multi-unit brands with general managers in place and $500k+ EBITDA can command 3.5Ă—â€“5.0Ă— EBITDA.' },
-      { question: 'What if my restaurant is losing moneyâ€”is it worth anything?', answer: 'Unprofitable venues sell as an "asset sale" based on the value of leasehold buildout (hood, grease trap, walk-in), FF&E equipment, and any transferable liquor license.' },
+      { question: 'What is a typical valuation multiple for a restaurant?', answer: 'Single-unit independent restaurants typically trade at 1.8×–2.8× SDE; multi-unit brands with general managers in place and $500k+ EBITDA can command 3.5×–5.0× EBITDA.' },
+      { question: 'What if my restaurant is losing money—is it worth anything?', answer: 'Unprofitable venues sell as an "asset sale" based on the value of leasehold buildout (hood, grease trap, walk-in), FF&E equipment, and any transferable liquor license.' },
     ],
     relatedSlugs: ['how-to-sell-a-restaurant-business', 'how-to-buy-an-existing-restaurant', 'restaurant-accounting', 'average-restaurant-profit-margin', 'how-to-negotiate-a-restaurant-lease'],
     externalRefs: [
@@ -562,7 +562,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'how-to-respond-to-negative-restaurant-reviews',
     keyword: 'how to respond to negative restaurant reviews',
     h1: 'How to Respond to Negative Restaurant Reviews: Instant Reply Generator',
-    metaTitle: 'How to Respond to Negative Restaurant Reviews â€” Reply Tool',
+    metaTitle: 'How to Respond to Negative Restaurant Reviews — Reply Tool',
     metaDescription: 'Generate calm, professional replies to 1-star Google and Yelp reviews for slow service, cold food, high prices, or fake complaints. Free tool.',
     subtitle: 'Choose the complaint type and tone to craft a poised public response that wins over future diners reading your reviews.',
     format: 'tool',
@@ -573,7 +573,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'Remember who you are writing for: 95% of readers are future diners judging your professionalism, not just the upset reviewer.',
-      'Reply within 24â€“48 hours using the 4-part frame: Thank â†’ Acknowledge without excuses â†’ State internal fix â†’ Move resolution offline.',
+      'Reply within 24–48 hours using the 4-part frame: Thank → Acknowledge without excuses → State internal fix → Move resolution offline.',
       'Never argue, disclose personal guest details, or publicly offer free gift cards (which invites review extortion).',
     ],
     sections: [
@@ -588,22 +588,22 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     ],
     faqs: [
       { question: 'Should I respond to fake 1-star restaurant reviews?', answer: 'Flag clearly fake or policy-violating reviews through Google/Yelp first, and leave a brief, factual public reply noting you have no record of the visit and inviting them to contact management.' },
-      { question: 'How fast should a restaurant owner reply to a negative review?', answer: 'Aim for within 24â€“48 hoursâ€”fast enough to show active leadership, but after taking a breath so you never reply emotionally.' },
+      { question: 'How fast should a restaurant owner reply to a negative review?', answer: 'Aim for within 24–48 hours—fast enough to show active leadership, but after taking a breath so you never reply emotionally.' },
     ],
     relatedSlugs: ['how-to-handle-an-angry-customer-in-a-restaurant', 'local-seo-for-restaurants', 'steps-of-service-restaurant-training', 'restaurant-marketing-ideas'],
     externalRefs: [
       { label: 'Google Business Profile Help', url: 'https://www.google.com/business/', note: 'Official policies for replying to and flagging customer reviews.' },
       { label: 'Yelp for Business', url: 'https://business.yelp.com', note: 'Guidelines for responding to public and direct guest reviews.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Capture guest feedback at the table before it becomes a 1-star review.', copy: 'See how Restaurant Domâ€™s Live Table experience keeps diners happy in real time.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Capture guest feedback at the table before it becomes a 1-star review.', copy: 'See how Restaurant Dom’s Live Table experience keeps diners happy in real time.' },
   },
   {
     slug: 'kitchen-prep-list-template',
     keyword: 'kitchen prep list template',
     h1: 'Kitchen Prep List Template: Daily Par-Level & Station Sheet Builder',
-    metaTitle: 'Kitchen Prep List Template â€” Free Printable Par Sheet Builder',
+    metaTitle: 'Kitchen Prep List Template — Free Printable Par Sheet Builder',
     metaDescription: 'Build daily kitchen prep lists by station using Par Level minus On-Hand math. Free printable interactive prep sheet with CSV export.',
-    subtitle: 'Enter station pars and morning on-hand countsâ€”prep needed calculates automatically for every line cook.',
+    subtitle: 'Enter station pars and morning on-hand counts—prep needed calculates automatically for every line cook.',
     format: 'tool',
     toolEngine: 'checklist',
     stage: '12. Daily Operations',
@@ -611,8 +611,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '4 min guide',
     keyTakeaways: [
-      'Simple formula: `Prep Needed = Daily Par Level â’ Morning On-Hand Count`. Never let cooks prep "from gut feel."',
-      'Set separate Weekday (Monâ€“Thu) and Weekend (Friâ€“Sun) par columns to prevent Monday morning spoilage.',
+      'Simple formula: `Prep Needed = Daily Par Level − Morning On-Hand Count`. Never let cooks prep "from gut feel."',
+      'Set separate Weekday (Mon–Thu) and Weekend (Fri–Sun) par columns to prevent Monday morning spoilage.',
       'Cross-check prep yields with our [[recipe-cost-calculator|recipe cost calculator]] and track over-prep in our [[food-waste-log-template|food waste log]].',
     ],
     sections: [
@@ -620,13 +620,13 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'station-prep',
         heading: 'Running Faster Prep Shifts With Clear Par Levels',
         paragraphs: [
-          'Every station (Grill, SautĂ©, Fry, Garde Manger, Pastry) should start the morning with a clipboard prep sheet tied to projected POS covers. Organize your walk-in cooler by station and enforce FIFO date labeling so morning counts take 10 minutes instead of 45.',
+          'Every station (Grill, Sauté, Fry, Garde Manger, Pastry) should start the morning with a clipboard prep sheet tied to projected POS covers. Organize your walk-in cooler by station and enforce FIFO date labeling so morning counts take 10 minutes instead of 45.',
           'Integrate prep completion into your [[restaurant-opening-checklist|daily shift opening checklist]] and verify cooling/holding temperatures with our [[food-temperature-danger-zone-chart|food temperature chart]].',
         ],
       },
     ],
     faqs: [
-      { question: 'How do I calculate restaurant prep par levels?', answer: 'Take your average daily usage of each prepped item over the last 4 weeks for that day of the week, then add a 15%â€“20% safety cushion for unexpected rushes.' },
+      { question: 'How do I calculate restaurant prep par levels?', answer: 'Take your average daily usage of each prepped item over the last 4 weeks for that day of the week, then add a 15%–20% safety cushion for unexpected rushes.' },
       { question: 'Should prep lists be done at night or in the morning?', answer: 'Closers should record On-Hand counts at night so the morning prep team walks in knowing exact Prep Needed immediately.' },
     ],
     relatedSlugs: ['food-waste-log-template', 'restaurant-opening-checklist', 'recipe-cost-calculator', 'food-temperature-danger-zone-chart', 'restaurant-purchase-order-template'],
@@ -639,7 +639,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-break-even-calculator',
     keyword: 'restaurant break even calculator',
     h1: 'Restaurant Break Even Calculator: Find Your Exact Daily Sales Target',
-    metaTitle: 'Restaurant Break Even Calculator â€” Daily Sales & Covers Tool',
+    metaTitle: 'Restaurant Break Even Calculator — Daily Sales & Covers Tool',
     metaDescription: 'Calculate monthly and daily restaurant break-even revenue, covers needed per day, and investment payback period. Free interactive calculator.',
     subtitle: 'See the exact dollar volume and daily guest count required to cover rent, payroll, food cost, and debt service.',
     format: 'tool',
@@ -649,9 +649,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '5 min guide',
     keyTakeaways: [
-      'Formula: `Break-Even Sales = Fixed Monthly Costs Ă· (1 â’ Variable Cost %)` â€” every 1% saved on variable food/labor drops your break-even significantly.',
-      'Translate monthly break-even dollars into daily covers (`Daily Break-Even Ă· Average Check`) so managers track progress every single shift.',
-      'Healthy startups aim to break even operationally within 3â€“6 months and recoup total startup investment in 24â€“36 months.',
+      'Formula: `Break-Even Sales = Fixed Monthly Costs ÷ (1 − Variable Cost %)` — every 1% saved on variable food/labor drops your break-even significantly.',
+      'Translate monthly break-even dollars into daily covers (`Daily Break-Even ÷ Average Check`) so managers track progress every single shift.',
+      'Healthy startups aim to break even operationally within 3–6 months and recoup total startup investment in 24–36 months.',
     ],
     sections: [
       {
@@ -665,19 +665,19 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     ],
     faqs: [
       { question: 'What counts as fixed vs variable costs in a restaurant?', answer: 'Fixed costs stay constant regardless of sales (rent, NNN/CAM, salaried management, insurance, loan payments, software). Variable costs rise with sales (food/beverage COGS, hourly shift labor, credit card fees, takeout packaging).' },
-      { question: 'What is a good contribution margin for a restaurant?', answer: 'After variable food, beverage, hourly labor, and merchant fees (typically 55%â€“62%), a healthy restaurant keeps a 38%â€“45% contribution margin to cover fixed occupancy and generate profit.' },
+      { question: 'What is a good contribution margin for a restaurant?', answer: 'After variable food, beverage, hourly labor, and merchant fees (typically 55%–62%), a healthy restaurant keeps a 38%–45% contribution margin to cover fixed occupancy and generate profit.' },
     ],
     relatedSlugs: ['restaurant-startup-cost-calculator', 'restaurant-prime-cost', 'restaurant-business-plan-template', 'average-restaurant-profit-margin', 'restaurant-seating-capacity-calculator', 'sba-loan-for-restaurant'],
     externalRefs: [
-      { label: 'SBA â€” Calculate Your Break-Even Point', url: 'https://www.sba.gov', note: 'Official small business financial modeling guidance.' },
+      { label: 'SBA — Calculate Your Break-Even Point', url: 'https://www.sba.gov', note: 'Official small business financial modeling guidance.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Monitor daily revenue against your break-even target automatically.', copy: 'See Restaurant Domâ€™s interactive POS and profit dashboard without signing up.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Monitor daily revenue against your break-even target automatically.', copy: 'See Restaurant Dom’s interactive POS and profit dashboard without signing up.' },
   },
   {
     slug: 'restaurant-employee-handbook-template',
     keyword: 'restaurant employee handbook template',
     h1: 'Restaurant Employee Handbook Template: Build Your Staff Policy Manual',
-    metaTitle: 'Restaurant Employee Handbook Template â€” Free Policy Builder',
+    metaTitle: 'Restaurant Employee Handbook Template — Free Policy Builder',
     metaDescription: 'Customize and print a restaurant employee handbook covering dress code, call-outs, shift meals, cell phones, tips, and sign-off page for free.',
     subtitle: 'Tailor core FOH and BOH workplace policies in minutes and print a clean signed acknowledgment page for every new hire.',
     format: 'tool',
@@ -702,22 +702,22 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'Is an employee handbook legally required for a small restaurant?', answer: 'Federal law does not force a single bound handbook, but written anti-harassment, tip-credit notice, safety, and state sick-leave policies are mandatory in many statesâ€”and essential for defending HR claims.' },
+      { question: 'Is an employee handbook legally required for a small restaurant?', answer: 'Federal law does not force a single bound handbook, but written anti-harassment, tip-credit notice, safety, and state sick-leave policies are mandatory in many states—and essential for defending HR claims.' },
       { question: 'Can a restaurant deduct broken dishes or walkouts from server pay?', answer: 'Under federal FLSA rules, you can never make deductions that bring an employee below full minimum wage or touch their tips; many states ban breakage/walkout deductions altogether.' },
     ],
     relatedSlugs: ['how-to-hire-restaurant-staff', 'steps-of-service-restaurant-training', 'restaurant-employee-schedule-template-excel', 'best-restaurant-scheduling-software', 'how-to-prevent-employee-theft-in-restaurants'],
     externalRefs: [
-      { label: 'U.S. Department of Labor â€” Restaurant Compliance', url: 'https://www.dol.gov/agencies/whd', note: 'Federal FLSA rules on wages, tips, overtime, and youth employment.' },
+      { label: 'U.S. Department of Labor — Restaurant Compliance', url: 'https://www.dol.gov/agencies/whd', note: 'Federal FLSA rules on wages, tips, overtime, and youth employment.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Keep team profiles, rates, and shift schedules in one clean hub.', copy: 'Ditch messy staff spreadsheets with Restaurant Domâ€™s visual team cards and PIN clock-in.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Keep team profiles, rates, and shift schedules in one clean hub.', copy: 'Ditch messy staff spreadsheets with Restaurant Dom’s visual team cards and PIN clock-in.' },
   },
   {
     slug: 'restaurant-employee-schedule-template-excel',
     keyword: 'restaurant employee schedule template excel',
     h1: 'Restaurant Employee Schedule Template Excel: Build & Export Shift Grids',
-    metaTitle: 'Restaurant Employee Schedule Template Excel â€” Free CSV Builder',
+    metaTitle: 'Restaurant Employee Schedule Template Excel — Free CSV Builder',
     metaDescription: 'Build your weekly restaurant shift schedule online with live labor cost %, automatic >40h overtime alerts, and 1-click Excel CSV download.',
-    subtitle: 'Assign Monâ€“Sun shifts, watch projected labor % update live against sales, catch overtime early, and export to Excel.',
+    subtitle: 'Assign Mon–Sun shifts, watch projected labor % update live against sales, catch overtime early, and export to Excel.',
     format: 'tool',
     toolEngine: 'generator',
     stage: '09. Hiring, HR & Payroll',
@@ -725,9 +725,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '5 min guide',
     keyTakeaways: [
-      'Unplanned overtime (1.5Ă— pay) is one of the fastest silent killers of restaurant profitâ€”flag any employee crossing 38 hours before publishing.',
-      'Build schedules from projected hourly POS sales waves instead of copy-pasting last weekâ€™s flat 12-hour shifts.',
-      'Publish schedules at least 7â€“14 days ahead to boost retention and comply with predictive scheduling laws.',
+      'Unplanned overtime (1.5× pay) is one of the fastest silent killers of restaurant profit—flag any employee crossing 38 hours before publishing.',
+      'Build schedules from projected hourly POS sales waves instead of copy-pasting last week’s flat 12-hour shifts.',
+      'Publish schedules at least 7–14 days ahead to boost retention and comply with predictive scheduling laws.',
     ],
     sections: [
       {
@@ -740,12 +740,12 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'Does the exported file open directly in Microsoft Excel and Google Sheets?', answer: 'Yesâ€”click Export CSV to download a clean comma-separated schedule with roles, daily hours, overtime totals, and gross payroll ready for Excel or Google Sheets.' },
-      { question: 'What is a healthy restaurant labor cost percentage?', answer: 'Target 25%â€“30% total loaded labor (hourly wages + salaried management + payroll taxes/benefits) for casual full-service, and 22%â€“26% for fast casual.' },
+      { question: 'Does the exported file open directly in Microsoft Excel and Google Sheets?', answer: 'Yes—click Export CSV to download a clean comma-separated schedule with roles, daily hours, overtime totals, and gross payroll ready for Excel or Google Sheets.' },
+      { question: 'What is a healthy restaurant labor cost percentage?', answer: 'Target 25%–30% total loaded labor (hourly wages + salaried management + payroll taxes/benefits) for casual full-service, and 22%–26% for fast casual.' },
     ],
     relatedSlugs: ['restaurant-staffing-calculator', 'best-restaurant-scheduling-software', 'restaurant-prime-cost', 'how-to-hire-restaurant-staff', 'restaurant-employee-handbook-template'],
     externalRefs: [
-      { label: 'U.S. Department of Labor â€” Overtime Pay', url: 'https://www.dol.gov/agencies/whd', note: 'Federal FLSA 40-hour overtime and tipped employee wage calculation rules.' },
+      { label: 'U.S. Department of Labor — Overtime Pay', url: 'https://www.dol.gov/agencies/whd', note: 'Federal FLSA 40-hour overtime and tipped employee wage calculation rules.' },
     ],
     cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Cut hourly labor from 34% to 28% with data-driven scheduling.', copy: 'Match every shift wave to real POS demand and 4-digit PIN clock-ins inside Restaurant Dom.' },
   },
@@ -753,8 +753,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-health-inspection-checklist',
     keyword: 'restaurant health inspection checklist',
     h1: 'Restaurant Health Inspection Checklist: Interactive Self-Audit Scorer',
-    metaTitle: 'Restaurant Health Inspection Checklist â€” Free Self-Audit Tool',
-    metaDescription: 'Score your kitchen 0â€“100 before the health inspector arrives. Interactive critical vs non-critical self-audit checklist with printable report.',
+    metaTitle: 'Restaurant Health Inspection Checklist — Free Self-Audit Tool',
+    metaDescription: 'Score your kitchen 0–100 before the health inspector arrives. Interactive critical vs non-critical self-audit checklist with printable report.',
     subtitle: 'Walk your kitchen, walk-in, and dish pit with our weighted audit tool to spot critical violations before an unannounced visit.',
     format: 'tool',
     toolEngine: 'checklist',
@@ -772,7 +772,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'top-violations',
         heading: 'The 5 Most Common Health Inspection Failures (and Fast Fixes)',
         paragraphs: [
-          'Across municipal health departments aligned with the [FDA Food Code](https://www.fda.gov/food), the same five issues account for the majority of lost A grades: cold-holding prep tables creeping above 41Â°F, improper raw-meat shelf storage order, missing date-mark labels, blocked handwashing sinks, and ice scoops left resting inside the ice bin.',
+          'Across municipal health departments aligned with the [FDA Food Code](https://www.fda.gov/food), the same five issues account for the majority of lost A grades: cold-holding prep tables creeping above 41°F, improper raw-meat shelf storage order, missing date-mark labels, blocked handwashing sinks, and ice scoops left resting inside the ice bin.',
           'Train every cook on [ServSafe](https://www.servsafe.com) standards and address bar/drain pests immediately with our [[how-to-get-rid-of-fruit-flies-in-a-bar|fruit fly elimination guide]].',
         ],
       },
@@ -792,7 +792,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-kitchen-equipment-list',
     keyword: 'restaurant kitchen equipment list',
     h1: 'Restaurant Kitchen Equipment List: Concept Checklist & Budget Tool',
-    metaTitle: 'Restaurant Kitchen Equipment List â€” Free Budget Estimator',
+    metaTitle: 'Restaurant Kitchen Equipment List — Free Budget Estimator',
     metaDescription: 'Interactive commercial kitchen equipment checklist with live budget calculator by concept (full service, pizzeria, cafe, bar). Export to CSV.',
     subtitle: 'Toggle the exact commercial appliances your concept needs, adjust unit prices, and export your full equipment budget.',
     format: 'tool',
@@ -802,8 +802,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '6 min guide',
     keyTakeaways: [
-      'Always verify commercial [NSF Certification](https://www.nsf.org) on every applianceâ€”health inspectors will reject residential appliances.',
-      'Buy refrigeration, ice machines, and dishwashers NEW (for compressor warranties); save 30%â€“50% buying stainless prep tables, ranges, and ovens used.',
+      'Always verify commercial [NSF Certification](https://www.nsf.org) on every appliance—health inspectors will reject residential appliances.',
+      'Buy refrigeration, ice machines, and dishwashers NEW (for compressor warranties); save 30%–50% buying stainless prep tables, ranges, and ovens used.',
       'Size your [[commercial-kitchen-hood-cfm-calculator|exhaust hood CFM]] and [[ansul-fire-suppression-system-cost|Ansul fire suppression]] before ordering cooking equipment.',
     ],
     sections: [
@@ -811,14 +811,14 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'buying-smart',
         heading: 'How to Spec & Source Kitchen Equipment Without Blowing Your Budget',
         paragraphs: [
-          'Equipment typically consumes 20%â€“30% of your total [[restaurant-startup-cost-calculator|restaurant startup budget]]. Map every gas BTU and electrical amp draw onto your [[commercial-kitchen-layout-design|commercial kitchen layout]] before placing orders with suppliers like [WebstaurantStore](https://www.webstaurantstore.com) or local dealers.',
+          'Equipment typically consumes 20%–30% of your total [[restaurant-startup-cost-calculator|restaurant startup budget]]. Map every gas BTU and electrical amp draw onto your [[commercial-kitchen-layout-design|commercial kitchen layout]] before placing orders with suppliers like [WebstaurantStore](https://www.webstaurantstore.com) or local dealers.',
           'Once installed, load every serial number and warranty date into our [[restaurant-preventative-maintenance-checklist|preventative maintenance checklist]] so compressors and fryers last 10+ years.',
         ],
       },
     ],
     faqs: [
       { question: 'Should I lease or buy commercial kitchen equipment?', answer: 'Buy workhorse items with long lifespans (ranges, prep tables, walk-ins) and consider leasing high-maintenance equipment like commercial dishwashers or ice machines when service/chemicals are bundled.' },
-      { question: 'How much does a full commercial kitchen equipment package cost?', answer: 'Expect $35,000â€“$60,000 for a compact cafe or food truck, $80,000â€“$140,000 for a fast-casual kitchen, and $150,000â€“$300,000+ for a full-service dining room with a bar.' },
+      { question: 'How much does a full commercial kitchen equipment package cost?', answer: 'Expect $35,000–$60,000 for a compact cafe or food truck, $80,000–$140,000 for a fast-casual kitchen, and $150,000–$300,000+ for a full-service dining room with a bar.' },
     ],
     relatedSlugs: ['commercial-kitchen-layout-design', 'commercial-kitchen-hood-cfm-calculator', 'ansul-fire-suppression-system-cost', 'restaurant-startup-cost-calculator', 'restaurant-preventative-maintenance-checklist', 'restaurant-purchase-order-template'],
     externalRefs: [
@@ -831,9 +831,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-marketing-calendar-template',
     keyword: 'restaurant marketing calendar template',
     h1: 'Restaurant Marketing Calendar Template: 12-Month Promo & Holiday Planner',
-    metaTitle: 'Restaurant Marketing Calendar Template â€” 12-Month Planner',
+    metaTitle: 'Restaurant Marketing Calendar Template — 12-Month Planner',
     metaDescription: 'Plan 12 months of restaurant holiday promos, seasonal menus, and slow-day campaigns with our editable interactive marketing calendar. Export CSV.',
-    subtitle: 'Customize proven monthly promotionsâ€”from Valentineâ€™s prix fixe and Motherâ€™s Day brunch to Black Friday gift card pushes.',
+    subtitle: 'Customize proven monthly promotions—from Valentine’s prix fixe and Mother’s Day brunch to Black Friday gift card pushes.',
     format: 'tool',
     toolEngine: 'generator',
     stage: '10. Branding & Marketing',
@@ -841,8 +841,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '5 min guide',
     keyTakeaways: [
-      'Start promoting major dining holidays (Valentineâ€™s, Motherâ€™s Day, Thanksgiving, NYE) 3â€“4 weeks early via email and SMS.',
-      'Lock in 2â€“3 recurring weekly anchors (e.g., Slow-Tuesday specials, Happy Hour, Weekend Brunch) alongside monthly seasonal hooks.',
+      'Start promoting major dining holidays (Valentine’s, Mother’s Day, Thanksgiving, NYE) 3–4 weeks early via email and SMS.',
+      'Lock in 2–3 recurring weekly anchors (e.g., Slow-Tuesday specials, Happy Hour, Weekend Brunch) alongside monthly seasonal hooks.',
       'Pair calendar campaigns with [[restaurant-email-marketing-ideas|email/SMS flows]] and [[instagram-marketing-for-restaurants|Instagram Reels]].',
     ],
     sections: [
@@ -856,8 +856,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'What is the busiest restaurant holiday of the year?', answer: 'Motherâ€™s Day is consistently the highest-volume dining day of the year in the U.S., followed closely by Valentineâ€™s Day and New Yearâ€™s Eve.' },
-      { question: 'What percentage of revenue should a restaurant spend on marketing?', answer: 'Established independent restaurants typically invest 3%â€“6% of gross sales in marketing (5%â€“10% during the first 6 months after opening).' },
+      { question: 'What is the busiest restaurant holiday of the year?', answer: 'Mother’s Day is consistently the highest-volume dining day of the year in the U.S., followed closely by Valentine’s Day and New Year’s Eve.' },
+      { question: 'What percentage of revenue should a restaurant spend on marketing?', answer: 'Established independent restaurants typically invest 3%–6% of gross sales in marketing (5%–10% during the first 6 months after opening).' },
     ],
     relatedSlugs: ['restaurant-marketing-ideas', 'restaurant-email-marketing-ideas', 'instagram-marketing-for-restaurants', 'how-to-increase-restaurant-sales', 'restaurant-press-release-template', 'google-ads-for-restaurants'],
     externalRefs: [
@@ -869,7 +869,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-pitch-deck-template',
     keyword: 'restaurant pitch deck template',
     h1: 'Restaurant Pitch Deck Template: 8-Slide Investor Deck Builder',
-    metaTitle: 'Restaurant Pitch Deck Template â€” Free Investor Deck Builder',
+    metaTitle: 'Restaurant Pitch Deck Template — Free Investor Deck Builder',
     metaDescription: 'Build an 8-slide restaurant investor pitch deck covering concept, site advantage, unit economics, ask, and equity return. Free interactive tool.',
     subtitle: 'Structure the exact slides angel investors and hospitality partners expect before writing a check.',
     format: 'tool',
@@ -880,7 +880,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'Hospitality investors want proof of repeatable unit economics (sales/sq ft, prime cost, payback months), not 40 pages of mood boards.',
-      'Highlight clearly how investors get paid backâ€”typical structures offer an 8% preferred return and 70%â€“80% of free cash flow until principal is returned.',
+      'Highlight clearly how investors get paid back—typical structures offer an 8% preferred return and 70%–80% of free cash flow until principal is returned.',
       'Back up every slide with your [[restaurant-business-plan-template|business plan]], [[restaurant-startup-cost-calculator|startup budget]], and [[restaurant-break-even-calculator|break-even model]].',
     ],
     sections: [
@@ -888,17 +888,17 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'pitch-tips',
         heading: 'What Wins Over Hospitality Angel Investors',
         paragraphs: [
-          'Keep your pitch to 8â€“10 crisp slides that can be presented in 12 minutes, leaving ample time for Q&A on lease terms, chef retention, and downside scenarios. Pair equity raises with non-dilutive options in our [[sba-loan-for-restaurant|SBA loan guide]], [[restaurant-crowdfunding|crowdfunding guide]], and [[restaurant-grants|grant directory]].',
+          'Keep your pitch to 8–10 crisp slides that can be presented in 12 minutes, leaving ample time for Q&A on lease terms, chef retention, and downside scenarios. Pair equity raises with non-dilutive options in our [[sba-loan-for-restaurant|SBA loan guide]], [[restaurant-crowdfunding|crowdfunding guide]], and [[restaurant-grants|grant directory]].',
         ],
       },
     ],
     faqs: [
-      { question: 'How much equity do restaurant investors usually get?', answer: 'Silent financial partners typically receive 20%â€“50% equity depending on capital contributed, often paired with a preferred return waterfall until their original investment is repaid.' },
-      { question: 'Should I bring food samples to an investor pitch?', answer: 'Yesâ€”after a strong 10-minute financial walkthrough, a curated 3-bite tasting locks in memorable conviction about your culinary execution.' },
+      { question: 'How much equity do restaurant investors usually get?', answer: 'Silent financial partners typically receive 20%–50% equity depending on capital contributed, often paired with a preferred return waterfall until their original investment is repaid.' },
+      { question: 'Should I bring food samples to an investor pitch?', answer: 'Yes—after a strong 10-minute financial walkthrough, a curated 3-bite tasting locks in memorable conviction about your culinary execution.' },
     ],
     relatedSlugs: ['restaurant-business-plan-template', 'restaurant-startup-cost-calculator', 'restaurant-break-even-calculator', 'restaurant-crowdfunding', 'sba-loan-for-restaurant', 'restaurant-feasibility-study'],
     externalRefs: [
-      { label: 'SEC â€” Small Business Capital Raising', url: 'https://www.sec.gov', note: 'Compliance overview for private equity offerings and crowdfunding.' },
+      { label: 'SEC — Small Business Capital Raising', url: 'https://www.sec.gov', note: 'Compliance overview for private equity offerings and crowdfunding.' },
     ],
     cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Show investors live financial visibility from day one.', copy: 'Demonstrate modern cost, labor, and POS controls with Restaurant Dom.' },
   },
@@ -906,7 +906,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-press-release-template',
     keyword: 'restaurant press release template',
     h1: 'Restaurant Press Release Template: Instant AP-Style PR Generator',
-    metaTitle: 'Restaurant Press Release Template â€” Free PR Copy Generator',
+    metaTitle: 'Restaurant Press Release Template — Free PR Copy Generator',
     metaDescription: 'Generate an AP-style restaurant press release for grand openings, seasonal menus, chef hires, or charity nights. Free copy-ready PR tool.',
     subtitle: 'Enter your venue, launch date, story hook, and chef quote to produce a journalist-ready press release in 60 seconds.',
     format: 'tool',
@@ -916,9 +916,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '4 min guide',
     keyTakeaways: [
-      'Food editors skim hundreds of pitches weeklyâ€”put your neighborhood, opening date, and signature hook in the first two sentences.',
-      'Always link to a Google Drive folder with 5â€“8 bright, horizontal, high-res food and interior photos (never attach 20MB files).',
-      'Send grand opening pitches 3â€“4 weeks before launch alongside your [[restaurant-grand-opening-ideas|grand opening campaign]].',
+      'Food editors skim hundreds of pitches weekly—put your neighborhood, opening date, and signature hook in the first two sentences.',
+      'Always link to a Google Drive folder with 5–8 bright, horizontal, high-res food and interior photos (never attach 20MB files).',
+      'Send grand opening pitches 3–4 weeks before launch alongside your [[restaurant-grand-opening-ideas|grand opening campaign]].',
     ],
     sections: [
       {
@@ -930,20 +930,20 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'When should I send a grand opening press release?', answer: 'Pitch monthly print magazines 8â€“10 weeks ahead, and pitch local food blogs, Eater/Infatuation-style city guides, and TV morning shows 3â€“4 weeks before opening.' },
+      { question: 'When should I send a grand opening press release?', answer: 'Pitch monthly print magazines 8–10 weeks ahead, and pitch local food blogs, Eater/Infatuation-style city guides, and TV morning shows 3–4 weeks before opening.' },
       { question: 'Should I pay for a paid PR wire distribution?', answer: 'For local restaurants, personalized emails to 15 local food editors and micro-influencers outperform $400 national wire blasts every time.' },
     ],
     relatedSlugs: ['restaurant-grand-opening-ideas', 'restaurant-soft-opening', 'restaurant-marketing-calendar-template', 'restaurant-marketing-ideas', 'instagram-marketing-for-restaurants'],
     externalRefs: [
       { label: 'National Restaurant Association Newsroom', url: 'https://restaurant.org', note: 'Industry media angles and dining trend data for press pitches.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Turn opening-week press buzz into repeat local guests.', copy: 'Capture every guestâ€™s phone number at the table and invite them back with Restaurant Dom.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Turn opening-week press buzz into repeat local guests.', copy: 'Capture every guest’s phone number at the table and invite them back with Restaurant Dom.' },
   },
   {
     slug: 'restaurant-preventative-maintenance-checklist',
     keyword: 'restaurant preventative maintenance checklist',
     h1: 'Restaurant Preventative Maintenance Checklist: Stop Emergency Breakdowns',
-    metaTitle: 'Restaurant Preventative Maintenance Checklist â€” Free Tool',
+    metaTitle: 'Restaurant Preventative Maintenance Checklist — Free Tool',
     metaDescription: 'Prevent $3,000 weekend walk-in and fryer emergencies with our interactive monthly, quarterly, and annual commercial kitchen maintenance schedule.',
     subtitle: 'Track refrigerator coils, grease traps, NFPA 96 hood cleanings, ice machines, and Ansul inspections in one printable log.',
     format: 'tool',
@@ -954,7 +954,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'A 10-minute monthly refrigerator condenser coil cleaning prevents 60%+ of compressor burnouts during summer heatwaves.',
-      'Emergency Sunday refrigeration repair costs 2Ă—â€“3Ă— standard ratesâ€”plus thousands in spoiled walk-in inventory.',
+      'Emergency Sunday refrigeration repair costs 2×–3× standard rates—plus thousands in spoiled walk-in inventory.',
       'Keep documented service receipts for your [[ansul-fire-suppression-system-cost|Ansul system]] and [[commercial-kitchen-hood-cfm-calculator|NFPA 96 hood cleanings]] to keep property insurance valid.',
     ],
     sections: [
@@ -968,7 +968,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     ],
     faqs: [
       { question: 'How often should commercial refrigerator condenser coils be cleaned?', answer: 'Brush and vacuum condenser coils every 30 days in greasy kitchens (at minimum every 90 days) to prevent overheating compressors.' },
-      { question: 'How often must a commercial grease trap be pumped?', answer: 'Follow the 25% rule: pump whenever grease and solids reach 25% of the trapâ€™s liquid depthâ€”typically every 30â€“90 days depending on volume.' },
+      { question: 'How often must a commercial grease trap be pumped?', answer: 'Follow the 25% rule: pump whenever grease and solids reach 25% of the trap’s liquid depth—typically every 30–90 days depending on volume.' },
     ],
     relatedSlugs: ['commercial-kitchen-cleaning-checklist', 'restaurant-kitchen-equipment-list', 'ansul-fire-suppression-system-cost', 'commercial-kitchen-hood-cfm-calculator', 'restaurant-health-inspection-checklist'],
     externalRefs: [
@@ -980,7 +980,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-prime-cost',
     keyword: 'restaurant prime cost',
     h1: 'Restaurant Prime Cost Calculator: Keep Food + Labor Under 60%',
-    metaTitle: 'Restaurant Prime Cost Calculator â€” Weekly 60% Target Tool',
+    metaTitle: 'Restaurant Prime Cost Calculator — Weekly 60% Target Tool',
     metaDescription: 'Calculate weekly restaurant prime cost (Food COGS + Beverage COGS + Total Loaded Labor) against the 60% profit benchmark. Free interactive tool.',
     subtitle: 'Enter weekly net sales, COGS, and loaded payroll to see your exact Prime Cost % and annual dollar savings potential.',
     format: 'tool',
@@ -991,13 +991,13 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '6 min guide',
     keyTakeaways: [
       'Prime Cost = Total Food & Beverage COGS + Total Loaded Labor (hourly + salaries + payroll taxes + workers comp + benefits).',
-      'Track Prime Cost **weekly**, not monthlyâ€”waiting 30 days for a P&L lets a 5% leak erase $4,000â€“$8,000 before you react.',
-      'Benchmark: â‰¤ 55%â€“58% for fast casual/QSR, â‰¤ 60%â€“62% for full-service casual dining.',
+      'Track Prime Cost **weekly**, not monthly—waiting 30 days for a P&L lets a 5% leak erase $4,000–$8,000 before you react.',
+      'Benchmark: ≤ 55%–58% for fast casual/QSR, ≤ 60%–62% for full-service casual dining.',
     ],
     sections: [
       {
         id: 'lowering-prime-cost',
-        heading: 'The Fastest Ways to Cut Prime Cost by 3â€“5 Percentage Points',
+        heading: 'The Fastest Ways to Cut Prime Cost by 3–5 Percentage Points',
         paragraphs: [
           'Prime cost represents 60% of every dollar that walks in your door and is the #1 controllable driver of your [[average-restaurant-profit-margin|net profit margin]]. If your COGS side is high, tighten [[recipe-cost-calculator|recipe costing]], log [[food-waste-log-template|daily waste]], and check [[how-to-calculate-liquor-pour-cost|bar pour variance]].',
           'If your labor side exceeds 30%, shift to demand-based waves using our [[restaurant-employee-schedule-template-excel|employee schedule builder]] and [[restaurant-staffing-calculator|staffing calculator]], and review monthly statements in our [[restaurant-accounting|restaurant accounting guide]].',
@@ -1005,20 +1005,20 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'Does restaurant prime cost include payroll taxes and benefits?', answer: 'Yesâ€”always use "loaded labor" (gross hourly + salaried wages + employer FICA/FUTA/SUTA taxes + workers comp + health benefits), or your prime cost will look 3â€“4 points artificially low.' },
+      { question: 'Does restaurant prime cost include payroll taxes and benefits?', answer: 'Yes—always use "loaded labor" (gross hourly + salaried wages + employer FICA/FUTA/SUTA taxes + workers comp + health benefits), or your prime cost will look 3–4 points artificially low.' },
       { question: 'Does prime cost include rent or utilities?', answer: 'No. Rent, NNN charges, utilities, and marketing are fixed/occupancy overhead tracked separately below prime cost on your P&L.' },
     ],
     relatedSlugs: ['recipe-cost-calculator', 'restaurant-staffing-calculator', 'restaurant-accounting', 'average-restaurant-profit-margin', 'food-waste-log-template', 'restaurant-break-even-calculator'],
     externalRefs: [
       { label: 'National Restaurant Association', url: 'https://restaurant.org', note: 'Industry food cost and labor cost benchmark surveys.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Cut labor from 34% to 28% and monitor dish margins live.', copy: 'Test Restaurant Domâ€™s interactive POS, staff, and kitchen margin dashboard.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Cut labor from 34% to 28% and monitor dish margins live.', copy: 'Test Restaurant Dom’s interactive POS, staff, and kitchen margin dashboard.' },
   },
   {
     slug: 'restaurant-purchase-order-template',
     keyword: 'restaurant purchase order template',
     h1: 'Restaurant Purchase Order Template: Free Vendor PO & Order Builder',
-    metaTitle: 'Restaurant Purchase Order Template â€” Free Printable PO Tool',
+    metaTitle: 'Restaurant Purchase Order Template — Free Printable PO Tool',
     metaDescription: 'Create itemized restaurant purchase orders with SKUs, case quantities, unit prices, and auto-totals. Free interactive builder with PDF/CSV export.',
     subtitle: 'Standardize supplier ordering, stop unauthorized vendor substitutions, and verify every receiving invoice line by line.',
     format: 'tool',
@@ -1028,8 +1028,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '4 min guide',
     keyTakeaways: [
-      'A written Purchase Order lets receiving cooks verify case counts, weights, and quoted prices before signing the delivery driverâ€™s invoice.',
-      'Reconciling POs against supplier invoices catches silent "price creep" and short-deliveries worth 1%â€“3% of annual food spend.',
+      'A written Purchase Order lets receiving cooks verify case counts, weights, and quoted prices before signing the delivery driver’s invoice.',
+      'Reconciling POs against supplier invoices catches silent "price creep" and short-deliveries worth 1%–3% of annual food spend.',
       'Compare broadline vendors in our [[restaurant-food-distributors-list|restaurant food distributors guide]] and tie orders to [[kitchen-prep-list-template|par levels]].',
     ],
     sections: [
@@ -1037,13 +1037,13 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'receiving-control',
         heading: 'The 3-Way Receiving Check That Protects Food Cost',
         paragraphs: [
-          'Train whoever signs for deliveries to match (1) this Purchase Order, (2) the physical cases & protein temperatures, and (3) the vendorâ€™s invoiceâ€”noting any shorted or damaged case immediately for a credit memo. Pair PO controls with our [[restaurant-accounting|accounts payable workflow]] and [[how-to-prevent-employee-theft-in-restaurants|back-door theft safeguards]].',
+          'Train whoever signs for deliveries to match (1) this Purchase Order, (2) the physical cases & protein temperatures, and (3) the vendor’s invoice—noting any shorted or damaged case immediately for a credit memo. Pair PO controls with our [[restaurant-accounting|accounts payable workflow]] and [[how-to-prevent-employee-theft-in-restaurants|back-door theft safeguards]].',
         ],
       },
     ],
     faqs: [
       { question: 'Why should small restaurants use purchase orders?', answer: 'POs establish a spending cap for chefs/managers, create a paper trail for price disputes, and prevent over-ordering perishable inventory.' },
-      { question: 'What should I do when a distributor delivers a damaged or shorted case?', answer: 'Write the shortage directly on the driverâ€™s invoice, have the driver initial it, snap a photo, and request a credit memo the same day.' },
+      { question: 'What should I do when a distributor delivers a damaged or shorted case?', answer: 'Write the shortage directly on the driver’s invoice, have the driver initial it, snap a photo, and request a credit memo the same day.' },
     ],
     relatedSlugs: ['restaurant-food-distributors-list', 'restaurant-kitchen-equipment-list', 'kitchen-prep-list-template', 'food-waste-log-template', 'restaurant-accounting', 'takeout-containers'],
     externalRefs: [
@@ -1056,7 +1056,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-seating-capacity-calculator',
     keyword: 'restaurant seating capacity calculator',
     h1: 'Restaurant Seating Capacity Calculator: Seats, Tables & Occupancy Code',
-    metaTitle: 'Restaurant Seating Capacity Calculator â€” Free Layout Tool',
+    metaTitle: 'Restaurant Seating Capacity Calculator — Free Layout Tool',
     metaDescription: 'Calculate max restaurant seating capacity, 60/40 kitchen-to-dining split, 2-top vs 4-top table mix, IBC occupancy load, and restroom count.',
     subtitle: 'Enter total square footage and dining style to size your floor plan, table mix, and fire-code occupancy load instantly.',
     format: 'tool',
@@ -1067,8 +1067,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'The classic space allocation rule is **60% front-of-house dining/bar/restrooms** and **40% back-of-house kitchen/prep/storage**.',
-      'Favor combinable 2-top tables over fixed 4-topsâ€”seating two diners at a 4-top leaves 50% of those seats dead during peak Friday rush.',
-      'Maintain at least 36 inches for main aisles (ADA) and 18â€“24 inches between chair backs for smooth server flow.',
+      'Favor combinable 2-top tables over fixed 4-tops—seating two diners at a 4-top leaves 50% of those seats dead during peak Friday rush.',
+      'Maintain at least 36 inches for main aisles (ADA) and 18–24 inches between chair backs for smooth server flow.',
     ],
     sections: [
       {
@@ -1081,8 +1081,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       },
     ],
     faqs: [
-      { question: 'How many square feet do I need per restaurant seat?', answer: 'Plan 12â€“14 sq ft per seat for fast casual/cafes, 14â€“16 sq ft for casual full-service, and 18â€“20 sq ft for fine dining (measured on dining room net square footage).' },
-      { question: 'What is the best ratio of 2-top to 4-top tables?', answer: 'Most busy full-service dining rooms perform best with 40%â€“50% 2-tops, 40% 4-tops, and 10%â€“20% booths/bar seatsâ€”using modular 2-tops that push together for larger groups.' },
+      { question: 'How many square feet do I need per restaurant seat?', answer: 'Plan 12–14 sq ft per seat for fast casual/cafes, 14–16 sq ft for casual full-service, and 18–20 sq ft for fine dining (measured on dining room net square footage).' },
+      { question: 'What is the best ratio of 2-top to 4-top tables?', answer: 'Most busy full-service dining rooms perform best with 40%–50% 2-tops, 40% 4-tops, and 10%–20% booths/bar seats—using modular 2-tops that push together for larger groups.' },
     ],
     relatedSlugs: ['restaurant-floor-plan', 'commercial-kitchen-layout-design', 'ada-compliance-checklist-for-restaurants', 'restaurant-interior-design-ideas', 'restaurant-patio-design-ideas', 'restaurant-break-even-calculator'],
     externalRefs: [
@@ -1095,9 +1095,9 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'restaurant-staffing-calculator',
     keyword: 'restaurant staffing calculator',
     h1: 'Restaurant Staffing Calculator: Shift Headcount, Labor % & SPLH',
-    metaTitle: 'Restaurant Staffing Calculator â€” Free Headcount & Labor Tool',
+    metaTitle: 'Restaurant Staffing Calculator — Free Headcount & Labor Tool',
     metaDescription: 'Calculate how many servers, cooks, hosts, bartenders, and dishwashers you need per shift plus projected labor % and SPLH. Free tool.',
-    subtitle: 'Enter expected covers, average check, and wage rates to balance guest hospitality with a healthy 25%â€“28% labor budget.',
+    subtitle: 'Enter expected covers, average check, and wage rates to balance guest hospitality with a healthy 25%–28% labor budget.',
     format: 'tool',
     toolEngine: 'calculator',
     stage: '09. Hiring, HR & Payroll',
@@ -1105,8 +1105,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '5 min guide',
     keyTakeaways: [
-      'Typical server ratios: 1 server per 12â€“16 seats in fine dining, 16â€“24 seats in casual full-service, and 1 cashier per 40â€“50 covers/hr in fast casual.',
-      'Track **Sales Per Labor Hour (SPLH)**â€”aim for $55â€“$85+ per labor hour depending on average check size.',
+      'Typical server ratios: 1 server per 12–16 seats in fine dining, 16–24 seats in casual full-service, and 1 cashier per 40–50 covers/hr in fast casual.',
+      'Track **Sales Per Labor Hour (SPLH)**—aim for $55–$85+ per labor hour depending on average check size.',
       'Translate headcount straight into weekly shifts using our [[restaurant-employee-schedule-template-excel|employee schedule builder]].',
     ],
     sections: [
@@ -1120,19 +1120,19 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     ],
     faqs: [
       { question: 'How many servers do I need for a 60-seat restaurant?', answer: 'In casual full-service dining, a full 60-seat room typically runs smoothly with 3 servers (20 seats each), 1 host/busser, and 1 bartender.' },
-      { question: 'What is a good Sales Per Labor Hour (SPLH) benchmark?', answer: 'Most healthy full-service and fast-casual venues target $55â€“$75+ SPLH; high-check steakhouses and craft bars often exceed $90â€“$120 SPLH.' },
+      { question: 'What is a good Sales Per Labor Hour (SPLH) benchmark?', answer: 'Most healthy full-service and fast-casual venues target $55–$75+ SPLH; high-check steakhouses and craft bars often exceed $90–$120 SPLH.' },
     ],
     relatedSlugs: ['restaurant-employee-schedule-template-excel', 'restaurant-prime-cost', 'how-to-hire-restaurant-staff', 'best-restaurant-scheduling-software', 'steps-of-service-restaurant-training'],
     externalRefs: [
-      { label: 'U.S. Bureau of Labor Statistics â€” Foodservice', url: 'https://www.bls.gov', note: 'National wage benchmarks for cooks, servers, bartenders, and managers.' },
+      { label: 'U.S. Bureau of Labor Statistics — Foodservice', url: 'https://www.bls.gov', note: 'National wage benchmarks for cooks, servers, bartenders, and managers.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Replace staffing guesswork with real POS hourly demand waves.', copy: 'Test Restaurant Domâ€™s shift planner and 4-digit PIN hours tracker.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Replace staffing guesswork with real POS hourly demand waves.', copy: 'Test Restaurant Dom’s shift planner and 4-digit PIN hours tracker.' },
   },
   {
     slug: 'restaurant-startup-cost-calculator',
     keyword: 'restaurant startup cost calculator',
     h1: 'Restaurant Startup Cost Calculator: Estimate Your Exact Launch Budget',
-    metaTitle: 'Restaurant Startup Cost Calculator â€” Free Opening Budget Tool',
+    metaTitle: 'Restaurant Startup Cost Calculator — Free Opening Budget Tool',
     metaDescription: 'Estimate total costs to open a restaurant, cafe, bistro, food truck, or ghost kitchen including buildout, equipment, permits, and working capital.',
     subtitle: 'Pick a concept preset or enter your exact square footage, buildout per sq ft, equipment, and working capital reserve.',
     format: 'tool',
@@ -1142,8 +1142,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 10,
     readTime: '6 min guide',
     keyTakeaways: [
-      'Typical brick-and-mortar startup costs run **$175,000â€“$450,000+** for a second-generation space and **$450,000â€“$900,000+** for a raw shell buildout.',
-      'Always include a **15%â€“20% construction contingency** plus **3â€“6 months of working capital**â€”undercapitalization is the #1 driver of early [[restaurant-failure-rate|restaurant failures]].',
+      'Typical brick-and-mortar startup costs run **$175,000–$450,000+** for a second-generation space and **$450,000–$900,000+** for a raw shell buildout.',
+      'Always include a **15%–20% construction contingency** plus **3–6 months of working capital**—undercapitalization is the #1 driver of early [[restaurant-failure-rate|restaurant failures]].',
       'Lower your upfront check dramatically by exploring a [[how-to-open-a-food-truck|food truck]], second-generation space, or [[how-to-buy-an-existing-restaurant|buying an existing restaurant]].',
     ],
     sections: [
@@ -1151,18 +1151,18 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         id: 'cost-drivers',
         heading: 'Where Restaurant Startup Capital Actually Goes',
         paragraphs: [
-          'The biggest budget swings come from three line items: commercial kitchen MEP/ventilation buildout (hood, grease trap, plumbing), [[restaurant-kitchen-equipment-list|equipment packages]], and [[liquor-license-cost-by-state|state liquor license costs]]. Negotiating landlord Tenant Improvement (TI) dollarsâ€”covered in our [[how-to-negotiate-a-restaurant-lease|lease negotiation guide]]â€”can cut $50,000â€“$150,000 off your cash outlay.',
+          'The biggest budget swings come from three line items: commercial kitchen MEP/ventilation buildout (hood, grease trap, plumbing), [[restaurant-kitchen-equipment-list|equipment packages]], and [[liquor-license-cost-by-state|state liquor license costs]]. Negotiating landlord Tenant Improvement (TI) dollars—covered in our [[how-to-negotiate-a-restaurant-lease|lease negotiation guide]]—can cut $50,000–$150,000 off your cash outlay.',
           'Once your budget is set, plug your numbers into our [[restaurant-break-even-calculator|break-even calculator]] and explore funding via [[sba-loan-for-restaurant|SBA loans]], [[restaurant-grants|grants]], and [[restaurant-crowdfunding|crowdfunding]].',
         ],
       },
     ],
     faqs: [
-      { question: 'How much money do you need to open a small restaurant?', answer: 'A compact 1,200â€“1,800 sq ft fast-casual or cafe in a second-generation space typically requires $120,000â€“$275,000 including equipment, permits, and working capital.' },
-      { question: 'How much does a restaurant buildout cost per square foot?', answer: 'Cosmetic refreshes on a turnkey space average $50â€“$100/sq ft; full commercial buildouts from a grey/cold shell routinely cost $175â€“$350+/sq ft.' },
+      { question: 'How much money do you need to open a small restaurant?', answer: 'A compact 1,200–1,800 sq ft fast-casual or cafe in a second-generation space typically requires $120,000–$275,000 including equipment, permits, and working capital.' },
+      { question: 'How much does a restaurant buildout cost per square foot?', answer: 'Cosmetic refreshes on a turnkey space average $50–$100/sq ft; full commercial buildouts from a grey/cold shell routinely cost $175–$350+/sq ft.' },
     ],
     relatedSlugs: ['restaurant-break-even-calculator', 'restaurant-business-plan-template', 'sba-loan-for-restaurant', 'restaurant-kitchen-equipment-list', 'how-to-negotiate-a-restaurant-lease', 'how-to-open-a-food-truck'],
     externalRefs: [
-      { label: 'SBA â€” Calculate Startup Costs', url: 'https://www.sba.gov', note: 'Official SBA startup cost worksheets and financing guidelines.' },
+      { label: 'SBA — Calculate Startup Costs', url: 'https://www.sba.gov', note: 'Official SBA startup cost worksheets and financing guidelines.' },
     ],
     cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Protect every dollar of your startup investment after launch.', copy: 'Explore how Restaurant Dom controls food cost, waste, and labor from opening day.' },
   },
@@ -1170,8 +1170,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     slug: 'ada-compliance-checklist-for-restaurants',
     keyword: 'ada compliance checklist for restaurants',
     h1: 'ADA Compliance Checklist for Restaurants: Physical & Website Audit Tool',
-    metaTitle: 'ADA Compliance Checklist for Restaurants â€” Free Audit Scorer',
-    metaDescription: 'Audit your restaurantâ€™s entrance, seating, 36-inch aisles, restrooms, service animal rules, and website WCAG 2.1 AA accessibility. Free tool.',
+    metaTitle: 'ADA Compliance Checklist for Restaurants — Free Audit Scorer',
+    metaDescription: 'Audit your restaurant’s entrance, seating, 36-inch aisles, restrooms, service animal rules, and website WCAG 2.1 AA accessibility. Free tool.',
     subtitle: 'Score your dining room and website across key ADA accessibility requirements to welcome every guest and reduce lawsuit risk.',
     format: 'tool',
     toolEngine: 'checklist',
@@ -1180,8 +1180,8 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     volume: 0,
     readTime: '5 min guide',
     keyTakeaways: [
-      'At least 5% of dining tables (minimum 1) must be wheelchair accessible (28"â€“34" table height, 27" knee clearance, 36" clear aisle path).',
-      'Website ADA lawsuits targeting restaurants have surgedâ€”publish a real HTML menu instead of a scanned image PDF on your [[best-restaurant-website-builders|restaurant website]].',
+      'At least 5% of dining tables (minimum 1) must be wheelchair accessible (28"–34" table height, 27" knee clearance, 36" clear aisle path).',
+      'Website ADA lawsuits targeting restaurants have surged—publish a real HTML menu instead of a scanned image PDF on your [[best-restaurant-website-builders|restaurant website]].',
       'Train hosts on the ONLY two legal questions allowed for ADA service dogs (not emotional support animals).',
     ],
     sections: [
@@ -1200,16 +1200,16 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     ],
     relatedSlugs: ['restaurant-floor-plan', 'restaurant-seating-capacity-calculator', 'best-restaurant-website-builders', 'can-restaurants-refuse-service-to-anyone', 'restaurant-menu-template-free'],
     externalRefs: [
-      { label: 'ADA.gov â€” Small Business Guide', url: 'https://www.ada.gov', note: 'Official U.S. Department of Justice ADA accessibility requirements.' },
+      { label: 'ADA.gov — Small Business Guide', url: 'https://www.ada.gov', note: 'Official U.S. Department of Justice ADA accessibility requirements.' },
       { label: 'W3C WCAG 2.1 Quick Reference', url: 'https://www.w3.org/WAI/', note: 'Web accessibility standards for restaurant sites and HTML menus.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Give every guest a crisp, readable digital menu.', copy: 'See Restaurant Domâ€™s accessible mobile menu and table ordering experience.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Give every guest a crisp, readable digital menu.', copy: 'See Restaurant Dom’s accessible mobile menu and table ordering experience.' },
   },
   {
     slug: 'commercial-kitchen-hood-cfm-calculator',
     keyword: 'commercial kitchen hood cfm calculator',
     h1: 'Commercial Kitchen Hood CFM Calculator: Sizing & NFPA 96 Venting Tool',
-    metaTitle: 'Commercial Kitchen Hood CFM Calculator â€” Free Sizing Tool',
+    metaTitle: 'Commercial Kitchen Hood CFM Calculator — Free Sizing Tool',
     metaDescription: 'Calculate required Type 1 commercial kitchen exhaust hood CFM, make-up air (MUA), grease duct area, and NFPA 96 cleaning frequency. Free tool.',
     subtitle: 'Select cooking duty tier, canopy length, and mounting style to size exhaust CFM and make-up air before MEP engineering.',
     format: 'tool',
@@ -1221,7 +1221,7 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     keyTakeaways: [
       'Type 1 hoods are required over any grease- or smoke-producing appliance (fryers, griddles, ranges, charbroilers) and require [[ansul-fire-suppression-system-cost|Ansul fire suppression]].',
       'Type 2 hoods handle only heat/steam (dish machines, pasta cookers, electric ovens without grease).',
-      'Always pair exhaust with 80%â€“90% Make-Up Air (MUA) so doors donâ€™t slam shut and pilot lights donâ€™t blow out from negative air pressure.',
+      'Always pair exhaust with 80%–90% Make-Up Air (MUA) so doors don’t slam shut and pilot lights don’t blow out from negative air pressure.',
     ],
     sections: [
       {
@@ -1229,12 +1229,12 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
         heading: 'Type 1 vs Type 2 Hoods, Overhangs & NFPA 96 Cleaning Rules',
         paragraphs: [
           'Undersizing an exhaust hood creates a smoky dining room and fails mechanical inspection; oversizing wastes thousands annually in conditioned HVAC air. Extend your canopy at least 6 inches beyond cooking surfaces on every exposed side, and verify final engineering stamps against the [International Mechanical Code](https://www.iccsafe.org) and [NFPA 96](https://www.nfpa.org).',
-          'Factor hood installation ($1,500â€“$3,000 per linear foot installed) into your [[restaurant-startup-cost-calculator|startup budget]] and [[commercial-kitchen-layout-design|kitchen layout design]].',
+          'Factor hood installation ($1,500–$3,000 per linear foot installed) into your [[restaurant-startup-cost-calculator|startup budget]] and [[commercial-kitchen-layout-design|kitchen layout design]].',
         ],
       },
     ],
     faqs: [
-      { question: 'How much does it cost to install a commercial kitchen exhaust hood?', answer: 'Complete Type 1 hood packages with ductwork, rooftop fans, make-up air, and Ansul fire suppression typically cost $15,000â€“$45,000+ depending on length and roof routing.' },
+      { question: 'How much does it cost to install a commercial kitchen exhaust hood?', answer: 'Complete Type 1 hood packages with ductwork, rooftop fans, make-up air, and Ansul fire suppression typically cost $15,000–$45,000+ depending on length and roof routing.' },
       { question: 'What happens if a commercial kitchen lacks make-up air?', answer: 'Negative air pressure pulls unconditioned air through front doors, makes doors hard to open, degrades HVAC cooling, and causes gas range/fryer backdrafting.' },
     ],
     relatedSlugs: ['ansul-fire-suppression-system-cost', 'commercial-kitchen-layout-design', 'restaurant-kitchen-equipment-list', 'restaurant-preventative-maintenance-checklist', 'restaurant-startup-cost-calculator'],
@@ -1242,15 +1242,15 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
       { label: 'NFPA 96 Ventilation Control', url: 'https://www.nfpa.org', note: 'Commercial cooking ventilation and fire protection standards.' },
       { label: 'International Mechanical Code (IMC)', url: 'https://www.iccsafe.org', note: 'Exhaust CFM per linear foot and grease duct velocity codes.' },
     ],
-    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Design a smart kitchenâ€”then run it on real numbers.', copy: 'See how Restaurant Dom tracks recipe margins, stock, and labor in one platform.' },
+    cta: { label: 'Try Restaurant Dom', href: '/', headline: 'Design a smart kitchen—then run it on real numbers.', copy: 'See how Restaurant Dom tracks recipe margins, stock, and labor in one platform.' },
   },
   {
     slug: 'how-to-calculate-liquor-pour-cost',
     keyword: 'how to calculate liquor pour cost',
     h1: 'How to Calculate Liquor Pour Cost: Bar Margin & Variance Calculator',
-    metaTitle: 'How to Calculate Liquor Pour Cost â€” Free Bar Margin Tool',
+    metaTitle: 'How to Calculate Liquor Pour Cost — Free Bar Margin Tool',
     metaDescription: 'Calculate exact pours per 750ml/1L bottle, cocktail pour cost %, gross bar margin, and monthly shrinkage loss. Free interactive bar calculator.',
-    subtitle: 'Enter bottle cost, size, pour ounces, and menu price to hit an 18%â€“22% bar pour cost and catch over-pouring fast.',
+    subtitle: 'Enter bottle cost, size, pour ounces, and menu price to hit an 18%–22% bar pour cost and catch over-pouring fast.',
     format: 'tool',
     toolEngine: 'calculator',
     stage: '07. Menu & Food Costing',
@@ -1259,22 +1259,22 @@ export const TOOLS_CONTENT: SeoPageItem[] = [
     readTime: '5 min guide',
     keyTakeaways: [
       'A standard 750 ml bottle holds **25.36 oz** (16.9 standard 1.5 oz spirit pours or five 5 oz wine pours); a 1 Liter bottle holds **33.81 oz** (22.5 pours).',
-      'Target pour costs: **15%â€“20% for liquor/cocktails**, **20%â€“24% for draft beer**, and **25%â€“30% for wine**.',
-      'Even a ÂĽ oz over-pour per cocktail adds up to 16% lost liquorâ€”track variance monthly alongside [[how-to-prevent-employee-theft-in-restaurants|bar theft controls]].',
+      'Target pour costs: **15%–20% for liquor/cocktails**, **20%–24% for draft beer**, and **25%–30% for wine**.',
+      'Even a ¼ oz over-pour per cocktail adds up to 16% lost liquor—track variance monthly alongside [[how-to-prevent-employee-theft-in-restaurants|bar theft controls]].',
     ],
     sections: [
       {
         id: 'bar-variance',
         heading: 'Closing the Gap Between Theoretical & Actual Bar Pour Cost',
         paragraphs: [
-          'Formula: `Pour Cost % = (Spirit Cost per Pour + Mixer & Garnish) Ă· Menu Price Ă— 100`. Because liquor carries the highest gross margins in hospitality (78%â€“85%), a disciplined bar program can lift your entire venueâ€™s [[average-restaurant-profit-margin|net profit margin]] by 3â€“5 points.',
+          'Formula: `Pour Cost % = (Spirit Cost per Pour + Mixer & Garnish) ÷ Menu Price × 100`. Because liquor carries the highest gross margins in hospitality (78%–85%), a disciplined bar program can lift your entire venue’s [[average-restaurant-profit-margin|net profit margin]] by 3–5 points.',
           'Require jiggers on every craft cocktail, log every comp and spill tab in your POS, and review state alcohol liability rules in our [[dram-shop-laws-by-state|dram shop laws guide]] and [[liquor-license-cost-by-state|liquor license cost guide]]. Verify federal alcohol regulations via the [TTB](https://www.ttb.gov).',
         ],
       },
     ],
     faqs: [
       { question: 'How many 1.5 oz shots are in a 750 ml bottle of liquor?', answer: 'A 750 ml bottle equals 25.36 fluid ounces, yielding 16.9 standard 1.5 oz pours (or 12.68 generous 2 oz neat/rocks pours).' },
-      { question: 'What is an acceptable bar liquor variance percentage?', answer: 'Well-run bars keep physical-vs-POS liquor variance under 2%â€“3%. Anything above 5% signals free-pouring, unrecorded comps/spills, or bartender theft.' },
+      { question: 'What is an acceptable bar liquor variance percentage?', answer: 'Well-run bars keep physical-vs-POS liquor variance under 2%–3%. Anything above 5% signals free-pouring, unrecorded comps/spills, or bartender theft.' },
     ],
     relatedSlugs: ['recipe-cost-calculator', 'restaurant-prime-cost', 'how-to-prevent-employee-theft-in-restaurants', 'dram-shop-laws-by-state', 'liquor-license-cost-by-state', 'how-to-get-rid-of-fruit-flies-in-a-bar'],
     externalRefs: [

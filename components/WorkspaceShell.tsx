@@ -19,6 +19,7 @@ import {
   BarChart3,
   ChefHat,
   CreditCard,
+  Headphones,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -34,6 +35,7 @@ import CurrencySelector from './CurrencySelector';
 import LanguageSelector from './LanguageSelector';
 import RegionalSettings from './RegionalSettings';
 import WorkspaceMonthSelector from './WorkspaceMonthSelector';
+import { ContactSupportModal } from '@/components/contact/ContactSupport';
 import { WorkspacePeriodProvider, useWorkspacePeriod } from '@/i18n/WorkspacePeriod';
 
 const words = {
@@ -56,6 +58,7 @@ const words = {
     note: 'A little clarity. A better day.',
     open: 'Open',
     billing: 'Subscription & billing',
+    contactSupport: 'Contact support',
     signOut: 'Sign out',
     loading: 'Loading workspace…',
     demoSubtitle: 'Interactive demo',
@@ -85,6 +88,7 @@ const words = {
     note: 'Więcej przejrzystości. Lepszy dzień.',
     open: 'Otwórz',
     billing: 'Subskrypcja i płatności',
+    contactSupport: 'Kontakt ze wsparciem',
     signOut: 'Wyloguj się',
     loading: 'Ładowanie przestrzeni roboczej…',
     demoSubtitle: 'Interaktywne demo',
@@ -114,6 +118,7 @@ const words = {
     note: 'Больше ясности. Лучше каждый день.',
     open: 'Открыть',
     billing: 'Подписка и оплата',
+    contactSupport: 'Связаться с поддержкой',
     signOut: 'Выйти',
     loading: 'Загрузка рабочего пространства…',
     demoSubtitle: 'Интерактивное демо',
@@ -184,6 +189,7 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
   const pathname = usePathname();
   const w = words[locale];
   const [query, setQuery] = useState('');
+  const [supportOpen, setSupportOpen] = useState(false);
   const storedHidden = useSyncExternalStore(subscribeSidebar, readSidebar, () => false);
   const [sidebarOverride, setSidebarOverride] = useState<boolean | null>(null);
   const sidebarHidden = sidebarOverride ?? storedHidden;
@@ -315,6 +321,14 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
                 <LogIn size={14} />
                 <span>{w.signIn}</span>
               </Link>
+              <button
+                type="button"
+                onClick={() => setSupportOpen(true)}
+                className="workspace-account-link"
+              >
+                <Headphones size={14} />
+                <span>{w.contactSupport}</span>
+              </button>
               <Link href="/" className="workspace-account-link">
                 <ArrowLeft size={14} />
                 <span>{w.backHome}</span>
@@ -322,6 +336,14 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
             </div>
           ) : (
             <div className="workspace-account-links">
+              <button
+                type="button"
+                onClick={() => setSupportOpen(true)}
+                className="workspace-account-link"
+              >
+                <Headphones size={14} />
+                <span>{w.contactSupport}</span>
+              </button>
               <a href="/api/stripe/portal" className="workspace-account-link">
                 <CreditCard size={14} />
                 <span>{w.billing}</span>
@@ -480,6 +502,12 @@ function WorkspaceFrame({ children, mode = 'workspace', topbarExtra }: ShellProp
         </nav>
         <footer>{w.hint}</footer>
       </dialog>
+      <ContactSupportModal
+        open={supportOpen}
+        onClose={() => setSupportOpen(false)}
+        source={isDemo ? 'demo_workspace_support' : 'workspace_support'}
+        defaultTopic="support"
+      />
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import { TOOLS_CONTENT } from './tools-content';
 import { GUIDES_PART_1 } from './guides-part1';
 import { GUIDES_PART_2 } from './guides-part2';
+import { GUIDES_DESIGN_LAYOUT } from './guides-design-layout';
 import type { SeoPageItem } from './types';
 
 export const SEO_TOOLS: SeoPageItem[] = TOOLS_CONTENT;
-export const SEO_GUIDES: SeoPageItem[] = [...GUIDES_PART_1, ...GUIDES_PART_2];
+export const SEO_GUIDES: SeoPageItem[] = [...GUIDES_PART_1, ...GUIDES_PART_2, ...GUIDES_DESIGN_LAYOUT];
 export const ALL_SEO_PAGES: SeoPageItem[] = [...SEO_TOOLS, ...SEO_GUIDES];
 
 const PAGE_MAP = new Map<string, SeoPageItem>(ALL_SEO_PAGES.map(item => [item.slug, item]));

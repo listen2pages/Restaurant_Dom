@@ -5,13 +5,13 @@ import Link from "@/i18n/navigation";
 import { useState } from 'react';
 import { ArrowRight, Download, FileSpreadsheet, MessageCircle, Plus, Trash2 } from 'lucide-react';
 import { DemoFooter, SubscribeDialog, modules } from "@/localized/en/components/demo/DemoExperience";
+import { ContactSupportForm } from '@/components/contact/ContactSupport';
 import LiveLaunchCard from '@/components/live/LiveLaunchCard';
 import type { UploadedFile } from '@/utils/uploads';
 
 export default function DemoClient({ files }: { files: UploadedFile[] }) {
   const [feature, setFeature] = useState<string | null>(null);
   const [showContact, setShowContact] = useState(false);
-  const [message, setMessage] = useState('');
 
   return (
     <main className="demo-shell">
@@ -145,31 +145,12 @@ export default function DemoClient({ files }: { files: UploadedFile[] }) {
               </div>
               {showContact && (
                 <div style={{ marginTop: 12 }}>
-                  <label htmlFor="demo-contact" className="demo-muted" style={{ fontSize: 11 }}>
-                    {" Message to the team (form preview) "}</label>
-                  <textarea
-                    id="demo-contact"
-                    className="demo-input"
-                    style={{ width: '100%', marginTop: 6 }}
-                    rows={3}
-                    placeholder="How can we help your business grow?"
-                    value={message}
-                    onChange={e => setMessage(e.target.value)}
+                  <ContactSupportForm
+                    source="demo_sales"
+                    defaultTopic="sales"
+                    compact
+                    onCancel={() => setShowContact(false)}
                   />
-                  <p className="demo-muted" style={{ fontSize: 11, marginTop: 6 }}>
-                    {" This is a preview; the message will not be sent. Contact details are on the pricing page. "}</p>
-                  <div className="demo-actions" style={{ marginTop: 10 }}>
-                    <Link className="demo-button" style={{ marginTop: 0 }} href="/pricing">
-                      {" Go to contact "}<ArrowRight size={14} />
-                    </Link>
-                    <button
-                      type="button"
-                      className="demo-button demo-button-quiet"
-                      style={{ marginTop: 0 }}
-                      onClick={() => setShowContact(false)}
-                    >
-                      {" Cancel "}</button>
-                  </div>
                 </div>
               )}
             </div>

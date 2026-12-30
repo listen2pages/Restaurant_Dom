@@ -7,7 +7,7 @@ import ToolsDirectoryClient, { type DirectoryCardItem } from '@/components/tools
 
 const title = 'Free Restaurant Tools & Owner Guides';
 const description =
-  '32 free interactive restaurant calculators, templates, and checklists plus 46 expert restaurant owner guides covering food cost, POS, leases, permits, staffing, and marketing.';
+  `${SEO_TOOLS.length} free interactive restaurant calculators, templates, and checklists plus ${SEO_GUIDES.length} expert restaurant owner guides covering food cost, POS, leases, permits, staffing, and marketing.`;
 
 export const metadata: Metadata = {
   title,
@@ -140,6 +140,7 @@ export default function ToolsHubPage() {
             <Link href="/demo-live" className="hover:text-[#19613e]">{"Live Демо"}</Link>
             <Link href="/demo" className="hover:text-[#19613e]">{"Демо"}</Link>
             <Link href="/pricing" className="hover:text-[#19613e]">Pricing</Link>
+            <Link href="/pricing#contact-support" className="hover:text-[#19613e]">Contact support</Link>
             <Link href="/privacy-policy" className="hover:text-[#19613e]">Privacy</Link>
             <Link href="/terms" className="hover:text-[#19613e]">Terms</Link>
           </nav>

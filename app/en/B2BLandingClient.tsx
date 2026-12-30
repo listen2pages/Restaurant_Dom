@@ -889,6 +889,7 @@ export default function B2BLandingClient() {
           <Link href="/demo-live">{"Live Demo"}</Link>
           <Link href="/demo">{"Demo"}</Link>
           <Link href="/pricing">{"Pricing"}</Link>
+          <Link href="/pricing#contact-support">{"Contact support"}</Link>
           <Link href="/privacy-policy">{"Privacy"}</Link>
           <Link href="/terms">{"Terms"}</Link>
         </nav>

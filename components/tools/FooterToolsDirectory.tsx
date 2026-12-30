@@ -6,8 +6,11 @@ function titleCaseKeyword(kw: string): string {
   return kw
     .split(' ')
     .map(w => {
-      const upper = ['pos', 'seo', 'sba', 'ada', 'cfm', 'excel'];
-      if (upper.includes(w.toLowerCase())) return w.toUpperCase();
+      const lower = w.toLowerCase();
+      if (lower === 'gms') return 'GMs';
+      if (lower === 'vs') return 'vs';
+      const upper = ['pos', 'seo', 'sba', 'ada', 'cfm', 'excel', 'bbq'];
+      if (upper.includes(lower)) return w.toUpperCase();
       return w.charAt(0).toUpperCase() + w.slice(1);
     })
     .join(' ');
@@ -57,7 +60,7 @@ export default function FooterToolsDirectory() {
             </ul>
           </div>
 
-          {/* 46 Restaurant Owner Guides */}
+          {/* Restaurant Owner Guides */}
           <div className="lg:col-span-7">
             <h3 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#3f2716]">
               Restaurant Owner Guides ({SEO_GUIDES.length})

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   BookOpen,
@@ -8,11 +9,15 @@ import {
   ChevronDown,
   ChevronRight,
   ExternalLink,
+  Image as ImageIcon,
   Sparkles,
 } from 'lucide-react';
+import { ALL_SEO_PAGES } from '@/utils/seo/catalog';
+import { buildGuideImageAlt, getGuideImageMeta } from '@/utils/seo/guide-images';
 import type { SeoPageItem } from '@/utils/seo/types';
 import { RichText } from './RichText';
 import ToolRenderer from './ToolRenderer';
+import AiDesignGenerator from './AiDesignGenerator';
 
 export default function SeoPageLayout({
   item,
@@ -108,6 +113,11 @@ export default function SeoPageLayout({
                   {sec.heading}
                 </a>
               ))}
+              {item.aiDesignStudio ? (
+                <a href="#ai-design-studio" className="hover:underline">
+                  AI Design Generator
+                </a>
+              ) : null}
               <a href="#faq" className="hover:underline">
                 Frequently Asked Questions
               </a>
@@ -117,7 +127,9 @@ export default function SeoPageLayout({
 
         {/* Main Editorial Article */}
         <article className="space-y-10">
-          {item.sections.map(sec => (
+          {item.sections.map((sec, secIdx) => {
+            const imgMeta = sec.image ? getGuideImageMeta(sec.image.filename) : null;
+            return (
             <section key={sec.id} id={sec.id} className="scroll-mt-28">
               <h2 className="text-2xl font-extrabold tracking-tight text-[#3f2716] mb-4">
                 {sec.heading}
@@ -130,6 +142,48 @@ export default function SeoPageLayout({
                   </p>
                 ))}
               </div>
+
+              {sec.image ? (
+                <figure className="mt-6">
+                  {imgMeta ? (
+                    <Image
+                      src={imgMeta.src}
+                      alt={buildGuideImageAlt(item.h1, sec.heading)}
+                      width={imgMeta.width}
+                      height={imgMeta.height}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 92vw, 960px"
+                      priority={secIdx === 0}
+                      quality={85}
+                      className="w-full h-auto rounded-xl border border-[#e4ddd1] bg-white"
+                    />
+                  ) : (
+                    <div
+                      className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#c9b99b] bg-[#f7f2e8]/80 px-6 py-12 text-center"
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(to right, rgba(25,97,62,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(25,97,62,0.05) 1px, transparent 1px)',
+                        backgroundSize: '28px 28px',
+                      }}
+                    >
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#19613e]/10 text-[#19613e]">
+                        <ImageIcon className="h-6 w-6" />
+                      </span>
+                      <span className="mt-3 inline-flex items-center rounded-full bg-white px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#19613e] border border-[#e4ddd1]">
+                        Image Placeholder
+                      </span>
+                      <code className="mt-2.5 rounded-lg border border-[#d7cfc0] bg-white px-3 py-1.5 text-xs font-bold text-[#3f2716]">
+                        public/guides/{sec.image.filename}
+                      </code>
+                      <p className="mt-3 max-w-xl text-xs leading-relaxed text-[#5c3a21]">
+                        {sec.image.visualBrief}
+                      </p>
+                    </div>
+                  )}
+                  <figcaption className="mt-2 text-center text-xs text-[#756b60]">
+                    {sec.image.caption}
+                  </figcaption>
+                </figure>
+              ) : null}
 
               {sec.bullets && sec.bullets.length > 0 ? (
                 <ul className="mt-5 space-y-2.5 rounded-xl border border-[#e4ddd1] bg-[#fffdf9] p-5 text-sm leading-relaxed text-[#3f2716]">
@@ -185,8 +239,18 @@ export default function SeoPageLayout({
                 </div>
               ) : null}
             </section>
-          ))}
+            );
+          })}
         </article>
+
+        {/* AI Design Studio (Have a design idea?) */}
+        {item.aiDesignStudio ? (
+          <AiDesignGenerator
+            slug={item.slug}
+            pageTitle={item.h1}
+            config={item.aiDesignStudio}
+          />
+        ) : null}
 
         {/* Official External Sources */}
         {item.externalRefs.length > 0 ? (
@@ -274,7 +338,7 @@ export default function SeoPageLayout({
                 href="/tools"
                 className="inline-flex items-center gap-1 text-xs font-bold text-[#19613e] hover:underline"
               >
-                Browse all 78 resources <ArrowRight className="h-3.5 w-3.5" />
+                Browse all {ALL_SEO_PAGES.length} resources <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -312,6 +376,7 @@ export default function SeoPageLayout({
             <Link href="/tools" className="hover:text-[#19613e]">All Tools &amp; Guides</Link>
             <Link href="/demo" className="hover:text-[#19613e]">Demo</Link>
             <Link href="/pricing" className="hover:text-[#19613e]">Pricing</Link>
+            <Link href="/pricing#contact-support" className="hover:text-[#19613e]">Contact support</Link>
             <Link href="/privacy-policy" className="hover:text-[#19613e]">Privacy</Link>
             <Link href="/terms" className="hover:text-[#19613e]">Terms</Link>
           </nav>

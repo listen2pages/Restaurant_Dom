@@ -1,10 +1,27 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ALL_SEO_PAGES, getRelatedPages, getSeoPageBySlug } from '@/utils/seo/catalog';
+import { buildGuideImageAlt, getGuideImageMeta } from '@/utils/seo/guide-images';
+import type { SeoPageItem } from '@/utils/seo/types';
 import { BASE_URL } from '@/i18n/routing';
 import SeoPageLayout from '@/components/tools/SeoPageLayout';
 
 export const dynamicParams = false;
+
+function resolveGuideImages(item: SeoPageItem) {
+  return item.sections
+    .map(sec => {
+      if (!sec.image) return null;
+      const meta = getGuideImageMeta(sec.image.filename);
+      if (!meta) return null;
+      return {
+        ...meta,
+        alt: buildGuideImageAlt(item.h1, sec.heading),
+        caption: sec.image.caption,
+      };
+    })
+    .filter((img): img is NonNullable<typeof img> => Boolean(img));
+}
 
 export function generateStaticParams() {
   return ALL_SEO_PAGES.map(item => ({ slug: item.slug }));
@@ -20,6 +37,7 @@ export async function generateMetadata({
   if (!item) return {};
 
   const canonicalPath = `/tools/${item.slug}`;
+  const images = resolveGuideImages(item);
 
   return {
     title: item.metaTitle,
@@ -34,11 +52,24 @@ export async function generateMetadata({
       url: canonicalPath,
       type: item.format === 'guide' ? 'article' : 'website',
       siteName: 'Restaurant Dom',
+      ...(images.length > 0
+        ? {
+            images: [
+              {
+                url: images[0].url,
+                width: images[0].width,
+                height: images[0].height,
+                alt: item.h1,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: item.metaTitle,
       description: item.metaDescription,
+      ...(images.length > 0 ? { images: [images[0].url] } : {}),
     },
   };
 }
@@ -54,6 +85,7 @@ export default async function ToolOrGuidePage({
 
   const related = getRelatedPages(item, 6);
   const pageUrl = `${BASE_URL}/tools/${item.slug}`;
+  const images = resolveGuideImages(item);
 
   const primarySchema =
     item.format === 'tool'
@@ -87,8 +119,19 @@ export default async function ToolOrGuidePage({
           url: pageUrl,
           inLanguage: 'en',
           datePublished: '2026-12-24',
-          dateModified: '2026-12-24',
+          dateModified: '2026-12-30',
           mainEntityOfPage: pageUrl,
+          ...(images.length > 0
+            ? {
+                image: images.map(img => ({
+                  '@type': 'ImageObject',
+                  url: img.url,
+                  width: img.width,
+                  height: img.height,
+                  caption: img.caption,
+                })),
+              }
+            : {}),
           author: {
             '@type': 'Organization',
             name: 'Restaurant Dom Editorial Team',
